@@ -1,8 +1,15 @@
-"""Why is random hard to beat? Experiments of the IJCNN paper on three meta-tasks (HPO, IR, PIPES).
+"""Why is random hard to beat? Experiments of the IJCNN paper on three meta-tasks, one per use of meta-learning:
+HPO (optimization), NN vs. GBDT (TABZILLA, algorithm selection) and MetaML (pipeline recommendation).
 
-The script reuses the loading, folds, normalization and scoring of the unified evaluation of the long version
-(src/experiments/analysis/evaluate_metatask.py in the ICML-2027 repository) with the same arguments as
-src/experiments/queues/run_unified_eval.sh, so every value matches the published 1-NN results. It adds:
+Representations (REPS): the six learned for meta-learning that the scoping review found from 2020 to 2025 and whose
+input does not depend on the order of rows and columns (Dida, Dataset2Vec, TRIO, MetaBu, liltab, Zajko and Woznica),
+and PyMFE (hand-crafted) and TabPFN (pre-trained) as references for the other two groups of the review. MetaBu needs a distribution of good configurations and does not apply to MetaML, whose
+performance matrix is the one-hot label of the right pipeline.
+
+The script reuses the loading, folds, normalization and scoring of the unified evaluation of the benchmark
+(src/experiments/analysis/evaluate_metatask.py in the ICML-2027 repository, which holds the meta-tasks and the
+representations) with the same arguments as src/experiments/queues/run_unified_eval.sh, so every 1-NN value matches
+that evaluation. It adds:
 
   E1  k-NN for k in K against random neighbors with the same k (exact expectation for k = 1, DRAWS draws otherwise).
       Test: is the mean value over targets higher than that of a random representation? The null distribution comes
@@ -17,10 +24,13 @@ src/experiments/queues/run_unified_eval.sh, so every value matches the published
       distance to every source and the value of that source's best configuration on the target (0 for a random
       representation, positive when nearer sources are better), averaged over targets and tested against the same
       null distribution of random representations, Holm;
-  E4  random forest on each representation against the random forest on the random representation (per-target values
-      of the unified evaluation, eval_<NAME>_all_targets.csv), Wilcoxon and Holm;
-  plus the oracle q: the true targets of FAST (share of each component value among the b best configurations of a
-  dataset), used as a representation. It sees the row of the target and is a reference, not a method.
+  E4  does a representation that learns from past results fit the datasets it was trained on without generalizing?
+      Alignment as in E3 with the training datasets of the fold as sources, for training targets (in-sample) and test
+      targets; per dataset, the mean over the folds in which it trains minus the fold in which it is tested; paired
+      Wilcoxon over datasets, Holm. Representations that see no performance (PyMFE, TabPFN) are the sanity check;
+  plus the oracle: each dataset represented by the share of each component value among its b best configurations,
+  computed from its own row of Y (b = 20 on HPO, whose 3,456 configurations have many near-ties at the top, and 1
+  elsewhere). It sees the row of the target and is a reference, not a method.
 
 Usage (from any folder):
   python random_baselines.py --icml-root "<path to ICML 2027>" --out resultados
@@ -42,17 +52,17 @@ K_LIST = [1, 3, 5, 7, 11, 15, 21, 30, 45, 60]
 K_TEST = [1, 11, 30]
 DRAWS = 200        # random neighbor sets per target and k (expected value and percentile)
 NULL_REPS = 1000   # random representations of the null distribution of the tests
-REPS = "PyMFE ECoL D2V TabPFN MetaBu Dida TRIO Zajko AutoIRAD Maldonado liltab ClustRecNet TabMF Random FAST".split()
+REPS = "PyMFE TabPFN Dida D2V TRIO MetaBu liltab Zajko Random".split()
 FR = "src/experiments/fast/results"
-TASKS = {   # name: (folder, evaluator options as in run_unified_eval.sh, b of FAST)
+TASKS = {   # name: (folder, evaluator options as in run_unified_eval.sh, b of the oracle)
     "HPO": ("meta-tasks/hpo", dict(splits="meta-tasks/hpo/data/splits.csv", response="Y_valid", normalized=True,
                                     fold_dirs=[], raw=False), 20),
     "IR": ("meta-tasks/imbalanced_regression", dict(splits=None, response="Y", normalized=False,
                                                     fold_dirs=[f"{FR}/ir_kfold"], raw=True), 1),
     "METAML": ("meta-tasks/metaml", dict(splits=None, response="Y", normalized=False,
                                          fold_dirs=[f"{FR}/metaml", f"{FR}/metaml_baselines/pipes"], raw=False), 1),
-    # NN vs. GBDT (McElfresh et al., 2023): algorithm selection among 16 algorithms; datasets that ECoL cannot embed
-    # within the time limit leave the evaluation for every representation (--drop-missing ECoL)
+    # NN vs. GBDT (McElfresh et al., 2023): algorithm selection among 16 algorithms on 118 OpenML datasets (the unified
+    # evaluation runs it with --drop-missing ECoL, which drops no dataset because ECoL was not extracted here)
     "TABZILLA": ("meta-tasks/tabzilla", dict(splits=None, response="Y", normalized=False, drop=["ECoL"],
                                              fold_dirs=[f"{FR}/tabzilla", f"{FR}/tabzilla_baselines/pipes"],
                                              raw=False), 1),
@@ -81,7 +91,7 @@ def wil(d):
 
 
 def oracle_q(Yn, grid, b):
-    """Share of each value of each component among the b best configurations of every dataset (target of FAST)."""
+    """Share of each value of each component among the b best configurations of every dataset (the oracle)."""
     cols = []
     for c in grid.columns:
         g = grid[c].astype(str).to_numpy()
@@ -115,7 +125,7 @@ def run_task(EM, root, name, folder, opt, b, rng):
     allidx = np.arange(n)
     best_of = [np.flatnonzero(np.isclose(Yn[j], Yn[j].max())) for j in range(n)]
     src = np.array([[Yv[i, best_of[j]].mean() for j in range(n)] for i in range(n)])
-    reps["Oracle q"] = [EM.scale_cols(oracle_q(EM.norm_rows(Y), grid, b))] * EM.N_FOLDS
+    reps["Oracle"] = [EM.scale_cols(oracle_q(EM.norm_rows(Y), grid, b))] * EM.N_FOLDS
     test_fold = np.empty(n, int)
     for k, (_, test, _, _) in enumerate(fl):
         test_fold[test] = k
@@ -168,36 +178,61 @@ def run_task(EM, root, name, folder, opt, b, rng):
         vk, ali = eval_rep(Zs, K_LIST)
         pk = {k: np.array([pctl(vk[k][i], dist[k][i]) for i in allidx]) for k in K_TEST}
         res[rep] = (vk, pk, ali)
-    # tests over the representations (the oracle q is a reference and stays out of the Holm family)
-    fam = [r for r in res if r != "Oracle q"]
+    # tests over the compared representations; the random representation and the oracle are controls, stay out of
+    # the Holm family and get an uncorrected p (the random representation must not differ from the null)
+    CTRL = ("Oracle", "Random")
+    fam = [r for r in res if r not in CTRL]
     rows = {r: dict(rep=r) for r in res}
     for k in K_TEST:
         ps = [p_null(res[r][0][k].mean(), null_v[k]) for r in fam]
         for r, p in zip(fam, holm(ps)):
             rows[r].update({f"v{k}": res[r][0][k].mean(), f"d{k}": (res[r][0][k] - rnd[k]).mean(),
                             f"pct{k}": res[r][1][k].mean(), f"p{k}": p})
-        q = res["Oracle q"]
-        rows["Oracle q"].update({f"v{k}": q[0][k].mean(), f"d{k}": (q[0][k] - rnd[k]).mean(),
-                                 f"pct{k}": q[1][k].mean(), f"p{k}": p_null(q[0][k].mean(), null_v[k])})
+        for c in CTRL:
+            q = res[c]
+            rows[c].update({f"v{k}": q[0][k].mean(), f"d{k}": (q[0][k] - rnd[k]).mean(),
+                            f"pct{k}": q[1][k].mean(), f"p{k}": p_null(q[0][k].mean(), null_v[k])})
         rows["Random"].update({f"null_mean{k}": null_v[k].mean(), f"null_sd{k}": null_v[k].std(),
                                f"null_lo{k}": np.quantile(null_v[k], 0.025), f"null_hi{k}": np.quantile(null_v[k], 0.975)})
     ps = [p_null(np.nanmean(res[r][2]), null_a) for r in fam]
     for r, p in zip(fam, holm(ps)):
         rows[r].update(ali=np.nanmean(res[r][2]), p_ali=p)
-    rows["Oracle q"].update(ali=np.nanmean(res["Oracle q"][2]), p_ali=p_null(np.nanmean(res["Oracle q"][2]), null_a))
-    # E4: random forest against the random forest on the random representation (unified per-target values)
+    for c in CTRL:
+        rows[c].update(ali=np.nanmean(res[c][2]), p_ali=p_null(np.nanmean(res[c][2]), null_a))
+    # reproduction check: the 1-NN of this script must match the per-target values of the unified evaluation
     tf = task / "results" / f"eval_{name}_all_targets.csv"
     check = {}
     if tf.exists():
         T = pd.read_csv(tf)
-        base = T["Random|RF"].to_numpy()
-        rf_reps = [r for r in fam if r != "Random" and f"{r}|RF" in T]
-        ps = [wil(T[f"{r}|RF"].to_numpy() - base) for r in rf_reps]
-        for r, p in zip(rf_reps, holm(ps)):
-            rows[r].update(dict(rf=T[f"{r}|RF"].mean(), rf_random=base.mean(), d_rf=(T[f"{r}|RF"] - base).mean(), p_rf=p))
-        for r in fam:   # the 1-NN of this script must match the unified evaluation
+        for r in fam + ["Random"]:
             if f"{r}|1-NN" in T:
                 check[r] = float(np.abs(T[f"{r}|1-NN"].to_numpy() - res[r][0][1]).max())
+    # E4: alignment on the training datasets of a fold (in-sample) against its test datasets, with the training
+    # datasets as sources in both cases; per dataset, the mean over the folds in which it trains minus the fold in
+    # which it is tested, paired Wilcoxon over datasets, Holm over the compared representations
+    def ali_src(Z, i, pool):
+        o = pool[pool != i]
+        d = np.linalg.norm(Z[o] - Z[i], axis=1)
+        s = src[i, o]
+        return -spearmanr(d, s).statistic if np.ptp(s) > 0 and np.ptp(d) > 0 else np.nan
+
+    gaps = {}
+    for r in fam + ["Random"]:
+        a_in, a_out = [[] for _ in range(n)], [[] for _ in range(n)]
+        for k, (_, test, train, _) in enumerate(fl):
+            for i in train:
+                a_in[i].append(ali_src(reps[r][k], i, train))
+            for i in test:
+                a_out[i].append(ali_src(reps[r][k], i, train))
+        ain = np.array([np.nanmean(x) if len(x) else np.nan for x in a_in])
+        aout = np.array([np.nanmean(x) if len(x) else np.nan for x in a_out])
+        ok = ~np.isnan(ain) & ~np.isnan(aout)
+        gaps[r] = (ain[ok], aout[ok])
+    ps = [wil(gaps[r][0] - gaps[r][1]) for r in fam]
+    for r, p in zip(fam, holm(ps)):
+        rows[r].update(ali_in=gaps[r][0].mean(), ali_out=gaps[r][1].mean(), p_gap=p)
+    rows["Random"].update(ali_in=gaps["Random"][0].mean(), ali_out=gaps["Random"][1].mean(),
+                          p_gap=wil(gaps["Random"][0] - gaps["Random"][1]))
     summ = pd.DataFrame(rows.values())
     curve = pd.DataFrame({"k": K_LIST, "random_neighbors": [rnd[k].mean() for k in K_LIST],
                           **{r: [res[r][0][k].mean() for k in K_LIST] for r in res}})
@@ -228,7 +263,7 @@ def main():
             lines.append(f"   missing representations: {', '.join(meta['missing'])}")
         lines.append("   max |1-NN here - unified| per representation: "
                      + ", ".join(f"{r} {v:.1e}" for r, v in meta["check"].items()))
-        cols = ["rep"] + [c for k in K_TEST for c in (f"d{k}", f"pct{k}", f"p{k}")] + ["ali", "p_ali", "d_rf", "p_rf"]
+        cols = ["rep"] + [c for k in K_TEST for c in (f"d{k}", f"pct{k}", f"p{k}")] + ["ali", "p_ali", "ali_in", "ali_out", "p_gap"]
         lines.append(summ.reindex(columns=cols).to_string(index=False, float_format=lambda x: f"{x:.4g}"))
         lines.append("   k-curve (mean value):")
         lines.append(curve.to_string(index=False, float_format=lambda x: f"{x:.4f}"))

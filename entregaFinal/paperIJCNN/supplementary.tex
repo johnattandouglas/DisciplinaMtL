@@ -12,19 +12,17 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,shapes.geometric,calc,decorations.pathreplacing}
 
-\newcommand{\pname}{FAST}
-\newcommand{\nbest}{b}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
 \begin{document}
 
-\title{Supplementary Material\\[4pt]\large The Shortcomings of Dataset Representations in Meta-Learning and the Power of Randomness: A Scoping Review}
+\title{Supplementary Material\\[4pt]\large Dataset Representations in Meta-Learning and the Power of Randomness: A Scoping Review}
 \author{\IEEEauthorblockN{Author Names}\IEEEauthorblockA{\textit{Affiliation}}}
 \maketitle
 
-This document details the scoping review (Sections~\ref{sec:s-protocol} to~\ref{sec:s-tasks}) and the experiments (Sections~\ref{sec:s-reps} to~\ref{sec:s-automl}) of the paper. The code that produces every number of Section IV of the paper is \texttt{experimentos/random\_baselines.py}, with \texttt{tabelas.py} for the tables and \texttt{fig\_random\_k.py} for Fig.~2.
+This document details the scoping review (Sections~\ref{sec:s-protocol} to~\ref{sec:s-tasks}) and the experiments (Sections~\ref{sec:s-reps} to~\ref{sec:s-automl}) of the paper. The code that produces every number of Section IV of the paper is in \texttt{experimentos/}: \texttt{random\_baselines.py} for the $k$-NN, the random baselines, the alignment and the fit to the training datasets, \texttt{distances.py} for the distance metrics, \texttt{tabelas.py} for the tables, and \texttt{fig\_metatargets.py} and \texttt{fig\_random\_k.py} for Figs.~2 and~3.
 
 % =====================================================================
 \section{Protocol of the Scoping Review}\label{sec:s-protocol}
@@ -40,11 +38,11 @@ We followed PRISMA-ScR \cite{tricco2018} and a protocol registered in the Open S
 \end{minipage}
 \end{center}
 
-\paragraph*{Eligibility} A study was included if it was primary, proposed or evaluated a method to learn representations of tabular datasets, and applied it to meta-learning or AutoML. Duplicates, documents that are not full articles, and hand-crafted meta-features were excluded. One researcher screened titles and abstracts, read the full texts and extracted the data.
+\paragraph*{Eligibility} A study was included if it was primary, proposed or evaluated a method to learn representations of tabular datasets, and applied it to meta-learning or AutoML. Duplicates, documents that are not full articles, and hand-crafted meta-features were excluded. Three reviewers screened titles and abstracts, read the full texts and extracted the data: one researcher and two large language models (LLMs).
 
 \paragraph*{Steps} The search returned 195 records, 5 of them duplicates. Screening the remaining 190 by title and abstract removed 181 that failed the eligibility criteria. Of the 9 full texts, 2 were out of scope, which left 7 studies (Fig.~\ref{fig:prisma}). In October 2026 we reran the search and searched OpenAlex, and found no new study.
 
-\paragraph*{Methods added by other routes} As PRISMA-ScR allows, five methods used as references entered by expert knowledge and citation searching: TabPFN, which is not framed as a representation for meta-learning; PyMFE and ECoL, which are hand-crafted; and MetaBu (ICLR) and Dida (preprint), which the libraries do not index. In November 2026 we screened the references and the citing works of the sources of the meta-tasks of the benchmark (TabRepo \cite{salinas2024tabrepo}, HPO-B \cite{pinedaarango2021hpob}, McElfresh et al.\ \cite{mcelfresh2023neural}, AMLB \cite{gijsbers2024amlb} and ClustRecNet). Five more methods learn a representation of a whole tabular dataset. DMFBS \cite{jomaa2021dmfbs} trains a meta-feature extractor end to end inside a surrogate of the validation loss. MARCO-GE \cite{cohenshapira2021marcoge} and Dataset2Graph \cite{dilmperis2025dataset2graph} embed a similarity graph of the dataset with a graph network to select a clustering algorithm, and ClustRecNet \cite{bakhtyari2026clustrecnet} reads the raw table with a convolutional network for the same purpose. TabMF \cite{kamel2026tabmf} turns pre-trained tabular foundation models into dataset encoders by contrastive post-training. ClustRecNet and TabMF enter the comparison. OBOE \cite{yang2019oboe} needs a few runs on the new dataset, and methods that embed the text description of a dataset do not read the table, so both stay out.
+\paragraph*{Methods added by other routes} As PRISMA-ScR allows, five methods used as references entered by expert knowledge and citation searching: TabPFN, which is not framed as a representation for meta-learning; PyMFE and ECoL, which are hand-crafted; and MetaBu (ICLR) and Dida (preprint), which the libraries do not index. In November 2026 we screened the references and the citing works of the sources of the candidate meta-tasks we screened for the experiments (TabRepo \cite{salinas2024tabrepo}, HPO-B \cite{pinedaarango2021hpob}, McElfresh et al.\ \cite{mcelfresh2023neural}, AMLB \cite{gijsbers2024amlb} and ClustRecNet). Five more methods learn a representation of a whole tabular dataset. DMFBS \cite{jomaa2021dmfbs} trains a meta-feature extractor end to end inside a surrogate of the validation loss. MARCO-GE \cite{cohenshapira2021marcoge} and Dataset2Graph \cite{dilmperis2025dataset2graph} embed a similarity graph of the dataset with a graph network to select a clustering algorithm, and ClustRecNet \cite{bakhtyari2026clustrecnet} reads the raw table with a convolutional network for the same purpose. TabMF \cite{kamel2026tabmf} turns pre-trained tabular foundation models into dataset encoders by contrastive post-training. ClustRecNet and TabMF enter the map of the review (Fig.~1 of the paper); as 2026 preprints, they fall after the cut of the comparison (Section~\ref{sec:s-reps}). OBOE \cite{yang2019oboe} needs a few runs on the new dataset, and methods that embed the text description of a dataset do not read the table, so both stay out.
 
 % =====================================================================
 \section{PRISMA-ScR Flow Diagram}\label{sec:s-prisma}
@@ -136,7 +134,7 @@ TabPFN, PyMFE, ECoL, SeFNet & -- & -- & -- & -- & -- & 0 \\ \bottomrule
 % =====================================================================
 \section{Meta-Tasks of the Reviewed Studies}\label{sec:s-tasks}
 
-Table~\ref{tab:catalog} lists the 15 meta-tasks on which eight of the methods are evaluated. TabPFN is evaluated on tabular prediction, PyMFE and ECoL are libraries, and SeFNet runs no meta-task. We classify a meta-task by its objective (prediction, recommendation, optimization or learning the representation) and by the role of the representation (input of the meta-model, seed of a search on the target, output, or none). The 15 meta-tasks fall into five of the ten boxes: warm-starting of Bayesian optimization (4), algorithm ranking (3), algorithm selection (3), dataset similarity learning (3), and performance prediction and pipeline recommendation (1 each). Warm-starting HPO always uses a $k$-NN that passes the best configurations of the nearest datasets to an optimizer, and half of the meta-tasks with configurations use a $k$-NN, which is why the $k$-NN is the main meta-model of the paper. The paper takes one classic meta-task for each of three uses of meta-learning: HPO for optimization (kept from Dataset2Vec), NN vs.\ GBDT \cite{mcelfresh2023neural} for algorithm selection, and MetaML \cite{maia2025metaml} for pipeline recommendation.
+Table~\ref{tab:catalog} lists the 15 meta-tasks on which eight of the methods are evaluated. TabPFN is evaluated on tabular prediction, PyMFE and ECoL are libraries, and SeFNet runs no meta-task. We classify a meta-task by its objective (prediction, recommendation, optimization or learning the representation) and by the role of the representation (input of the meta-model, seed of a search on the target, output, or none). The 15 meta-tasks fall into five of the ten boxes: warm-starting of Bayesian optimization (4), algorithm ranking (3), algorithm selection (3), dataset similarity learning (3), and performance prediction and pipeline recommendation (1 each). Warm-starting HPO always uses a $k$-NN that passes the best configurations of the nearest datasets to an optimizer, and half of the meta-tasks with configurations use a $k$-NN, which is why the $k$-NN is the main meta-model of the paper. The paper takes one meta-task for each of three classic uses of meta-learning \cite{brazdil2022metalearning}: HPO for optimization (kept from Dataset2Vec), NN vs.\ GBDT \cite{mcelfresh2023neural} for algorithm selection, and MetaML \cite{maia2025metaml} for pipeline recommendation.
 
 \begin{table}[h]
 \caption{Meta-tasks evaluated by the methods of the review. Types: WS (warm-start of HPO), Rank (ranking of configurations), Rec (recognition of a dataset), AS (algorithm selection), Pipe (pipeline recommendation).}
@@ -169,45 +167,56 @@ Dida & Rec & same-dataset patches & 10{,}000 synthetic; 121 UCI & same dataset o
 % =====================================================================
 \section{Settings of the Representations}\label{sec:s-reps}
 
-All representations share the folds, the per-column min-max scaling, the Euclidean distance and the meta-models. Those that learn from past results see only the training rows of $Y$ of each fold.
+The comparison covers the representations learned for meta-learning that the review found from 2020 to 2025 and whose input does not change when the rows or columns of the table are reordered, plus one reference for each of the other two groups of the review: PyMFE for hand-crafted meta-features and TabPFN for pre-trained tabular models. The image and tensor encoders (AutoIRAD, the CNN of Maldonado et al.) fail the order criterion, ClustRecNet and TabMF are 2026 preprints, SeFNet returns no vector, and ECoL is a second hand-crafted set that PyMFE already represents. Applicability follows from what each method needs: the tables alone (Dataset2Vec, liltab, PyMFE, TabPFN), the performance matrix (Dida, TRIO, Zajko and Wo\'znica, which every meta-task has; on MetaML it reduces to the one-hot label of the right pipeline), or a distribution of good configurations (MetaBu, which MetaML does not give). All representations share the folds, the per-column min-max scaling, the Euclidean distance (Section~\ref{sec:s-dist} varies it) and the $k$-NN. Those that learn from past results see only the training rows of $Y$ of each fold.
 \begin{itemize}\setlength\itemsep{1pt}
 \item \textbf{PyMFE} \cite{rivolli2022}: default groups (general, information-theoretic, statistical, model-based, landmarking), mean and standard deviation.
-\item \textbf{ECoL} \cite{lorena2019}: the classification groups of the R package, each dataset in its own process with a limit of 5 hours. It is not available on NN vs.\ GBDT.
 \item \textbf{Dataset2Vec} \cite{jomaa2021}: the released meta-features of each split on HPO, and the official extractor of split $f$ for the datasets of fold $f$ elsewhere.
 \item \textbf{TabPFN} \cite{hollmann2025}: the v3.5 checkpoint with one estimator on at most 1{,}000 rows, with row embeddings averaged into 1{,}024 dimensions.
-\item \textbf{MetaBu} \cite{rakotoarison2022}: the official code with default parameters on PyMFE meta-features, fitted on the training datasets only. It needs a distribution of configurations and does not apply to MetaML.
+\item \textbf{MetaBu} \cite{rakotoarison2022}: the official code with default parameters on PyMFE meta-features, fitted on the training datasets only. It needs a distribution of good configurations and does not apply to MetaML.
 \item \textbf{Dida} \cite{debie2020}: reimplemented, with two distribution-invariant layers of 32 units and fully connected layers of 64, 64 and 32, trained on pairs of configurations; patches of 100 to 200 rows and 3 to 10 features.
 \item \textbf{TRIO} \cite{cohenshapira2021}: the CR:RD graph of each dataset on at most 500 rows and 100 features, with four graph-convolution layers and a readout of 300 dimensions, supervised by the best configurations as a multi-label target.
 \item \textbf{Zajko and Wo\'znica} \cite{Zajko2025}: a Dataset2Vec encoder of 32 dimensions whose embedding distance regresses the distance between performance vectors on at most 100 training configurations.
-\item \textbf{AutoIRAD} \cite{Dagan2024}: t-SNE images of at most 1{,}000 rows fed to a frozen Inception v3, with a new dense layer of 2{,}048 units trained to predict the best configuration.
-\item \textbf{Maldonado et al.} \cite{Maldonado2025}: the CNN of their CNN2 setting, pre-trained once on 50{,}000 synthetic datasets, frozen, with its dense layer of 256 units as representation.
 \item \textbf{liltab} \cite{Pludowski2024}: the inference network of Iwata and Kumagai, rewritten layer by layer and trained by the contrastive loss of the paper.
-\item \textbf{ClustRecNet} \cite{bakhtyari2026clustrecnet}: the released network, pre-trained to recommend clustering algorithms, frozen; its penultimate layer is the representation.
-\item \textbf{TabMF} \cite{kamel2026tabmf}: reimplemented, since no code is released, with the contrastive post-training of the paper on top of TabPFN v3.5.
-\item \textbf{\pname{}}: the extractor of Section III-B of the paper, trained per fold with $\nbest=20$ on HPO and $\nbest=1$ on NN vs.\ GBDT and MetaML.
 \item \textbf{Random representation}: 32 dimensions drawn once from $U(-1,1)$ with seed 0.
 \end{itemize}
 
 % =====================================================================
 \section{Random Baselines and Tests}\label{sec:s-tests}
 
-\paragraph*{Values} For target $i$ and source $j$, $s_{ij}$ is the value on $i$ of the best configuration of $j$. The $k$-NN recommends the best configuration of the mean normalized row of the $k$ nearest sources, with ties broken in expectation. Random neighbors replace the $k$ nearest sources by $k$ sources drawn at random among all other datasets. Their expected value is exact for $k=1$ (the mean of $s_{ij}$ over sources) and estimated with 200 draws per target otherwise. The oracle $q$ represents each dataset by the share of each component value among its $\nbest$ best configurations, computed from its own row of $Y$; it sees the target and is a reference, not a method.
+\paragraph*{Values} For target $i$ and source $j$, $s_{ij}$ is the value on $i$ of the best configuration of $j$. The $k$-NN recommends the best configuration of the mean normalized row of the $k$ nearest sources, with ties broken in expectation. Random neighbors replace the $k$ nearest sources by $k$ sources drawn at random among all other datasets. Their expected value is exact for $k=1$ (the mean of $s_{ij}$ over sources) and estimated with 200 draws per target otherwise. The oracle represents each dataset by the share of each value of each component among its $b$ best configurations, computed from its own row of $Y$, with $b=20$ on HPO, whose 3{,}456 configurations have many near-ties at the top, and $b=1$ elsewhere. It sees the target and is a reference, not a method.
 
-\paragraph*{Test of the $k$-NN} The statistic is the mean value over targets. Its null distribution comes from 1{,}000 random representations, each with 32 dimensions drawn from $U(-1,1)$ and evaluated exactly like the real representations. The two-sided Monte Carlo $p$ is $(1+\#\{|t_r-\bar t|\ge|t-\bar t|\})/1{,}001$, where $t_r$ are the null means and $\bar t$ their average, and Holm corrects over the representations of a meta-task. This null keeps the dependence between the targets of one embedding, which a test over targets ignores. A Wilcoxon test of the value against the expected value of random neighbors flagged even the random representation in our runs, because the value of a random set is skewed and, with few configurations, heavily tied.
-
-\paragraph*{Test of the RF} The RF (300 trees, seed 0) on a representation is compared with the RF on the random representation by a paired Wilcoxon test over targets, with Holm correction. Under the null, the two per-target values are exchangeable, so the test is valid.
+\paragraph*{Test of the $k$-NN} The statistic is the mean value over targets. Its null distribution comes from 1{,}000 random representations, each with 32 dimensions drawn from $U(-1,1)$ and evaluated exactly like the real representations. The two-sided Monte Carlo $p$ is $(1+\#\{|t_r-\bar t|\ge|t-\bar t|\})/1{,}001$, where $t_r$ are the null means and $\bar t$ their average, and Holm corrects over the eight compared representations of a meta-task. The random representation and the oracle are controls: they stay out of the family and get an uncorrected $p$, and the random representation must not differ from the null. This null keeps the dependence between the targets of one embedding, which a test over targets ignores. A Wilcoxon test of the value against the expected value of random neighbors flagged even the random representation in our runs, because the value of a random set is skewed and, with few configurations, heavily tied.
 
 \paragraph*{Alignment and percentile} For target $i$, the alignment is minus the Spearman correlation between the distances from $i$ to every source and $s_{ij}$, so that it is positive when nearer sources are better; we average it over targets and test it against the same null of random representations. The percentile of the chosen source is the rank of the nearest source among all sources by $s_{ij}$, with mid-ranks for ties: 0 is the best source and 50 the expected rank of a random one. Table~\ref{tab:align} gives both.
 
-\paragraph*{Reproduction} The 1-NN values of our implementation equal those of the unified evaluation of the benchmark for every representation and target (maximum absolute difference 0).
+\paragraph*{Fit to the training datasets} A representation that learns from past results may fit the datasets it was trained on without generalizing. For each fold we compute the alignment with the training datasets of the fold as sources, for its training targets, whose rows of $Y$ the extractor saw, and for its test targets. Each dataset is a test target in one fold and a training target in the others, so the difference between its mean training alignment and its test alignment is paired. A Wilcoxon test over datasets, with Holm correction over the eight representations, tests whether that difference is zero. PyMFE and TabPFN see no performance and serve as a sanity check. Table~\ref{tab:gen} gives both alignments.
+
+\paragraph*{Reproduction} The 1-NN values of our implementation equal, for every representation and target, those of the evaluation code distributed with the meta-tasks and representations (maximum absolute difference 0).
 
 \begin{table}[h]
-\caption{Alignment of each representation with performance (higher is better; $^{*}$: above or below random after Holm correction) and mean percentile of the source chosen by the 1-NN (lower is better; 50 for a random source).}\label{tab:align}
+\caption{Alignment of each representation with performance (higher is better; $^{*}$: above or below random, $p<0.05$, with Holm correction except for the controls) and mean percentile of the source chosen by the 1-NN (lower is better; 50 for a random source).}\label{tab:align}
 \centering\small
 \input{tables/alignment.tex}
 \end{table}
 
-\paragraph*{Ablations of \pname{}} These ablations ran in the long version of this study on HPO and two further meta-tasks of the benchmark (PIPES, pipelines of five blocks \cite{maia2025}, and IR, imbalanced regression \cite{avelino2025}). Hierarchical DeepSets \cite{zaheer2017}, a two-level Set Transformer \cite{lee2019} and the Dataset2Vec encoder trained from scratch with the loss of \pname{} do not differ from \pname{} (Holm $p\ge0.11$). Four variants of the loss (the pairwise loss of Dataset2Vec with Jaccard labels, the cross-entropy plus an identity term with two weights, and a weighted InfoNCE) do not differ from the cross-entropy (Holm $p\ge0.084$). Manhattan, Chebyshev, cosine, Mahalanobis, and Euclidean distances on z-scores or ranks change neither the value of \pname{} (Holm $p\ge0.45$) nor its chosen neighbor ($p\ge0.36$). On HPO the trained heads predict $q$ better than the mean of the training targets on training and validation datasets (cross-entropy 1.076 against 1.116), and not on test datasets (1.136 against 1.118, $p=0.23$).
+\begin{table}[h]
+\caption{Alignment of each representation with performance on the training datasets of a fold (whose rows of $Y$ a representation that learns from past results saw) and on its test datasets, with the training datasets as sources in both cases. $^{*}$: the two differ, paired Wilcoxon over datasets with Holm correction.}\label{tab:gen}
+\centering\small
+\input{tables/generalization.tex}
+\end{table}
+
+% =====================================================================
+\section{Distance Metrics}\label{sec:s-dist}
+
+\paragraph*{Metrics} We rerun the $k$-NN of every representation with seven distances besides the Euclidean one, on the same min-max scaled embeddings: Manhattan ($L_1$), Chebyshev ($L_\infty$), the fractional Minkowski distance with $p=0.5$, proposed for high dimensions \cite{aggarwal2001surprising}, the cosine distance, which ignores magnitude, the Mahalanobis distance with the Ledoit-Wolf covariance \cite{ledoit2004} of the training datasets of the fold, and the Hamming and Jaccard distances. The last two are defined for binary or set data, so we binarize each dimension at its median over the training datasets of the fold. With $p=1$, 2 and $\infty$ the set covers the Minkowski family. Ties are broken by index, except for Hamming and Jaccard, whose frequent ties are broken at random.
+
+\paragraph*{Tests} For each distance, the gain over random neighbors is tested as in Section~\ref{sec:s-tests} against 500 random representations under the same distance, with Holm correction over the representations. Whether the distance changes the value at all is tested, for each representation and $k$, by a Friedman test over targets across the eight distances, with Holm correction over the representations. We also report how often the nearest source differs from the Euclidean one. The Euclidean rows reproduce Table~II of the paper exactly; their $p$ values differ slightly because the null has 500 instead of 1{,}000 random representations.
+
+\begin{table*}[h]
+\caption{The $k$-NN under eight distances, per meta-task. Beat: number of representations above a random representation at $k=1/11/30$ (Holm $p<0.05$). Gain: mean gain over random neighbors at $k=1$, in points. Alig.: mean alignment with performance. Chg.: targets whose nearest source differs from the Euclidean one.}\label{tab:dist}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\input{tables/distances.tex}
+\end{table*}
 
 % =====================================================================
 \section{Auto-sklearn With and Without Meta-Learning}\label{sec:s-automl}

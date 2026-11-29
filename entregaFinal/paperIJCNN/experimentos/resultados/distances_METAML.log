@@ -1,0 +1,9 @@
+METAML Euclidean done
+METAML Manhattan done
+METAML Chebyshev done
+METAML Minkowski-0.5 done
+METAML Cosine done
+METAML Mahalanobis done
+METAML Hamming done
+METAML Jaccard done
+METAML: max |Euclidean 1-NN here - random_baselines| = 0.00e+00
