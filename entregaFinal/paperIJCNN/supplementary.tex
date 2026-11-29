@@ -38,7 +38,7 @@ We followed PRISMA-ScR \cite{tricco2018} and a protocol registered in the Open S
 \end{minipage}
 \end{center}
 
-\paragraph*{Eligibility} A study was included if it was primary, proposed or evaluated a method to learn representations of tabular datasets, and applied it to meta-learning or AutoML. Duplicates, documents that are not full articles, and hand-crafted meta-features were excluded. \textcolor{red}{Three reviewers screened titles and abstracts, read the full texts and extracted the data: one researcher and two large language models (LLMs).}% DECIDE: name the two LLMs (and versions), and say how disagreements were resolved
+\paragraph*{Eligibility} A study was included if it was primary, proposed or evaluated a method to learn representations of tabular datasets, and applied it to meta-learning or AutoML. Duplicates, documents that are not full articles, and hand-crafted meta-features were excluded. \textcolor{red}{Three reviewers screened titles and abstracts, read the full texts and extracted the data: one researcher and two large language models (LLMs), Claude (Anthropic) and GPT (OpenAI).} % DECIDE: who screened (the Disclosure section of the paper says a human), the LLM versions, and how disagreements were resolved
 
 \paragraph*{Steps} The search returned 195 records, 5 of them duplicates. Screening the remaining 190 by title and abstract removed 181 that failed the eligibility criteria. Of the 9 full texts, 2 were out of scope, which left 7 studies (Fig.~\ref{fig:prisma}). In October 2026 we reran the search and searched OpenAlex, and found no new study.
 
@@ -134,7 +134,7 @@ TabPFN, PyMFE, ECoL, SeFNet & -- & -- & -- & -- & -- & 0 \\ \bottomrule
 % =====================================================================
 \section{Meta-Tasks of the Reviewed Studies}\label{sec:s-tasks}
 
-Table~\ref{tab:catalog} lists the 15 meta-tasks on which eight of the methods are evaluated. TabPFN is evaluated on tabular prediction, PyMFE and ECoL are libraries, and SeFNet runs no meta-task. We classify a meta-task by its objective (prediction, recommendation, optimization or learning the representation) and by the role of the representation (input of the meta-model, seed of a search on the target, output, or none). The 15 meta-tasks fall into five of the ten boxes: warm-starting of Bayesian optimization (4), algorithm ranking (3), algorithm selection (3), dataset similarity learning (3), and performance prediction and pipeline recommendation (1 each). Warm-starting HPO always uses a $k$-NN that passes the best configurations of the nearest datasets to an optimizer, and half of the meta-tasks with configurations use a $k$-NN, which is why the $k$-NN is the main meta-model of the paper. The paper takes one meta-task for each of three classic uses of meta-learning \cite{brazdil2022metalearning}: HPO for optimization (kept from Dataset2Vec), NN vs.\ GBDT \cite{mcelfresh2023neural} for algorithm selection, and MetaML \cite{maia2025metaml} for pipeline recommendation.
+Table~\ref{tab:catalog} lists the 15 meta-tasks on which eight of the methods are evaluated. TabPFN is evaluated on tabular prediction, PyMFE and ECoL are libraries, and SeFNet runs no meta-task. We classify a meta-task by its objective (prediction, recommendation, optimization or learning the representation) and by the role of the representation (input of the meta-model, seed of a search on the target, output, or none). The 15 meta-tasks fall into five of the ten boxes: warm-starting of Bayesian optimization (4), algorithm ranking (3), algorithm selection (3), dataset similarity learning (3), and performance prediction and pipeline recommendation (1 each). Warm-starting HPO always uses a $k$-NN that passes the best configurations of the nearest datasets to an optimizer, and half of the meta-tasks with configurations use a $k$-NN, which is why the paper analyzes the $k$-NN. The paper takes four meta-tasks that cover three classic uses of meta-learning \cite{brazdil2022metalearning}: HPO for optimization (kept from Dataset2Vec), NN vs.\ GBDT \cite{mcelfresh2023neural} for algorithm selection, and MetaML \cite{maia2025metaml} and IR \cite{avelino2025} for pipeline recommendation in classification and in imbalanced regression.
 
 \begin{table}[h]
 \caption{Meta-tasks evaluated by the methods of the review. Types: WS (warm-start of HPO), Rank (ranking of configurations), Rec (recognition of a dataset), AS (algorithm selection), Pipe (pipeline recommendation).}
@@ -215,7 +215,7 @@ The comparison covers the representations learned for meta-learning that the rev
 \begin{table*}[h]
 \caption{The $k$-NN under eight distances, per meta-task. Beat: number of representations above a random representation at $k=1/11/30$ (Holm $p<0.05$). Gain: mean gain over random neighbors at $k=1$, in points. Alig.: mean alignment with performance. Chg.: targets whose nearest source differs from the Euclidean one.}\label{tab:dist}
 \centering\small\setlength{\tabcolsep}{3.5pt}
-\input{tables/distances.tex}
+\resizebox{\textwidth}{!}{\input{tables/distances.tex}}
 \end{table*}
 
 % =====================================================================

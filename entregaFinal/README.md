@@ -3,8 +3,9 @@
 Artigo no formato do IJCNN 2027, "Dataset Representations in Meta-Learning and the Power of Randomness: A Scoping
 Review", seu material suplementar e a apresentação de 15 minutos. O artigo faz uma revisão de escopo (PRISMA-ScR) das
 representações aprendidas de datasets para meta-aprendizagem e deriva cinco desafios abertos. Em seguida, testa cada
-desafio com o k-NN em uma meta-tarefa de cada um de três usos clássicos da meta-aprendizagem: otimização de
-hiperparâmetros, seleção de algoritmos e recomendação de pipelines. Compara as seis representações aprendidas para
+desafio com o k-NN em quatro meta-tarefas que cobrem três usos clássicos da meta-aprendizagem: otimização de
+hiperparâmetros (HPO), seleção de algoritmos (NN vs. GBDT) e recomendação de pipelines, para classificação (MetaML) e
+para regressão desbalanceada (IR). Compara as seis representações aprendidas para
 meta-aprendizagem de 2020 a 2025 que se aplicam a essas meta-tarefas, mais PyMFE e TabPFN como referências, com
 vizinhos aleatórios e representações aleatórias. Também testa a meta-aprendizagem do Auto-sklearn em datasets fora
 da sua base de meta-conhecimento.
@@ -20,7 +21,8 @@ da sua base de meta-conhecimento.
   - `refs.bib`: referências dos dois documentos.
   - `img/venn.tex`: Fig. 1 (TikZ), métodos da revisão em três conjuntos e linha do tempo.
   - `img/metatargets.pdf`: Fig. 2, distribuição do meta-alvo (melhor configuração de cada dataset) por meta-tarefa.
-  - `img/random_k.pdf`: Fig. 3, valor do k-NN contra k nas três meta-tarefas, na mesma escala.
+  - `img/random_k.pdf`: Fig. 3, valor do k-NN contra k nas quatro meta-tarefas, na mesma escala, com zoom onde as
+    curvas ficam próximas.
   - `tables/`: tabelas geradas a partir dos resultados (`random_results.tex` no artigo; `alignment.tex`,
     `generalization.tex` e `distances.tex` no suplementar).
   - `experimentos/`: código e resultados dos experimentos da Seção IV.
@@ -31,7 +33,8 @@ da sua base de meta-conhecimento.
     - `distances.py`: refaz o k-NN com oito métricas de distância (Euclidiana, Manhattan, Chebyshev, Minkowski com
       p = 0,5, cosseno, Mahalanobis, Hamming e Jaccard).
     - `tabelas.py`, `fig_metatargets.py` e `fig_random_k.py`: geram `tables/`, a Fig. 2 e a Fig. 3.
-    - `resultados/`: saídas (`summary_<TAREFA>.csv`, `kcurve_<TAREFA>.csv`, `distances_<TAREFA>.csv` e os logs).
+    - `resultados/`: saídas (`summary_<TAREFA>.csv`, `kcurve_<TAREFA>.csv`, `distances_<TAREFA>.csv`,
+      `random_baselines_<TAREFA>.txt` e os logs). `random_baselines.py --tasks IR` roda uma tarefa só.
 - `apresentacao/`: os 14 slides, com notas do apresentador. A versão editável está no Google Slides. Os slides
   seguem uma versão anterior do artigo e precisam ser refeitos para a versão atual.
   - `apresentacao.pptx` e `apresentacao.pdf`: exportados do Google Slides; o `.pptx` traz as notas.
@@ -41,7 +44,7 @@ da sua base de meta-conhecimento.
 ## Como reproduzir
 
 Experimentos (Python do ambiente do repositório ICML-2027, em CPU; `random_baselines.py` leva cerca de 25 minutos e
-`distances.py`, rodado em paralelo para as três tarefas, cerca de 30 minutos):
+`distances.py`, rodado em paralelo para as quatro tarefas, cerca de 30 minutos):
 
 ```
 cd paperIJCNN/experimentos
@@ -49,6 +52,7 @@ python random_baselines.py --icml-root "<caminho do repositório ICML-2027>" --o
 python distances.py --icml-root "<caminho do repositório ICML-2027>" --task HPO --out resultados
 python distances.py --icml-root "<caminho do repositório ICML-2027>" --task TABZILLA --out resultados
 python distances.py --icml-root "<caminho do repositório ICML-2027>" --task METAML --out resultados
+python distances.py --icml-root "<caminho do repositório ICML-2027>" --task IR --out resultados
 python tabelas.py resultados ../tables
 python fig_metatargets.py "<caminho do repositório ICML-2027>" ../img/metatargets.pdf
 python fig_random_k.py resultados ../img/random_k.pdf

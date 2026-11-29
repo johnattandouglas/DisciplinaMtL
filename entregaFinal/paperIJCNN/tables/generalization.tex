@@ -1,19 +1,19 @@
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrrr}
 \toprule
- & \multicolumn{2}{c}{HPO} & \multicolumn{2}{c}{NN vs.\ GBDT} & \multicolumn{2}{c}{MetaML} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Representation & Training & Test & Training & Test & Training & Test \\
+ & \multicolumn{2}{c}{HPO} & \multicolumn{2}{c}{NN vs.\ GBDT} & \multicolumn{2}{c}{MetaML} & \multicolumn{2}{c}{IR} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Representation & Training & Test & Training & Test & Training & Test & Training & Test \\
 \midrule
-PyMFE (hand-crafted) & $-0.009$ & $-0.010$ & $0.138$ & $0.145$ & $0.058$ & $0.058$ \\
-TabPFN (pre-trained) & $-0.056$ & $-0.056$ & $0.124$ & $0.119$ & $0.045$ & $0.041$ \\
+PyMFE (hand-crafted) & $-0.009$ & $-0.010$ & $0.138$ & $0.145$ & $0.058$ & $0.058$ & $0.133$ & $0.136$ \\
+TabPFN (pre-trained) & $-0.056$ & $-0.056$ & $0.124$ & $0.119$ & $0.045$ & $0.041$ & $0.176$ & $0.175$ \\
 \midrule
-Dida & $0.128$ & $0.117$ & $0.162^{*}$ & $0.120$ & $0.105^{*}$ & $0.070$ \\
-Dataset2Vec & $0.049$ & $0.041$ & $0.147$ & $0.142$ & $0.041$ & $0.041$ \\
-TRIO & $0.083$ & $0.113$ & $0.090$ & $0.071$ & $0.202^{*}$ & $0.005$ \\
-MetaBu & $0.068$ & $0.037$ & $0.067$ & $0.058$ & -- & -- \\
-liltab & $0.026$ & $0.015$ & $0.070$ & $0.084$ & $0.041$ & $0.042$ \\
-Zajko \& Wo\'znica & $0.017$ & $0.010$ & $0.063$ & $0.069$ & $0.093^{*}$ & $0.058$ \\
+Dida & $0.128$ & $0.117$ & $0.162^{*}$ & $0.120$ & $0.105^{*}$ & $0.070$ & $0.151$ & $0.134$ \\
+Dataset2Vec & $0.049$ & $0.041$ & $0.147$ & $0.142$ & $0.041$ & $0.041$ & $0.128$ & $0.127$ \\
+TRIO & $0.083$ & $0.113$ & $0.090$ & $0.071$ & $0.202^{*}$ & $0.005$ & $0.051^{*}$ & $0.008$ \\
+MetaBu & $0.068$ & $0.037$ & $0.067$ & $0.058$ & -- & -- & $0.090$ & $0.095$ \\
+liltab & $0.026$ & $0.015$ & $0.070$ & $0.084$ & $0.041$ & $0.042$ & $0.116$ & $0.110$ \\
+Zajko \& Wo\'znica & $0.017$ & $0.010$ & $0.063$ & $0.069$ & $0.093^{*}$ & $0.058$ & $0.239$ & $0.239$ \\
 \midrule
-Random representation & $-0.002$ & $-0.004$ & $0.014$ & $0.024$ & $-0.005$ & $-0.005$ \\
+Random representation & $-0.002$ & $-0.004$ & $0.014$ & $0.024$ & $-0.005$ & $-0.005$ & $-0.008$ & $-0.011$ \\
 \bottomrule
 \end{tabular}

@@ -11,18 +11,18 @@
   N/.style={m,fill=white,text=black},
   P/.style={m,fill=gray!40},
   num/.style={font=\small\sffamily\bfseries,inner sep=0.4pt}]
-\def\r{2.0}
+\def\r{2.0}\def\rg{1.45}% the set-encoder circle is smaller; every method keeps the same memberships
 \begin{scope}[fill opacity=0.15]
 \fill[blue]   (0,0)      circle (\r);
 \fill[orange] (2.4,0)    circle (\r);
-\fill[green]  (1.2,-2.0) circle (\r);
+\fill[green]  (1.75,-1.35) circle (\rg);
 \end{scope}
 \draw[very thick,blue!60!black]                 (0,0)      circle (\r);
 \draw[very thick,dashed,orange!75!black]        (2.4,0)    circle (\r);
-\draw[very thick,densely dotted,green!45!black] (1.2,-2.0) circle (\r);
+\draw[very thick,densely dotted,green!45!black] (1.75,-1.35) circle (\rg);
 \node[font=\Large\bfseries,blue!60!black]   at (-0.6,2.35) {learns from past results};
 \node[font=\Large\bfseries,orange!75!black] at (3.1,2.35)  {reads the raw table};
-\node[font=\Large\bfseries,green!45!black]  at (1.2,-4.25) {permutation-invariant set encoder};
+\node[font=\Large\bfseries,green!45!black]  at (1.75,-3.15) {permutation-invariant set encoder};
 \node[T,circle] at (2.45,-0.95) {1};
 \node[P,circle] (n3) at (1.9,-1.45) {}; \node[num] at (n3) {2};
 \node[N,rectangle] at (3.4,0.55) {3};

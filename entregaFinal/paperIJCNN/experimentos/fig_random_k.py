@@ -19,35 +19,67 @@ import pandas as pd
 plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "serif",
                      "font.serif": ["Times New Roman", "Times", "DejaVu Serif"], "font.size": 8,
                      "mathtext.fontset": "stix", "axes.linewidth": 0.6})
-INK, GRAY, BAND, BLUE, ORANGE, GRID = "#191919", "#666666", "#dcdcdc", "#257de0", "#f47230", "#e6e6e6"
+INK, GRAY, BAND, EDGE, BLUE, ORANGE, GRID = ("#191919", "#666666", "#c4c4c4", "#8c8c8c", "#257de0", "#f47230",
+                                            "#e6e6e6")
 PANELS = [("HPO", "HPO (optimization)", "1 $-$ ADTM"),
-          ("TABZILLA", "NN vs. GBDT (algorithm selection)", "accuracy"),
-          ("METAML", "MetaML (pipeline recommendation)", "accuracy of the pipeline")]
+          ("TABZILLA", "NN vs. GBDT (algorithm sel.)", "accuracy"),
+          ("METAML", "MetaML (pipelines)", "accuracy of the pipeline"),
+          ("IR", "IR (pipelines, regression)", "relevance-based F1")]
 NOT_REPS = {"k", "random_neighbors", "Random", "Oracle"}
-YLIM, YTICKS = (0.2, 1.03), [0.2, 0.4, 0.6, 0.8, 1.0]   # one scale for the three panels, so gaps compare across them
+YLIM, YTICKS = (0.2, 1.03), [0.2, 0.4, 0.6, 0.8, 1.0]   # one scale for every panel, so gaps compare across them
+# zoom insets (box in axes fraction, y limits) where the curves are too close for the common scale
+ZOOM = {"HPO": ((0.2, 0.06, 0.78, 0.44), (0.78, 0.88)),
+        "TABZILLA": ((0.2, 0.06, 0.78, 0.44), (0.83, 0.88)),
+        "IR": ((0.2, 0.5, 0.78, 0.44), (0.21, 0.34))}
+
+
+def series(ax, c, others, legend, thin=False):
+    """Band (range) of the representations with its outline, random neighbors, random representation, mean of the
+    representations and oracle."""
+    w = 0.75 if thin else 1.0
+    lo, hi = c[others].min(axis=1), c[others].max(axis=1)
+    lab = (lambda s: s) if legend else (lambda s: None)
+    ax.fill_between(c.k, lo, hi, color=BAND, lw=0, label=lab("representations (range)"), zorder=1)
+    ax.plot(c.k, lo, color=EDGE, lw=0.5 * w, zorder=1)
+    ax.plot(c.k, hi, color=EDGE, lw=0.5 * w, zorder=1)
+    ax.plot(c.k, c["random_neighbors"], color=INK, lw=1.2 * w, label=lab("random neighbors"), zorder=4)
+    ax.plot(c.k, c["Random"], color=GRAY, lw=0.9 * w, ls=(0, (4, 2)), label=lab("random representation"), zorder=3)
+    ax.plot(c.k, c[others].mean(axis=1), color=BLUE, lw=1.1 * w, label=lab("representations (mean)"), zorder=5)
+    ax.plot(c.k, c["Oracle"], color=ORANGE, lw=1.4 * w, ls=(0, (1, 1.4)), label=lab("oracle (true performance)"),
+            zorder=2, clip_on=thin)
 
 
 def main(src, out):
-    fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.05))
+    fig, axes = plt.subplots(1, len(PANELS), figsize=(7.1, 2.05))
     for ax, (task, title, ylab) in zip(axes, PANELS):
         c = pd.read_csv(Path(src) / f"kcurve_{task}.csv")
         others = [x for x in c.columns if x not in NOT_REPS]
-        ax.fill_between(c.k, c[others].min(axis=1), c[others].max(axis=1), color=BAND, lw=0,
-                        label="representations (range)", zorder=1)
-        ax.plot(c.k, c["random_neighbors"], color=INK, lw=1.6, label="random neighbors", zorder=4)
-        ax.plot(c.k, c["Random"], color=GRAY, lw=1.1, ls=(0, (4, 2)), label="random representation", zorder=3)
-        ax.plot(c.k, c[others].mean(axis=1), color=BLUE, lw=1.4, label="representations (mean)", zorder=5)
-        ax.plot(c.k, c["Oracle"], color=ORANGE, lw=1.6, ls=(0, (1, 1.4)), label="oracle (true performance)",
-                zorder=2, clip_on=False)
+        series(ax, c, others, legend=True)
+        if task in ZOOM:   # narrow range on the common scale: a zoom in the empty part of the panel shows the band
+            box, ylim = ZOOM[task]
+            ins = ax.inset_axes(box)
+            series(ins, c, others, legend=False, thin=True)
+            ins.set_ylim(*ylim)
+            ins.set_yticks(ylim)
+            ins.set_xscale("log")
+            ins.set_xticks([1, 11, 60])
+            ins.set_xticklabels(["1", "11", "60"])
+            ins.minorticks_off()
+            ins.tick_params(labelsize=5, length=1.5, width=0.4, pad=1)
+            for sp in ins.spines.values():
+                sp.set_linewidth(0.4)
+                sp.set_color(EDGE)
+            ins.set_facecolor("white")
+            ins.text(0.03, 0.95, "zoom", transform=ins.transAxes, fontsize=5, va="top", color=GRAY)
         ax.set_ylim(*YLIM)
         ax.set_yticks(YTICKS)
         ax.set_xscale("log")
         ax.set_xticks([1, 3, 11, 30, 60])
         ax.set_xticklabels(["1", "3", "11", "30", "60"])
         ax.minorticks_off()
-        ax.set_xlabel("number of neighbors $k$")
-        ax.set_ylabel(ylab)
-        ax.set_title(title, fontsize=8)
+        ax.set_xlabel("neighbors $k$")
+        ax.set_ylabel(ylab, labelpad=1.5)
+        ax.set_title(title, fontsize=7.5)
         ax.grid(axis="y", color=GRID, lw=0.5, zorder=0)
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)

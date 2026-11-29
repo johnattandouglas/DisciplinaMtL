@@ -21,7 +21,7 @@ plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "seri
                      "mathtext.fontset": "stix", "axes.linewidth": 0.6})
 INK, BLUE, GRID = "#191919", "#257de0", "#e6e6e6"
 TASKS = [("hpo", "Y_valid", "HPO", None), ("tabzilla", "Y", "NN vs. GBDT", "Algorithm"),
-         ("metaml", "Y", "MetaML", "Pipeline")]
+         ("metaml", "Y", "MetaML", "Pipeline"), ("imbalanced_regression", "Y", "IR", None)]
 SHORT = {"onehot+varthr+scaler+SVC": "prep.+SVC", "onehot+varthr+scaler+DT": "prep.+DT", "LinearModel": "Linear",
          "FTTransformer": "FT-Transf.", "RandomForest": "RF", "DecisionTree": "DT", "MLP-rtdl": "MLP-rtdl"}
 
@@ -33,28 +33,33 @@ def shares(Y):
 
 def main(root, out):
     root = Path(root)
-    fig, axes = plt.subplots(1, 3, figsize=(3.5, 1.85), gridspec_kw=dict(width_ratios=[1.1, 2.3, 1.0]), sharey=True)
+    fig, axes = plt.subplots(1, len(TASKS), figsize=(7.1, 1.75),   # full text width (figure*)
+                             gridspec_kw=dict(width_ratios=[1.2, 2.4, 0.9, 1.4]), sharey=True)
     for ax, (t, resp, title, col) in zip(axes, TASKS):
         f = np.load(root / "meta-tasks" / t / "data" / "meta_task.npz", allow_pickle=False)
         Y = f[resp].astype(float)
         s = shares(Y)
         o = np.argsort(-s, kind="stable")
-        if col is None:   # HPO: too many configurations to name; ranked shares on a log axis
-            ax.bar(np.arange(1, len(s) + 1), s[o], width=1.0, color=BLUE, lw=0)
-            ax.set_xscale("log")
-            ax.set_xlim(0.7, len(s) * 1.3)
-            ax.set_xticks([1, 10, 100, 1000])
-            ax.set_xticklabels(["1", "10", "100", "1k"])
-            ax.minorticks_off()
+        if col is None:   # HPO and IR: too many configurations to name; ranked shares (log axis for HPO)
+            ax.bar(np.arange(1, len(s) + 1), s[o], width=1.0 if len(s) > 100 else 0.8, color=BLUE, lw=0)
+            if len(s) > 100:
+                ax.set_xscale("log")
+                ax.set_xlim(0.7, len(s) * 1.3)
+                ax.set_xticks([1, 10, 100, 1000])
+                ax.set_xticklabels(["1", "10", "100", "1k"])
+                ax.minorticks_off()
+            else:
+                ax.set_xlim(0.3, len(s) + 0.7)
+                ax.set_xticks([1, 20, len(s)])
             ax.set_xlabel(f"rank (of {len(s):,})", fontsize=6.5)
             ax.text(0.95, 0.95, f"{(s > 0).sum():,} are best\non some dataset", transform=ax.transAxes,
-                    ha="right", va="top", color=INK, fontsize=6)
+                    ha="right", va="top", color=INK, fontsize=6.5)
             ax.set_title(title, fontsize=7)
         else:
             g = pd.read_csv(root / "meta-tasks" / t / "data" / "config_grid.csv")[col].astype(str).to_numpy()
             ax.bar(np.arange(len(s)), s[o], width=0.72, color=BLUE, lw=0)
             ax.set_xticks(np.arange(len(s)))
-            ax.set_xticklabels([SHORT.get(g[i], g[i]) for i in o], rotation=90, fontsize=5.6)
+            ax.set_xticklabels([SHORT.get(g[i], g[i]) for i in o], rotation=60, ha="right", rotation_mode="anchor", fontsize=6.3)
             ax.set_xlim(-0.7, len(s) - 0.3)
             ax.set_title(title, fontsize=7)
         ax.set_ylim(0, 0.4)

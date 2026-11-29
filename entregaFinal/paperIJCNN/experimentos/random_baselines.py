@@ -35,7 +35,7 @@ that evaluation. It adds:
 Usage (from any folder):
   python random_baselines.py --icml-root "<path to ICML 2027>" --out resultados
 Outputs: resultados/summary_<TASK>.csv (one row per representation), resultados/kcurve_<TASK>.csv (mean value per k)
-and resultados/random_baselines.txt (readable summary).
+resultados/random_baselines_<TASK>.txt and resultados/random_baselines.txt (readable summaries).
 """
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ TASKS = {   # name: (folder, evaluator options as in run_unified_eval.sh, b of t
     "PIPES": ("meta-tasks/pipes", dict(splits=None, response="Y", normalized=False, fold_dirs=[f"{FR}/pipes"],
                                        raw=False), 10),
 }
-DEFAULT_TASKS = ["HPO", "TABZILLA", "METAML"]   # one per type: optimization, algorithm selection, pipelines
+DEFAULT_TASKS = ["HPO", "TABZILLA", "METAML", "IR"]   # optimization, algorithm selection, pipelines (classification, imbalanced regression)
 
 
 def holm(ps):
@@ -252,8 +252,8 @@ def main():
     sys.path.insert(0, str(root / "src" / "experiments" / "analysis"))
     os.chdir(root)
     import evaluate_metatask as EM
-    lines = []
     for name in a.tasks:
+        lines = []
         folder, opt, b = TASKS[name]
         summ, curve, meta = run_task(EM, root, name, folder, opt, b, np.random.default_rng(0))
         summ.to_csv(out / f"summary_{name}.csv", index=False)
@@ -268,8 +268,12 @@ def main():
         lines.append("   k-curve (mean value):")
         lines.append(curve.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
         lines.append("")
-        print("\n".join(lines[-6:]), flush=True)
-    (out / "random_baselines.txt").write_text("\n".join(lines), encoding="utf-8")
+        print("\n".join(lines[:3]), flush=True)
+        (out / f"random_baselines_{name}.txt").write_text("\n".join(lines), encoding="utf-8")
+    # readable summary of every task run so far, in the order of DEFAULT_TASKS
+    parts = [out / f"random_baselines_{t}.txt" for t in DEFAULT_TASKS]
+    (out / "random_baselines.txt").write_text("\n".join(p.read_text(encoding="utf-8") for p in parts if p.exists()),
+                                              encoding="utf-8")
 
 
 if __name__ == "__main__":
