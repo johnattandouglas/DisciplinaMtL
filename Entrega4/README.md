@@ -1,24 +1,21 @@
 # Entrega 4: AutoML versus meta-aprendizagem
 
-Material da Atividade 4 de IN1097 e do artigo "Popularity, Not Similarity: Why Dataset Representations Rarely Help
-Meta-Learning" (formato IJCNN). O artigo compara sete representações de datasets (TabPFN, Dataset2Vec, PyMFE, ECoL,
-MetaBu, Dida, TRIO) com recomendações que não usam representação, em três meta-tarefas (HPO, PIPES, IR), e compara a
-meta-aprendizagem com sistemas de AutoML tabular no IR.
+Material da Atividade 4 de IN1097. Compara as abordagens de meta-aprendizagem da Atividade 3 (otimização de
+hiperparâmetros de uma MLP em 120 datasets) com o Auto-sklearn 0.15.0, com e sem meta-aprendizagem, em desempenho e
+custo.
 
-## Pastas
+## Pastas e arquivos
 
-- `figuras/`: figuras do artigo. `fig_k.pdf` mostra o valor top-1 do k-NN contra k.
-- `resultados/`: números do artigo.
-  - `METRIC.txt`: análise completa (popularidade, folga, kDN, oráculo q).
-  - `ijcnn_numeros.txt`: valores com k = 1, 11 e 30 e os testes contra vizinhos ao acaso.
-- `levantamento/`: levantamento dos sistemas de AutoML tabular (ano, espaço de busca, estratégia, meta-conhecimento,
-  modelo final, orçamento, sistema operacional) e as referências em BibTeX. É a base da Etapa 1 da atividade.
-- `codigo/`: scripts que geram os números e as figuras. Eles importam módulos do repositório de pesquisa do autor
-  (`avaliar`, `knn_fixo`, `topk`, `kdn`, `destilacao`), que ainda não estão aqui.
+- `report4.tex`: relatório da atividade (template SBC: `sbc-template.sty`, `sbc.bst`, `sbc-template.bib`,
+  `caption2.sty`).
+- `hpo/`: protocolo, scripts, resultados e figuras do experimento.
+  - `JUSTIFICATIVA_AUTOML.md`: escolha dos sistemas de AutoML.
+  - `rodar_automl_hpo.py`, `mlp_gpu.py`, `fila_windows.sh` e `wsl/`: execução (Auto-sklearn no WSL).
+  - `analisar_final.py`, `analisar_escolhas.py`: análises (Friedman/Nemenyi, custo, sobreposição com a base do
+    Auto-sklearn, escolhas do Auto-sklearn).
+  - `resultados/`: resultados brutos (`automl_*.jsonl`, `mlp.jsonl`) e resumos (`final_resumo.txt`).
+  - `splits/`: divisão treino/teste de cada dataset.
+- `levantamento/`: levantamento dos sistemas de AutoML tabular (Etapa 1) e as referências em BibTeX.
 
-## Em andamento
-
-- Experimentos de AutoML no IR, com a constante, a recomendação por meta-aprendizagem e o oráculo reexecutados na mesma
-  partição de cada dataset. Resultados brutos por dataset vão para `resultados/automl/`.
-- Análises extras (k-NN ponderado, floresta, simulação sintética da folga, k por validação aninhada, oráculo do resíduo).
-- Cinco sementes e curvas de aprendizado de MetaBu, Dida e TRIO.
+O material do artigo IJCNN anterior (figuras, resultados, código das análises extras e o experimento de AutoML na
+regressão desbalanceada) saiu deste repositório em 28/11/2026. O rascunho daquele artigo fica só no Overleaf.

@@ -1,0 +1,101 @@
+% Fig. 1 (figure*): methods of the scoping review and FAST. Left: three sets (what a method learns from, what it reads,
+% whether it is a permutation-invariant set encoder). Right: legend, numbered list and the methods by year and family.
+% Needs tikz with the shapes.geometric and calc libraries.
+\begin{minipage}[c]{0.44\textwidth}\centering
+\resizebox{0.9\linewidth}{!}{%
+\begin{tikzpicture}[scale=2.09, font=\small, every node/.style={align=center},
+  m/.style={font=\small\sffamily\bfseries,inner sep=0.5pt,minimum size=17pt,draw=black,thick},
+  tri/.style={regular polygon,regular polygon sides=3,inner sep=-1pt,minimum size=24pt},
+  hx/.style={regular polygon,regular polygon sides=6,inner sep=-1pt,minimum size=22pt},
+  T/.style={m,fill=black,text=white},
+  N/.style={m,fill=white,text=black},
+  P/.style={m,fill=gray!40},
+  num/.style={font=\small\sffamily\bfseries,inner sep=0.4pt}]
+\def\r{2.0}
+\begin{scope}[fill opacity=0.15]
+\fill[blue]   (0,0)      circle (\r);
+\fill[orange] (2.4,0)    circle (\r);
+\fill[green]  (1.2,-2.0) circle (\r);
+\end{scope}
+\draw[very thick,blue!60!black]                 (0,0)      circle (\r);
+\draw[very thick,dashed,orange!75!black]        (2.4,0)    circle (\r);
+\draw[very thick,densely dotted,green!45!black] (1.2,-2.0) circle (\r);
+\node[font=\Large\bfseries,blue!60!black]   at (-0.6,2.35) {learns from past results};
+\node[font=\Large\bfseries,orange!75!black] at (3.1,2.35)  {reads the raw table};
+\node[font=\Large\bfseries,green!45!black]  at (1.2,-4.25) {permutation-invariant set encoder};
+\node[T,circle] at (0.9,-0.55) {1};
+\node[T,circle] at (2.45,-0.95) {2};
+\node[P,circle] (n3) at (1.9,-1.45) {}; \node[num] at (n3) {3};
+\node[N,rectangle] at (3.4,0.55) {4};
+\node[N,rectangle] at (3.05,1.25) {5};
+\node[T,rectangle] at (-0.9,-0.45) {6};
+\node[T,circle] at (1.2,-1.0) {7};
+\node[T,diamond] at (-1.05,-1.05) {8};
+\node[T,circle] at (2.75,-1.45) {9};
+\node[T,circle] at (1.5,-0.55) {10};
+\node[T,tri] at (0.9,0.6) {11};
+\node[P,tri] (n12) at (-1.0,0.5) {}; \node[num] at ($(n12)+(0,-0.03)$) {12};
+\node[N,hx] at (3.5,-2.2) {13};
+\node[P,tri] (n14) at (1.35,0.95) {}; \node[num] at ($(n14)+(0,-0.03)$) {14};
+\node[P,circle] (n15) at (2.3,-1.75) {}; \node[num] at (n15) {15};
+\node[T,circle] at (0.75,-3.05) {16};
+\node[T,circle] at (1.65,-3.05) {17};
+\node[font=\normalsize] at (0.75,-3.5) {sum\\pooling};
+\node[font=\normalsize] at (1.65,-3.5) {attention\\pooling};
+\end{tikzpicture}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}\centering
+{\fontsize{7}{9}\selectfont
+\tikzset{lg/.style={draw=black,thick,inner sep=0pt,minimum size=6pt}}%
+\newcommand{\lsym}[1]{\tikz[baseline=-0.6ex]\node[lg,#1]{};}%
+\lsym{circle,fill=black}~trained on the meta-task\quad
+\lsym{circle,fill=white}~not trained\quad
+\lsym{circle,fill=gray!40}~pre-trained on another task\\[2pt]
+\lsym{circle}~raw table\quad
+\lsym{rectangle}~meta-features\quad
+\lsym{regular polygon,regular polygon sides=3,minimum size=9pt}~image or tensor\quad
+\lsym{diamond,minimum size=7pt}~graph\quad
+\lsym{regular polygon,regular polygon sides=6,minimum size=8pt}~ontology}
+
+\vspace{8pt}
+{\fontsize{7}{10}\selectfont
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+\textbf{1}~\pname{} (this paper) & \textbf{10}~Zajko and Wo\'znica \cite{Zajko2025}\\
+\textbf{2}~Dataset2Vec \cite{jomaa2021} & \textbf{11}~Maldonado et al.\ \cite{Maldonado2025}\\
+\textbf{3}~TabPFN \cite{hollmann2025} & \textbf{12}~AutoIRAD \cite{Dagan2024}\\
+\textbf{4}~PyMFE \cite{rivolli2022} & \textbf{13}~SeFNet \cite{Woznica2026}\\
+\textbf{5}~ECoL \cite{lorena2019} & \textbf{14}~ClustRecNet \cite{bakhtyari2026clustrecnet}\\
+\textbf{6}~MetaBu \cite{rakotoarison2022} & \textbf{15}~TabMF \cite{kamel2026tabmf}\\
+\textbf{7}~Dida \cite{debie2020} & \textbf{16}~DeepSets$^\dagger$ \cite{zaheer2017}\\
+\textbf{8}~TRIO \cite{cohenshapira2021} & \textbf{17}~Set Transformer$^\dagger$ \cite{lee2019}\\
+\textbf{9}~liltab \cite{Pludowski2024} & \\
+\end{tabular}}
+
+\medskip
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1.5cm,y=0.5cm,font=\Large,
+  m/.style={font=\small\sffamily\bfseries,inner sep=0.5pt,minimum size=17pt,draw=black,thick},
+  tri/.style={regular polygon,regular polygon sides=3,inner sep=-1pt,minimum size=24pt},
+  hx/.style={regular polygon,regular polygon sides=6,inner sep=-1pt,minimum size=22pt},
+  T/.style={m,fill=black,text=white}, N/.style={m,fill=white,text=black}, P/.style={m,fill=gray!40},
+  num/.style={font=\small\sffamily\bfseries,inner sep=0.4pt}]
+\foreach \yy/\lab in {1/hand-crafted\\meta-features, 6.9/pre-trained\\tabular models}
+  {\fill[gray!8] (-0.5,\yy-0.7) rectangle (9.5,\yy+0.7); \node[anchor=east,align=right,gray!70!black] at (-0.6,\yy) {\lab};}
+\fill[gray!8] (-0.5,1.9) rectangle (9.5,6.0); \node[anchor=east,align=right,gray!70!black] at (-0.6,3.95) {learned for\\meta-learning};
+\draw[thick,->] (-0.5,0) -- (9.6,0);
+\foreach \y in {2017,...,2026} {\draw (\y-2017,0.12) -- (\y-2017,-0.12); \node[below] at (\y-2017,-0.15) {\y};}
+\node[N,rectangle] at (1,1) {5}; \node[N,rectangle] at (5,1) {4};
+\node[T,circle] at (3,2.6) {7};
+\node[T,circle] at (4,2.6) {2}; \node[T,diamond] at (4,3.95) {8};
+\node[T,rectangle] at (5,2.6) {6};
+\node[T,circle] at (7,2.6) {9}; \node[P,tri] (b12) at (7,3.95) {}; \node[num] at ($(b12)+(0,-0.05)$) {12};
+\node[T,circle] at (8,2.6) {10}; \node[T,tri] at (8,3.95) {11};
+\node[T,circle] at (9,2.6) {1}; \node[N,hx] at (9,3.95) {13};
+\node[P,tri] (b14) at (8,5.3) {}; \node[num] at ($(b14)+(0,-0.05)$) {14};
+\node[P,circle] (b15) at (9,5.3) {}; \node[num] at (b15) {15};
+\node[m,circle,draw=gray,fill=gray!15] (v1) at (6,6.9) {}; \node[num] at (v1) {3};
+\node[m,circle,draw=gray,fill=gray!15] (v2) at (8,6.9) {}; \node[num] at (v2) {3};
+\node[P,circle] (v3) at (9,6.9) {}; \node[num] at (v3) {3};
+\draw[->,gray,dashed] (v1) -- (v2); \draw[->,gray,dashed] (v2) -- (v3);
+\end{tikzpicture}}
+\end{minipage}

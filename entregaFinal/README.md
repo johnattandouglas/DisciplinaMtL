@@ -1,39 +1,51 @@
 # Entrega final
 
-Artigo final no formato do IJCNN 2027 e a apresentação de 15 minutos que o resume. O artigo condensa a versão longa do
-trabalho e compara catorze representações de datasets com recomendações que não usam representação (a constante das
-configurações mais populares e vizinhos ao acaso) em doze meta-tarefas tabulares. Também propõe a margem de melhoria $H$,
-calculada só da matriz de desempenho, e o extrator FAST.
+Artigo no formato do IJCNN 2027, "The Shortcomings of Dataset Representations in Meta-Learning and the Power of
+Randomness: A Scoping Review", seu material suplementar e a apresentação de 15 minutos. O artigo faz uma revisão de
+escopo (PRISMA-ScR) das representações aprendidas de datasets para meta-aprendizagem e testa, em três meta-tarefas
+clássicas (otimização de hiperparâmetros, seleção de algoritmos e recomendação de pipelines), se catorze
+representações superam vizinhos aleatórios e uma representação aleatória. Também testa a meta-aprendizagem do
+Auto-sklearn em datasets fora da sua base de meta-conhecimento.
 
 ## Pastas
 
-- `paperIJCNN/`: código do Overleaf (template IEEE conference, `IEEEtran.cls`) e o PDF compilado.
-  - `main.tex`: o artigo, 6 páginas com as referências, o limite sem custo do IJCNN 2027.
-  - `refs.bib`: referências.
-  - `img/margin_gain.pdf`: figura da margem, gerada por `img/fig_margin_gain.py` a partir das contagens da Tabela I.
-  - `img/headroom_k.png`: valor do k-NN contra k (rasterizada a 600 dpi para não embutir fontes Type 3).
-  - Texto em vermelho (`\pend{}`) marca resultados que ainda estão rodando.
-- `apresentacao/`: os 14 slides (no máximo um por minuto), com notas do apresentador. A versão editável está no
-  Google Slides ("Rethinking Dataset Representations in Meta-Learning (IJCNN 2027 talk)", no Google Drive do autor).
+- `paperIJCNN/`: código do Overleaf (template IEEE conference, `IEEEtran.cls`) e os PDFs compilados.
+  - `main.tex` e `main.pdf`: o artigo, 6 páginas com as referências.
+  - `supplementary.tex` e `supplementary.pdf`: material suplementar (protocolo e fluxo PRISMA-ScR da revisão, dados
+    extraídos, configurações das representações, testes, alinhamento e o experimento do Auto-sklearn).
+  - `refs.bib`: referências dos dois documentos.
+  - `img/venn.tex`: Fig. 1 (TikZ), métodos da revisão em três conjuntos e linha do tempo.
+  - `img/random_k.pdf`: Fig. 2, valor do k-NN contra k nas três meta-tarefas.
+  - `tables/`: tabelas geradas a partir dos resultados (`random_results.tex` no artigo, `alignment.tex` no suplementar).
+  - `experimentos/`: código e resultados dos experimentos da Seção IV.
+    - `random_baselines.py`: compara cada representação com vizinhos aleatórios, com a representação aleatória e com
+      um conjunto de 1.000 representações aleatórias (teste de Monte Carlo com Holm), e mede o alinhamento com o
+      desempenho. Lê os dados e as representações do repositório ICML-2027 e reproduz o 1-NN da avaliação unificada.
+    - `tabelas.py` e `fig_random_k.py`: geram `tables/` e `img/random_k.pdf`.
+    - `resultados/`: saídas (`summary_<TAREFA>.csv`, `kcurve_<TAREFA>.csv`, `random_baselines.txt`).
+- `apresentacao/`: os 14 slides, com notas do apresentador. A versão editável está no Google Slides. Os slides
+  seguem a versão anterior do artigo (popularidade das configurações) e precisam ser refeitos para a versão atual.
   - `apresentacao.pptx` e `apresentacao.pdf`: exportados do Google Slides; o `.pptx` traz as notas.
-  - `build_pptx.py`: gerou a primeira versão do `.pptx` enviada ao Google Slides. Os ajustes finais de layout foram
-    feitos direto no Google Slides, então a referência é o arquivo de lá.
-  - `versao_html/`: a mesma apresentação em HTML (`apresentacao.html`, uma página só, e `apresentacao_html.pdf`, com as
-    notas nas últimas páginas). `fonte/` tem os arquivos do deck e `build_deck_html.py` junta `fonte/` no HTML.
+  - `build_pptx.py`: gerou a primeira versão do `.pptx` enviada ao Google Slides.
+  - `versao_html/`: a mesma apresentação em HTML.
 
-## Como compilar
+## Como reproduzir
 
-Artigo (pdfLaTeX e BibTeX):
+Experimentos (Python do ambiente do repositório ICML-2027, cerca de 5 minutos em CPU):
+
+```
+cd paperIJCNN/experimentos
+python random_baselines.py --icml-root "<caminho do repositório ICML-2027>" --out resultados
+python tabelas.py resultados ../tables
+python fig_random_k.py resultados ../img/random_k.pdf
+```
+
+Artigo e suplementar (pdfLaTeX e BibTeX):
 
 ```
 cd paperIJCNN
 latexmk -pdf main.tex
+latexmk -pdf supplementary.tex
 ```
 
-Versão HTML da apresentação (o PDF sai da impressão do HTML no Edge ou no Chrome):
-
-```
-cd apresentacao/versao_html
-python build_deck_html.py fonte apresentacao.html
-msedge --headless=new --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf=apresentacao_html.pdf apresentacao.html
-```
+O experimento do Auto-sklearn está em `../Entrega4/hpo/` (Atividade 4).

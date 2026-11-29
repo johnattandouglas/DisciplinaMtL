@@ -1,10 +1,9 @@
 %%%%%%%% IJCNN 2027 paper (IEEE conference template, IEEEtran) %%%%%%%%
-% Condensed from the ICML 2027 draft (Overleaf 6b02e285c19bcfbb4ef61567), 28/11/2026.
-% IJCNN 2027 rules: at most 6 pages including figures, tables, references and appendices (up to 4 extra pages at a
-% charge), Letter paper, two columns, 10 pt Times, no page numbers, PDF only.
-% Red text (\pend) marks results still running, as in the ICML draft. Replace it when the runs finish.
-% img/margin_gain.pdf is built by img/fig_margin_gain.py from the counts of Table I; update both together.
-% img/headroom_k.png is the ICML figure headroom_k.pdf rasterized at 600 dpi (the PDF embedded Type 3 fonts).
+% IJCNN 2027 rules: 6 pages including figures, tables and references, plus up to 4 extra pages at a charge; Letter
+% paper, two columns, 10 pt Times, no page numbers, PDF only. The authors accepted up to 1.5 extra pages for the
+% scoping review. supplementary.tex holds the details of the review and of the experiments and compiles to its own PDF.
+% Numbers of Section IV: experimentos/random_baselines.py (resultados/), tables from experimentos/tabelas.py
+% (tables/), Fig. 2 from experimentos/fig_random_k.py. Fig. 1 is img/venn.tex (TikZ).
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
 
@@ -14,18 +13,17 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,calc}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Lce}{\mathcal{L}_{\mathrm{CE}}}
 \newcommand{\pname}{FAST}   % Fast Attention over Sets of Tables
 \newcommand{\nbest}{b}
-\definecolor{addgreen}{RGB}{0, 128, 0}
-\newcommand{\add}[1]{#1}  % the whole paper is a new condensed text, so the green marking is not used here
-\newcommand{\pend}[1]{\textcolor{red}{#1}}
 
 \begin{document}
 
-\title{Rethinking Dataset Representations in Meta-Learning: The Limits of Similarity and Why Popularity Also Matters}
+\title{The Shortcomings of Dataset Representations in Meta-Learning and the Power of Randomness: A Scoping Review}
 
 % Authors: to be filled in by the authors (IEEE format, one \IEEEauthorblockN/\IEEEauthorblockA per author).
 \author{\IEEEauthorblockN{Author Names}
@@ -36,159 +34,147 @@ email}}
 \maketitle
 
 \begin{abstract}
-Meta-learning recommends configurations for a new dataset from the results of similar past datasets, and assumes that a better dataset representation gives a better recommendation. A scoping review of learned dataset representations shows that most studies never compare with the configurations that are best on average, which need no representation. We run that comparison for fourteen representations on twelve tabular meta-tasks, against the constant recommendation of the most popular configurations and against random neighbors, which keep popularity and remove similarity. Popularity explains most of what a neighbor-based recommendation gains. With one neighbor, no representation beats the constant on \pend{eight of the twelve} meta-tasks, and with eleven neighbors random neighbors recover most of the gain of averaging. An improvement margin computed from the performance matrix alone tells where a representation can help, and no meta-task with a small margin shows more than one gain. We also propose FAST, a permutation-invariant attention extractor trained to predict the components of the best configurations of each dataset. It embeds a meta-task in seconds and matches the other representations, but it does not choose better neighbors than hand-crafted meta-features.
+Meta-learning recommends configurations for a new dataset from the results of similar past datasets, and learned dataset representations promise a better notion of similarity. We report a scoping review of learned representations of tabular datasets for meta-learning, run under a registered PRISMA-ScR protocol. The reviewed methods share no benchmark, seldom release code, and are almost never compared with random neighbors, the baseline that tells whether a representation finds better neighbors than chance. We run that comparison for fourteen representations on three classic meta-tasks: hyperparameter optimization, algorithm selection and pipeline recommendation. On the first two, at most one representation beats a random representation for any number of neighbors, and none does with a random forest as meta-model. Distances in the representations barely follow which past datasets are useful, and averaging more neighbors lets random neighbors catch up with nearly every representation. Only on pipeline recommendation do most representations beat random. A representation supervised by the best configurations of each dataset does not change this, although its training target would choose far better neighbors. The meta-learning of Auto-sklearn shares the weakness: on 87 datasets outside its meta-knowledge, it does not beat its own search without meta-learning. We recommend random baselines as a standard for meta-learning and AutoML.
 \end{abstract}
 
 \begin{IEEEkeywords}
-meta-learning, dataset representation, meta-features, warm-starting, algorithm selection
+meta-learning, dataset representation, scoping review, random baselines, AutoML, algorithm selection
 \end{IEEEkeywords}
 
 % =====================================================================
 \section{Introduction}\label{sec:intro}
 
-No algorithm or hyperparameter setting is best on every dataset \cite{Wolpert97}, and each trial costs a training run. Meta-learning reuses past results to suggest candidates for a new dataset \cite{rivolli2022}. Algorithm selection, warm-starting of hyperparameter optimization (HPO) and pipeline recommendation often share one mechanism. A meta-model embeds each dataset as $z_i=\phi(D_i)$ and copies or averages the best configurations of the datasets nearest to the new one \cite{feurer2015,wistuba2016}. The field assumes that a better representation $\phi$ gives better neighbors and therefore a better recommendation.
+No algorithm or hyperparameter setting is best on every dataset \cite{Wolpert97}, and each trial costs a training run. Meta-learning reuses past results to suggest candidates for a new dataset \cite{rivolli2022}. Algorithm selection, warm-starting of hyperparameter optimization (HPO) and pipeline recommendation often share one mechanism. A meta-model embeds each dataset as $z_i=\phi(D_i)$ and copies or averages the best configurations of the datasets nearest to the new one \cite{feurer2015,wistuba2016}. Hand-crafted meta-features filled the role of $\phi$ for years \cite{rivolli2022,lorena2019}. A recent line of work learns $\phi$ from data, on the assumption that a better representation gives better neighbors and therefore a better recommendation.
 
-This assumption is rarely tested against the obvious alternative. Some configurations are good on most datasets, so a recommender that ignores the new dataset and returns the configurations best on average is already strong \cite{pfisterer2021,feurer2022}. In our scoping review of learned dataset representations, three studies compare with this constant recommendation, one compares with random neighbors, and P{\l}udowski et al.\ \cite{Pludowski2024} report that their constant beats every warm-start. Representations are judged against each other, so a gain that comes from popularity is credited to similarity.
+The direct test of this assumption is random. Replace the nearest datasets by datasets drawn at random, or the representation by random vectors. If a representation cannot beat these baselines, its notion of similarity adds nothing. Random baselines have humbled elaborate methods before: random search in HPO \cite{bergstra2012} and in neural architecture search \cite{li2020random}, random encoders of sentences \cite{wieting2019random}, and random features in continual learning \cite{prabhu2024randumb}. In meta-learning they are almost never run.
 
-We separate the two with baselines that need no representation. The constant recommendation gives every new dataset the most popular configurations. Random neighbors replace the $k$ nearest datasets by $k$ datasets drawn at random, so they keep the popularity of a neighborhood of size $k$ and lose its similarity. We ask four research questions (RQ).
-\textbf{RQ1.} Does any representation recommend better than the constant?
-\textbf{RQ2.} When the meta-model averages $k$ neighbors, how much of the gain comes from popularity?
-\textbf{RQ3.} Can the performance matrix alone tell where a representation can gain over popularity?
-\textbf{RQ4.} Does a representation gain more when it costs more to extract, or when it is trained on what meta-learning transfers?
+We ran a scoping review of learned representations of tabular datasets for meta-learning and four research questions (RQ) guide the paper.
+\textbf{RQ1.} Which methods learn such representations, and from which signal?
+\textbf{RQ2.} How are they evaluated, and against which random baselines?
+\textbf{RQ3.} Do they beat random baselines on classic meta-tasks, and why is random hard to beat?
+\textbf{RQ4.} Does the meta-learning of an AutoML system beat its own search without meta-learning?
+Section~\ref{sec:review} answers RQ1 and RQ2 and derives the open challenges that Sections~\ref{sec:setup} and~\ref{sec:results} test to answer RQ3 and RQ4.
 
-Our contributions are the following. (i)~We show that popularity explains most of the gain of neighbor-based recommendation, and that the literature has not controlled for it. (ii)~We define an improvement margin $H$, computed from the performance matrix before any training, that adapts the gap between the single and the virtual best solver \cite{bischl2016} to neighbor-based meta-models. (iii)~We propose \pname{}, an attention extractor trained with a cross-entropy on the components of the best configurations of each training dataset. Its loss needs only the performance matrix, so it runs on every meta-task without adaptation. (iv)~We release a benchmark of fourteen representations on twelve meta-tasks with shared partitions, meta-models and paired tests.
-
-% =====================================================================
-\section{Related Work}\label{sec:related}
-
-\paragraph*{Learned dataset representations} We ran a scoping review under a registered PRISMA-ScR protocol \cite{tricco2018}. Hand-crafted meta-features and complexity measures need no training \cite{rivolli2022,lorena2018}. Dataset2Vec learns from the identity of datasets \cite{jomaa2021}, TabPFN from the targets of synthetic tasks \cite{hollmann2025}, liltab from a contrastive loss on rows of the same dataset \cite{Pludowski2024}, and TabMF from two views of the same synthetic dataset \cite{kamel2026tabmf}. Other methods learn from past results. TRIO supervises a graph network with the best algorithm \cite{cohenshapira2021}, a CNN reads datasets as tensors \cite{Maldonado2025}, AutoIRAD turns them into images for a pre-trained vision model \cite{Dagan2024}, the encoder of Zajko and Wo\'znica \cite{Zajko2025} regresses distances between performance vectors, MetaBu maps meta-features onto the Wasserstein geometry of the top configurations \cite{rakotoarison2022}, and Dida learns invariant meta-features inside a model that ranks pairs of configurations \cite{debie2020}. ClustRecNet is pre-trained to recommend clustering algorithms \cite{bakhtyari2026clustrecnet}. Kim et al.\ \cite{kim2017} train a Siamese network on image datasets so that distances between learned meta-features match distances between error vectors. The studies share no benchmark, and Dataset2Vec is the only method that other studies run. Only Zajko and Wo\'znica \cite{Zajko2025} compare with random neighbors and an oracle, and only liltab, AutoIRAD and that encoder compare with a constant recommendation. No study measures how much a representation could gain over popularity on its meta-task. Khan et al.\ \cite{khan2020} compare five recommenders on five groups of meta-features, the design closest to ours, but on one meta-task and without these controls.
-
-\paragraph*{Popularity, defaults and portfolios} Auto-sklearn 2.0 replaced the warm-start from nearest datasets \cite{feurer2015} with a portfolio chosen greedily over all training datasets \cite{feurer2022}. Learned defaults are strong baselines for HPO \cite{pfisterer2021}, and Kayali and Wang \cite{kayali2022} choose among a compact portfolio with four cheap meta-features. In algorithm selection, the single best solver (SBS) is the reference every selector must beat, and the share of the gap to the virtual best solver (VBS) that a selector closes is the standard measure \cite{bischl2016}. Surveys organize meta-learning by meta-data \cite{vanschoren2019metalearning} or by the problem solved \cite{brazdil2022metalearning}, but none says where a dataset representation enters a meta-task or whether a popularity baseline exists. We chose our meta-tasks to cover both the objective (prediction, recommendation or optimization) and the role of the representation (input of the meta-model or seed of a search).
+Our contributions are the following. (i)~A scoping review that maps learned dataset representations by what they learn from, what they read and how they are evaluated, and finds random baselines almost absent. (ii)~A comparison of fourteen representations with random neighbors and a random representation on three classic meta-tasks, with a test calibrated on an ensemble of random representations. (iii)~An account of why random is hard to beat: distances in the representations barely follow which datasets are useful, averaging neighbors erases what they do follow, and a representation supervised by the right target does not generalize from the few datasets of a meta-task. (iv)~Evidence that the meta-learning of Auto-sklearn shares the weakness, and a protocol to test Auto-sklearn 2.0 the same way.
 
 % =====================================================================
-\section{Problem, Controls and Improvement Margin}\label{sec:problem}
+\section{Scoping Review}\label{sec:review}
 
-A meta-task has datasets $D_1,\dots,D_N$, a finite set $\mathcal{C}$ of configurations (hyperparameter settings, pipelines, or model and strategy pairs) and a performance matrix $Y\in\R^{N\times|\mathcal{C}|}$. An extractor maps each dataset to $z_i=\phi(D_i)$, and a meta-model recommends configurations for a new dataset from $z$ and the rows of $Y$ of the training datasets. The extractor is the only component we change. We min-max normalize each row of $Y$, so the best configuration of a dataset scores 1 and the worst 0.
+\subsection{Method}\label{sec:review-method}
 
-\paragraph*{Meta-models} The 1-NN copies the best configuration of the nearest dataset. Its recommendation depends on the representation alone, so it measures the representation most directly. The $k$-NN averages the normalized rows of the $k$ nearest datasets. The random forest (RF) regresses the normalized row of $Y$ on $z$ and recommends the configuration with the highest prediction. It uses no neighbors and can weigh the coordinates of $z$.
+We followed PRISMA-ScR \cite{tricco2018} and a protocol registered in the Open Science Framework before the search. The review question, framed by population (tabular datasets), concept (learned representations of a whole dataset) and context (meta-learning) \cite{peters2020}, was which methods have been proposed to learn representations of tabular datasets for meta-learning. We searched seven digital libraries for studies in English from January 2010 to May 2026. A study was included if it was primary, proposed or evaluated a method to learn representations of tabular datasets, and applied it to meta-learning or AutoML. Of 195 records, 7 studies met the criteria, and a rerun of the search with OpenAlex in October 2026 found no new one. As PRISMA-ScR allows, we added five methods by expert knowledge: TabPFN, which is not framed as a representation for meta-learning, the hand-crafted PyMFE and ECoL, and MetaBu and Dida, which the libraries do not index. Snowballing from the sources of our meta-tasks in November 2026 added ClustRecNet and TabMF. The supplementary material gives the search string, the number of records at each step of identification, screening, eligibility and inclusion with the reasons for exclusion, the PRISMA-ScR flow diagram, and the data extracted from each study.
 
-\paragraph*{Controls} The \emph{constant} recommendation scores each configuration over all other datasets. It reflects popularity, needs no representation, and is the SBS. \emph{Random neighbors} replace the $k$ nearest datasets by $k$ drawn at random, which keeps popularity and removes similarity. For the RF the control is the \emph{random representation}, a vector of 32 dimensions drawn once per dataset from $U(-1,1)$. Whatever a meta-model gains with it comes from popularity and memorization. The \emph{oracle} uses the source whose best configuration scores highest on the target, the VBS over sources.
+\begin{figure*}[t]
+\centering
+\input{img/venn.tex}
+\caption{Methods of the scoping review and \pname{}. Left: the number gives the method, the shape its input and the fill its training. The three sets mark what a representation for configuration recommendation needs: supervision by past results, the raw table as input, and invariance to the order of rows and columns. Right, bottom: the same methods by year and family. TabPFN appears as v1 \cite{hollmann2023}, v2 \cite{hollmann2025} and v3.5, the version we compare. $^\dagger$Generic set encoders trained with the loss of \pname{} in our ablation.}
+\label{fig:venn}
+\end{figure*}
 
-\paragraph*{Improvement margin} Let $\bar v$ be the mean over targets of the value of the recommended configuration, with higher better. The margin of a meta-task is the gain of the oracle over the better of the two controls, in units of the gain of the oracle over random neighbors,
-\begin{equation}\label{eq:headroom}
-H=\frac{\bar v_{\mathrm{oracle}}-\max\{\bar v_{\mathrm{random}},\,\bar v_{\mathrm{constant}}\}}{\bar v_{\mathrm{oracle}}-\bar v_{\mathrm{random}}}.
-\end{equation}
-We report $H$ with one neighbor. It depends on $Y$ alone, so it can be reported before any representation is trained. The \emph{margin closed} by a representation is the share of the numerator of \eqref{eq:headroom} that it reaches. It is 0 at popularity, negative below it, and 1 at the oracle. $H$ is not the concentration of popularity. The most popular configuration is among the $\nbest$ best on 17.5\% of the HPO datasets, 30 times the uniform share, and on 5.7\% of the PIPES datasets, 51 times the uniform share. Popularity is more concentrated on PIPES, yet $H$ is 0.23 there and 0.85 on HPO. The gain of choosing the best neighbor stays small when the popular configuration is nearly as good as the best one on every dataset, even if datasets disagree on their best.
+\subsection{Findings}\label{sec:review-findings}
 
-% ======================
-\section{\pname{}: Fast Attention over Sets of Tables}\label{sec:method}
+\paragraph*{Methods (RQ1)} Fig.~\ref{fig:venn} maps the methods by three properties: whether they learn from past results, whether they read the raw table, and whether they are invariant to the order of rows and columns. Hand-crafted meta-features need no training \cite{rivolli2022,lorena2019}. Dataset2Vec, TabPFN, liltab and TabMF learn from signals that involve no configuration, such as the identity of a dataset or the targets of synthetic tasks \cite{jomaa2021,hollmann2025,Pludowski2024,kamel2026tabmf}, so none of them sees which configurations perform well, which is what a meta-task transfers. The methods that learn from past results use the best algorithm (TRIO \cite{cohenshapira2021}, AutoIRAD \cite{Dagan2024}, the CNN of Maldonado et al.\ \cite{Maldonado2025}, and ClustRecNet \cite{bakhtyari2026clustrecnet} for clustering), distances between performance vectors (Zajko and Wo\'znica \cite{Zajko2025}), the geometry of the top configurations (MetaBu \cite{rakotoarison2022}) or pairwise rankings of configurations (Dida \cite{debie2020}). Images and tensors depend on the order of rows and columns, which carries no information in a table. Only Dida and the encoder of Zajko and Wo\'znica combine the three properties. SeFNet \cite{Woznica2026} returns a similarity between two datasets rather than a vector, so it stays out of our comparison.
 
-If similarity is to add anything to popularity, the representation should place together datasets whose best configurations agree. \pname{} is trained for exactly that. Each configuration is a tuple of components, such as the hyperparameters of a network or the blocks of a pipeline. Let $\mathcal{B}_{\nbest}(i)$ be the $\nbest$ best configurations of training dataset $i$. For component $h$, the soft target $q_{i,h,v}$ is the share of value $v$ among the configurations of $\mathcal{B}_{\nbest}(i)$. A linear head $W_h$ per component predicts this share from $z_i$, and the loss averages the cross-entropy over the $G$ components and the datasets of a batch $B$,
+\paragraph*{Evaluation (RQ2)} The studies share no benchmark, and Dataset2Vec is the only method that other studies run. Table~\ref{tab:baselines} lists their baselines. Most compare with hand-crafted meta-features, a comparison that tells whether a representation beats another one, or with random search, which tells whether meta-learning beats no meta-learning. Only Zajko and Wo\'znica compare with random neighbors, which tell whether a representation finds better neighbors than chance. P{\l}udowski et al.\ \cite{Pludowski2024} report that a warm-start that ignores the new dataset beats every encoder they test. The field is young: five of the seven studies of the search date from 2024 or later, and only Dataset2Vec releases the code of its method.
+
+\begin{table}[t]
+\caption{Baselines in the experiments of each study of the review. Y: compared. N: not compared. Last column: number of meta-tasks. TabPFN, PyMFE, ECoL and SeFNet report no comparison of representations for meta-learning.}\label{tab:baselines}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}\toprule
+Method & Meta- & Random & Random & Oracle & Meta- \\
+ & features & search & neighbors & & tasks \\ \midrule
+Dataset2Vec & Y & Y & N & N & 2 \\
+Maldonado et al. & Y & N & N & N & 1 \\
+liltab & N & Y & N & N & 2 \\
+Zajko \& Wo\'znica & N & Y & Y & Y & 2 \\
+Dida & Y & N & N & N & 3 \\
+AutoIRAD & Y & N & N & N & 1 \\
+TRIO & Y & N & N & N & 1 \\
+MetaBu & Y & Y & N & N & 3 \\
+ClustRecNet & Y & N & N & N & 1 \\
+TabMF & Y & N & N & N & 2 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Meta-tasks (RQ2)} The reviewed studies evaluate 15 meta-tasks. Classified by objective (prediction, recommendation, optimization or learning the representation) and by the role of the representation (input of the meta-model, seed of a search, output, or none), they fall into five of ten boxes. Warm-starting HPO appears four times, always as a $k$-nearest-neighbor ($k$-NN) meta-model that passes the best configurations of the nearest datasets to an optimizer, and half of the meta-tasks with configurations use a $k$-NN. Only the meta-tasks of Dataset2Vec release their full meta-dataset.
+
+\subsection{Open Challenges}\label{sec:review-challenges}
+
+The findings point to five challenges. Representations are rarely compared with random baselines, so whether they find better neighbors than chance is open (C1). The dominant meta-model averages neighbors, and averaging can make the choice of neighbors irrelevant (C2). Only Zajko and Wo\'znica measure whether the distances of a representation follow the distances between performance vectors; the other studies judge a representation only through its final recommendation (C3). Few methods learn from the results of past configurations, the signal a meta-task transfers, and a meta-task offers tens to hundreds of datasets to learn that signal from (C4). AutoML systems use the same nearest-dataset mechanism, and whether it helps on datasets outside their meta-knowledge is contested: Auto-sklearn gained from it in a leave-one-dataset-out study \cite{feurer2015autosklearn}, and its versions with and without meta-learning were comparable on 100 other datasets \cite{eldeeb2022automlbench} (C5).
+
+% =====================================================================
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Meta-Tasks}\label{sec:metatasks}
+
+We take one classic meta-task for each of three uses of meta-learning: optimization, algorithm selection and pipeline recommendation. Each has datasets $D_1,\dots,D_N$, a finite set $\mathcal{C}$ of configurations and a performance matrix $Y\in\R^{N\times|\mathcal{C}|}$. \emph{Optimization:} HPO \cite{jomaa2021}, the warm-start task of Dataset2Vec, recommends one of 3{,}456 MLP configurations for 120 UCI datasets, scored by one minus the ADTM (the normalized validation accuracy of the recommended configuration), on its five official splits. \emph{Algorithm selection:} NN vs.\ GBDT \cite{mcelfresh2023neural} selects one of 16 algorithms (boosted trees, neural networks and baselines) for 118 OpenML datasets, scored by test accuracy. \emph{Pipeline recommendation:} MetaML \cite{maia2025metaml} labels each of 285 datasets with one of five pipelines, scored by the accuracy of the recommended pipeline. NN vs.\ GBDT and MetaML use 5-fold cross-validation over datasets.
+
+\subsection{Representations and \pname{}}\label{sec:reps}
+
+We compare the fourteen representations of the review: PyMFE \cite{rivolli2022}, ECoL \cite{lorena2019}, Dataset2Vec, TabPFN v3.5, MetaBu, Dida, TRIO, TabMF, the encoder of Zajko and Wo\'znica, AutoIRAD, the CNN of Maldonado et al., liltab, ClustRecNet as a frozen extractor, and \pname{}. ECoL is not available on NN vs.\ GBDT, and MetaBu needs a distribution of configurations and does not apply to MetaML. Representations that learn from past results see only the training rows of $Y$ of each fold, and every target is embedded by the extractor of the fold in which it is a test dataset. The supplementary material lists the settings of each method and our departures from the originals.
+
+\pname{} (Fast Attention over Sets of Tables) tests whether supervision by what a meta-task transfers finds better neighbors (C4). Let $\mathcal{B}_{\nbest}(i)$ be the $\nbest$ best configurations of training dataset $i$, and $q_{i,h,v}$ the share of value $v$ of component $h$ (a hyperparameter, an algorithm, a pipeline block) among them. A linear head $W_h$ per component predicts this share from $z_i$, and the loss averages the cross-entropy over the $G$ components and the datasets of a batch $B$,
 \begin{equation}\label{eq:ce}
 \Lce = \frac{1}{|B|}\sum_{i\in B}\frac1G\sum_{h=1}^{G}\Big(-\sum_v q_{i,h,v}\log\operatorname{softmax}(W_h z_i)_v\Big).
 \end{equation}
-Because the heads are linear, datasets whose best configurations share values must receive embeddings that give similar predictions. Unlike Kim et al.\ \cite{kim2017}, MetaBu and Zajko and Wo\'znica \cite{Zajko2025}, we impose no target distance between datasets.
+Linear heads force datasets whose best configurations share values to receive embeddings that give similar predictions. The extractor reads the raw table, target included: an attention block of the Set Transformer \cite{lee2019} relates the cells of each row, a gated mean with four learned queries pools the rows, and two MLPs give $z\in\R^{32}$. Rows meet only through the mean, so $z$ is invariant to permutations of rows and columns, and \pname{} has the three properties of Fig.~\ref{fig:venn}. It has 0.21 million parameters and chooses the epoch by the regret of validation datasets.
 
-The extractor reads the raw table, features and target, as a matrix of cells $x_{rc}$ whose last column is the target. Each cell is embedded as $e_{rc}=W_e x_{rc}+t_{\mathbf{1}[c=\text{target}]}\in\R^{64}$. The attention block of the Set Transformer \cite{lee2019} with 4 heads relates each feature to the others and to the target within a row, and the row is the mean $\bar h_r$ of its cells. Four learned queries $A$ give gates $a_r=\sigma(\bar h_r A)\in(0,1)^4$, the gated mean $g=\mathrm{LN}(\frac{1}{n_r}\sum_r a_r\otimes\bar h_r)$ pools the rows, and two MLPs map $g$ to $z\in\R^{32}$. Rows meet only through the gated mean, so $z$ is invariant to permutations of rows and columns. The extractor has 0.21 million parameters and is trained from scratch on random views of each dataset (at most 1{,}024 rows and 127 features). Validation datasets choose the epoch by the regret that each suffers with the best configurations of its nearest training dataset, and test datasets never enter training. A new dataset is embedded from its raw table alone.
+\subsection{Meta-Models, Random Baselines and Tests}\label{sec:protocol}
 
-% =====================================================================
-\section{Experimental Protocol}\label{sec:protocol}
+The $k$-NN averages the min-max normalized rows of $Y$ of the $k$ nearest datasets and recommends the best configuration, with Euclidean distance after per-column min-max scaling; we report $k=1$, 11 and 30, and Fig.~\ref{fig:randomk} goes up to 60. The random forest (RF) regresses the normalized row of $Y$ on $z$ and recommends the configuration with the highest prediction. Two random baselines need no representation. \emph{Random neighbors} replace the $k$ nearest datasets by $k$ drawn at random; their expected value is exact for $k=1$ and averaged over 200 draws otherwise. The \emph{random representation} gives each dataset 32 dimensions drawn once from $U(-1,1)$ and is the control of the RF. As a reference that is not a method, the \emph{oracle $q$} uses the training target of \pname{} itself, computed from the row of $Y$ of every dataset, as a representation.
 
-\paragraph*{Meta-tasks} Table~\ref{tab:headroom} lists the twelve meta-tasks. HPO is the warm-start task of Dataset2Vec \cite{jomaa2021}. PIPES records the accuracy of pipelines of five blocks on OpenML datasets \cite{maia2025}. IR selects a model and a balancing strategy for imbalanced regression \cite{avelino2025}. Tune or not decides whether tuning an SVM beats its defaults \cite{mantovani2019}, and with two configurations it illustrates the setting rather than tests representations. MetaML labels each dataset with one of five pipelines \cite{maia2025metaml}. SCALING chooses among six scaling techniques, scored by their mean accuracy over twelve classifiers \cite{amorim2023,amorim2025metascaler}. XGB is the XGBoost warm-start of liltab \cite{Pludowski2024}. LCBench gives MLP configurations \cite{zimmer2021}, TabRepo configurations of model families \cite{salinas2024tabrepo}, HPO-B three search spaces filled by its official surrogates \cite{pinedaarango2021hpob}, NN vs.\ GBDT sixteen algorithms \cite{mcelfresh2023neural}, and AMLB fourteen AutoML frameworks \cite{gijsbers2024amlb}.
-
-\paragraph*{Representations} PyMFE \cite{rivolli2022} and ECoL \cite{lorena2018} are hand-crafted. Dataset2Vec \cite{jomaa2021}, TabPFN v3.5 \cite{hollmann2025} and TabMF \cite{kamel2026tabmf} learn from signals other than past results. MetaBu, Dida and TRIO learn from past results and see only the training rows of $Y$ of each fold. We reimplemented the encoder of Zajko and Wo\'znica \cite{Zajko2025}, AutoIRAD, the CNN of Maldonado et al.\ \cite{Maldonado2025} and liltab, and use ClustRecNet as a frozen extractor. With \pname{} these are fourteen representations. MetaBu needs a distribution of configurations per dataset and does not apply to tune or not and MetaML. Several methods run outside the setting they were built for. ClustRecNet was pre-trained on clustering, Dida ranks pairs of configurations of one algorithm, and TRIO is supervised by the best algorithm. \pname{} needs no adaptation, since its loss uses only the performance matrix.
-
-\paragraph*{Protocol and tests} Every meta-task uses 5-fold cross-validation over datasets, and every target is embedded by the extractor of the fold in which it is a test dataset. All representations face the same folds, distance (Euclidean after per-column min-max scaling), meta-models and controls. Extractors trained from scratch use one seed per fold. We compare with paired Wilcoxon tests over targets and Holm correction over representations, and we do not read the absence of significance as equivalence.
+A representation beats random when its mean value over targets exceeds that of a random representation. We draw 1{,}000 random representations, evaluate each exactly like the real ones, and compute a two-sided Monte Carlo $p$ with Holm correction over the representations. This null keeps the dependence between the targets of one embedding. A Wilcoxon test over targets is not valid here, because the value of a random neighbor set is skewed and often tied, and in our runs it flagged even the random representation. The RF is compared with the RF on the random representation by a paired Wilcoxon test over targets, with Holm correction. Our implementation reproduces the 1-NN values of the unified evaluation of the benchmark to the last digit.
 
 \begin{table*}[t]
-\caption{Meta-tasks ($N$ datasets, $|\mathcal C|$ configurations), controls with one neighbor, improvement margin $H$, value of \pname{} with the 1-NN and the RF (margin closed in parentheses, negative is below popularity), and number of the fourteen representations (thirteen without MetaBu) that beat the constant (Holm $p<0.05$). Values are means over targets, and higher is better (one minus ADTM on HPO, F1 on IR, AUC on XGB, normalized score on TabRepo and AMLB, and accuracy elsewhere). On tune or not and MetaML the oracle scores 1 by construction. \pend{Values in red are still running.}}\label{tab:headroom}
-\centering\footnotesize\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{0.95}
-\begin{tabular}{lrrcccccccc}
-\toprule
- & & & & & & & \multicolumn{2}{c}{\pname{}} & \multicolumn{2}{c}{Beat the constant} \\
-\cmidrule(lr){8-9}\cmidrule(lr){10-11}
-Meta-task & $N$ & $|\mathcal C|$ & Constant & Random & Oracle & $H$ & 1-NN & RF & 1-NN & RF \\
-\midrule
-HPO & 120 & 3{,}456 & 0.814 & 0.788 & 0.955 & 0.85 & 0.811 ($-0.02$) & 0.829 (0.10) & 0/14 & 3/14 \\
-PIPES & 105 & 8{,}873 & 0.794 & 0.695 & 0.824 & 0.23 & 0.716 ($-2.66$) & 0.785 ($-0.31$) & 0/14 & 1/14 \\
-IR & 215 & 42 & 0.300 & 0.217 & 0.346 & 0.35 & 0.241 ($-1.32$) & 0.285 ($-0.35$) & 0/14 & 0/14 \\
-Tune or not & 151 & 2 & 0.651 & 0.543 & 1.000 & 0.76 & 0.671 (0.06) & 0.645 ($-0.02$) & 0/13 & 0/13 \\
-MetaML & 285 & 5 & 0.361 & 0.286 & 1.000 & 0.89 & 0.414 (0.08) & 0.430 (0.11) & 2/13 & 3/13 \\
-SCALING & 382 & 6 & 0.825 & 0.823 & 0.837 & 0.84 & 0.831 (0.51) & 0.832 (0.53) & 7/14 & 12/14 \\
-XGB & 99 & 100 & 0.834 & 0.779 & 0.874 & 0.42 & 0.787 ($-1.16$) & 0.831 ($-0.06$) & 0/14 & 7/14 \\
-LCBench & 35 & 2{,}000 & 0.790 & 0.712 & 0.814 & 0.23 & 0.752 ($-1.61$) & 0.784 ($-0.28$) & 0/14 & 0/14 \\
-TabRepo & 244 & 1{,}468 & 0.890 & 0.866 & 0.995 & 0.81 & 0.888 ($-0.02$) & 0.897 (0.06) & \pend{1/13} & \pend{11/13} \\
-NN vs.\ GBDT & 118 & 16 & 0.855 & 0.834 & 0.877 & 0.50 & 0.839 ($-0.76$) & 0.851 ($-0.20$) & \pend{0/13} & \pend{0/13} \\
-HPO-B 5965 & \pend{54} & 1{,}000 & 0.890 & 0.875 & 0.901 & 0.40 & 0.897 (0.68) & 0.886 ($-0.42$) & \pend{5/13} & \pend{0/13} \\
-HPO-B 5971 & \pend{54} & 1{,}000 & 0.882 & 0.858 & 0.905 & 0.48 & 0.882 ($-0.03$) & 0.888 (0.25) & \pend{0/13} & \pend{0/13} \\
-HPO-B 5527 & \pend{54} & 1{,}000 & 0.849 & 0.827 & 0.891 & 0.66 & 0.873 (0.58) & 0.868 (0.46) & \pend{1/13} & \pend{3/13} \\
-AMLB & 104 & 14 & 0.950 & 0.856 & 0.999 & 0.34 & 0.881 ($-1.42$) & 0.918 ($-0.67$) & \pend{0/13} & \pend{0/13} \\
-\bottomrule
-\end{tabular}
+\caption{Gain of each representation over random, in points (value $\times100$). Columns $k$: $k$-NN minus random neighbors with the same $k$. Column RF: RF on the representation minus RF on the random representation. First row: value of the random baseline. $^{*}$: above random after Holm correction ($p<0.05$; $k$-NN against 1{,}000 random representations, RF by paired Wilcoxon). Values: one minus ADTM on HPO, accuracy on NN vs.\ GBDT and MetaML. --: not available. The oracle $q$ sees the target and scores 1 on MetaML, where it is omitted.}\label{tab:random}
+\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\input{tables/random_results.tex}
 \end{table*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{img/headroom_k.png}
-\caption{Top-1 value of the $k$-NN against the number $k$ of neighbors, for \pname{} (``ours'' in the legend), the range of the references, random and oracle neighbors, the true targets of \pname{} used as representation (oracle $q$) and the constant. On tune or not and MetaML the neighbors vote. \pend{Update when the new runs finish.}}\label{fig:headroom-k}
+\includegraphics[width=\textwidth]{img/random_k.pdf}
+\caption{Value of the $k$-NN against the number $k$ of neighbors (log scale). Random neighbors and the random representation catch up with the representations on HPO and NN vs.\ GBDT, and even the oracle $q$ loses its advantage on NN vs.\ GBDT by $k=30$. On MetaML random stays far below. The oracle $q$ scores 1 on MetaML and is not shown there.}\label{fig:randomk}
 \end{figure*}
 
 % =====================================================================
 \section{Results}\label{sec:results}
 
-\subsection{Popularity Sets the Bar}\label{sec:res-pop}
+\subsection{C1: Representations Rarely Beat Random}\label{sec:c1}
 
-Table~\ref{tab:headroom} answers RQ1. With the 1-NN, no representation beats the constant on \pend{eight of the twelve} meta-tasks. On PIPES and IR every representation is below it, and on IR the closest is ECoL (0.261 against 0.300). A comparison among representations alone hides this. On PIPES the Friedman test separates the representations ($p\le6.4\cdot10^{-4}$), and the constant still beats all of them.
+Table~\ref{tab:random} answers the first part of RQ3. On HPO and NN vs.\ GBDT, at most one representation beats a random representation for each $k$, and with the RF none does. Most gains are positive but close to what random representations reach by chance. On HPO with one neighbor, 95\% of the 1{,}000 random representations score between 76.3 and 80.9. Five representations land just above that range, up to 82.2 for ECoL, but with fourteen comparisons none survives the Holm correction. This holds for hand-crafted meta-features and learned representations alike, \pname{} included. On MetaML the picture reverses. Ten of the thirteen representations beat random with one neighbor and ten with the RF, by up to 27 points. The oracle $q$ beats random on HPO and NN vs.\ GBDT, so the room to gain over random exists. The representations do not reach it.
 
-The RF narrows the gap but rarely closes it. When the representation carries no information, its splits fall on noise and average out over the trees, so its prediction moves toward the mean row of the training datasets, which is the popular configuration. The random representation shows this. On the first eight meta-tasks of Table~\ref{tab:headroom} it ties with the constant under the RF on all but HPO, where it beats it (0.837 against 0.814), so on HPO the RF gains without any information about the dataset. The RF and the $k$-NN with many neighbors are protected by popularity, and the 1-NN is not. \pend{Over those eight meta-tasks (110 pairs of meta-task and representation), the 1-NN loses to the constant in 37 pairs, the 11-NN in one and the RF in one} (Holm $p<0.05$).
+\subsection{C2: Averaging Erases the Choice of Neighbors}\label{sec:c2}
 
-SCALING behaves differently. With the RF, 12 of the 14 representations beat the constant, \pname{} among them ($p\le0.001$). PyMFE leads, and its landmarking group alone, the accuracy of simple classifiers on the dataset, matches or exceeds it. The target of SCALING is the accuracy of classifiers, which landmarkers measure directly. TabRepo is the other meta-task where most representations beat the constant with the RF (\pend{11 of 13}).
+Fig.~\ref{fig:randomk} shows why the $k$-NN makes random hard to beat. From $k=1$ to $k=30$, random neighbors gain 4.3 points on HPO and 2.1 on NN vs.\ GBDT, more than most representations, and at $k=30$ no representation leads them by more than 2.1 and 0.4 points (Table~\ref{tab:random}). The mean of many rows depends little on which rows enter it, so the choice of neighbors, the only thing a representation contributes, matters less as $k$ grows. On NN vs.\ GBDT even the oracle $q$ loses its advantage by $k=30$. On MetaML random neighbors gain only 3.8 points and stay far below the representations. A plausible reason, which we leave to future work, is that configurations good on many datasets exist on HPO and NN vs.\ GBDT, so a random neighborhood already contains them, while on MetaML no pipeline is right for more than about a third of the datasets. A comparison through a $k$-NN therefore needs random neighbors with the same $k$.
 
-The answer to RQ1 is that representations rarely beat the constant with the 1-NN, the meta-model that depends on the representation alone. With the RF they beat it on SCALING, TabRepo and XGB, and a few do on HPO, MetaML, PIPES and one search space of HPO-B, but on HPO the RF gains as much with a random representation.
+\subsection{C3: Distances Barely Follow Usefulness}\label{sec:c3}
 
-\subsection{Random Neighbors Recover Most of the Gain of Averaging}\label{sec:res-k}
+A representation helps a $k$-NN only if a dataset near the target in $z$ is also a good source for it. For each target we take the Spearman correlation between the distance to every source and the value of that source's best configuration on the target, with the sign set so that positive means nearer sources are better, and average it over targets (supplementary material). On HPO this alignment is at most 0.10 and is above random for three representations only. On NN vs.\ GBDT it is positive for all thirteen but between 0.05 and 0.15, against 0.28 and 0.38 for the oracle $q$ on the two meta-tasks. The 1-NN needs more than a weak trend over all sources; it needs the single nearest dataset to be good. The representations choose sources at the 39th to 54th percentile of all sources, where a random source lies at the 50th and the oracle $q$ at the 32nd on HPO and the 8th on NN vs.\ GBDT. Random is hard to beat because the representations are close to random where it matters.
 
-A $k$-NN that averages more neighbors recommends better, and one could credit the gain to the representation. Random neighbors with the same $k$ show that it comes from popularity (Fig.~\ref{fig:headroom-k}). From $k=1$ to $k=11$, \pname{} improves its ADTM on HPO from 0.1885 to 0.1681, its accuracy on PIPES from 0.716 to 0.789 and its F1 on IR from 0.241 to 0.292, and 11 random datasets improve almost as much (0.174, 0.772 and 0.288). At $k=11$ \pname{} leads random neighbors by 0.006 of ADTM ($p=0.50$), 0.017 of accuracy ($p=1.4\cdot10^{-5}$) and 0.003 of F1 ($p=0.0035$). On HPO, 30 random neighbors even beat the constant (ADTM 0.169 against 0.187, $p=0.023$). On the five meta-tasks of Fig.~\ref{fig:headroom-k}, the random representation does not differ from random neighbors (Holm $p\ge0.097$). MetaML is the exception, where \pname{} and most references stay above random neighbors for every $k$.
+\subsection{C4: Supervision Does Not Generalize from Few Datasets}\label{sec:c4}
 
-The answer to RQ2 is that most of the gain of averaging comes from popularity on HPO, PIPES and IR, and that similarity adds a clear share only on MetaML. A comparison through a $k$-NN therefore needs random neighbors with the same $k$ as a baseline.
+\pname{} is trained to predict the oracle $q$, which chooses far better neighbors than any representation, yet \pname{} does not beat random on HPO or NN vs.\ GBDT. The signal is right; learning it fails. On HPO the trained heads predict the target better than its mean on training datasets but not on test datasets (cross-entropy 1.136 against 1.118, $p=0.23$). Each training dataset is one example of the map from a table to its best configurations, and our meta-tasks offer 75 to 182 training datasets per fold. Neither the extractor nor the loss is the bottleneck. In ablations on HPO and two other meta-tasks of the benchmark (supplementary material), a hierarchical DeepSets \cite{zaheer2017}, a two-level Set Transformer \cite{lee2019} and the encoder of Dataset2Vec trained from scratch with our loss, and four variants of the loss, do not differ from \pname{} (Holm $p\ge0.084$), and six other distances change neither its value nor its chosen neighbors (Holm $p\ge0.36$).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{img/margin_gain.pdf}
-\caption{Share of the representations that beat the constant (Holm $p<0.05$) on each meta-task, with the meta-tasks sorted by the margin $H$. A short line at zero marks a meta-model under which none beats it. $^\dagger$Counts still running.}\label{fig:margin}
-\end{figure}
+\subsection{C5: The Meta-Learning of AutoML Faces the Same Test}\label{sec:c5}
 
-\subsection{The Margin Tells Where Representations Cannot Gain}\label{sec:res-margin}
-
-Fig.~\ref{fig:margin} sorts the meta-tasks by $H$. Where $H\le0.35$ (LCBench, PIPES, AMLB and IR), at most one representation beats the constant with either meta-model. Between 0.40 and 0.50 the picture is mixed. Seven of the fourteen representations beat it on XGB with the RF and \pend{five of thirteen} on HPO-B 5965 with the 1-NN, but none does on HPO-B 5971 or NN vs.\ GBDT. Above 0.6, representations beat it on five of six meta-tasks, and tune or not ($H=0.76$) is the exception, with no gain under either meta-model.
-
-Inside a meta-task, the 1-NN gains over random neighbors on the targets predicted easy and rarely on the third predicted hardest. On the targets whose popular configuration is not among their best, the representations beat random neighbors on HPO, PIPES, IR, tune or not and MetaML. They pick better neighbors than chance, but that is not enough to beat the constant.
-
-The answer to RQ3 is a partial yes. A small margin anticipated the absence of gains on every meta-task, while a large margin did not guarantee them. With twelve meta-tasks this is a description and not a test.
-
-\subsection{Cost, Supervision and Why Neighbors Fail}\label{sec:res-cost}
-
-\paragraph*{Cost} Extraction is paid for each new dataset, and training once. Per dataset, extraction takes 0.011 to 0.035 seconds for \pname{}, 0.015 to 0.049 for Dida, 1.7 to 7.8 for TabPFN and 33 to 176 for ECoL. Training the five extractors of \pname{} for a meta-task takes 14 to 28 minutes on one consumer GPU. Within each meta-task, the Spearman correlation between the extraction cost of a representation and its best gain over popularity ranges from $-0.67$ to $0.21$, and none differs from zero ($p\ge0.07$, seven or eight representations each). With so few representations this is no evidence of an association, and not evidence of its absence. A user also trains the recommended configurations. On the four meta-tasks that record training times (TabRepo, AMLB, NN vs.\ GBDT and LCBench), we add the extraction time to the training time of the $k$ configurations that the 1-NN recommends, for $k=1,\dots,5$. We compare with a greedy portfolio of size $k$, which adds at each step the configuration that most raises the best result over the training datasets \cite{feurer2022} and needs no representation. \pend{In partial results, the portfolio is at least as good as every representation at the same total cost on TabRepo, NN vs.\ GBDT and LCBench for every $k$, and on AMLB up to $k=3$.}
-
-\paragraph*{Supervision} With the 1-NN, \pname{} does not differ from the seven original references (PyMFE, ECoL, Dataset2Vec, TabPFN, MetaBu, Dida and TRIO) on HPO, PIPES and IR (Holm $p\ge0.13$). On SCALING it beats the constant under every meta-model, but PyMFE and its landmarkers close more of the margin. Training on the components of the best configurations did not make its neighbors better than those of hand-crafted meta-features.
-
-\paragraph*{Why neighbors fail} \pname{} chooses neighbors at the 44th, 43rd and 39th percentile of the sources on HPO, PIPES and IR, where a random source lies at the 50th. Six alternative distances change neither its value nor its chosen neighbor (Holm $p\ge0.36$). The target carries the information, since the true shares of each dataset, used as an oracle representation, choose neighbors at the 34th, 26th and 4th percentile. What fails is generalization. On HPO the trained heads predict the target better than the mean on training datasets, and not on test datasets (cross-entropy 1.136 against 1.118 for the mean, $p=0.23$). Trained with the same loss, DeepSets \cite{zaheer2017}, the Set Transformer \cite{lee2019} and the encoder of Dataset2Vec do not differ from our extractor.
-
-The answer to RQ4 is negative on both counts. The cost of extraction does not track the gain, the portfolio matches the representations at the same total cost \pend{in partial results}, and training on what meta-learning transfers did not beat hand-crafted meta-features.
+Auto-sklearn \cite{feurer2015autosklearn} warm-starts its Bayesian optimization with configurations that were best on the nearest of the 208 OpenML datasets of its meta-base, measured by meta-features. We ran Auto-sklearn 0.15.0 on the 120 datasets of HPO, with and without this warm-start, on a holdout split of each dataset with one seed and budgets of 30, 60 and 120 seconds per dataset. Thirty-three of the 120 datasets are in its meta-base. On the 87 datasets outside it, the warm-start makes no difference at any budget (accuracy differences of $-0.005$ to $-0.004$, Wilcoxon $p=0.65$, 0.66 and 0.42). On the 33 datasets inside it, the warm-start helps at 60 seconds (Holm $p=0.033$ over the budgets). The meta-learning of Auto-sklearn thus helps where it has already seen the dataset, which is memory rather than similarity, and matches an uninformed start on new datasets. Auto-sklearn 2.0 replaced the warm-start by a portfolio and a policy selector \cite{feurer2022}. We propose to test it the same way: its portfolio against portfolios of the same size drawn at random from the same candidates, and its selected policy against a random policy, on datasets outside its meta-training data.
 
 % =====================================================================
-\section{Limitations and Conclusion}\label{sec:conclusion}
+\section{Limitations, Future Work and Conclusion}\label{sec:conclusion}
 
-All meta-models use neighbors or an RF on $z$, and a model that learns from the embedding in another way could use a representation differently. All meta-tasks are tabular, and twelve meta-tasks cannot test the link between margin and gain. Each extractor trained from scratch uses one seed per fold, and $k=11$ was chosen after seeing test results. The base-level cost covers only the four meta-tasks that record training times. The failure of the representations we tested does not show that a useful representation cannot be learned.
+One researcher screened the records and extracted the data, and five methods entered by expert knowledge, so the review may miss studies outside the seven libraries. Three meta-tasks, all tabular, cannot cover every use of meta-learning. Extractors trained from scratch use one seed per fold, several methods run outside the setting they were built for, and ECoL is missing on NN vs.\ GBDT. The Auto-sklearn runs use one seed, short budgets and the warm-start of version 0.15.0. The failure of the representations we tested does not show that a useful representation cannot be learned.
 
-Neighbor-based meta-learning gains mostly from the popularity of configurations, not from the similarity a representation encodes. Random neighbors recover most of the gain of averaging, and the improvement margin, computed from the performance matrix before any training, flags the meta-tasks where representations cannot gain. \pname{}, trained on what meta-learning transfers, embeds a meta-task in seconds and beats the constant on SCALING under every meta-model, but not more than hand-crafted meta-features. A new representation should be reported against the constant recommendation and random neighbors with the same $k$, with the share of the improvement margin it closes. Training on many more datasets, or on synthetic datasets with simulated performance matrices \cite{reif2012,munoz2018}, is a direction we leave open. The code, the performance matrices and the representations will be released publicly.
+Future work should explain why random neighbors improve with $k$ on some meta-tasks and not on others. Our hypothesis is that it depends on how many datasets share good configurations, that is, on the popularity of configurations and on how imbalanced the labels of a meta-problem are. Testing it calls for the comparison with the recommendation of the most popular configurations and for measures of how much room a meta-task leaves over them. The Auto-sklearn 2.0 protocol above is the other direction.
+
+The scoping review found a young literature that shares no benchmark and almost never compares with random. Our experiments show that the comparison matters. On optimization and algorithm selection, fourteen representations, learned or hand-crafted, rarely beat random neighbors or a random representation, because their distances barely follow which datasets are useful and averaging erases the rest. A representation supervised by the right target does not generalize from the few datasets of a meta-task, and the meta-learning of Auto-sklearn does not help on datasets it has not seen. We recommend that a new representation be reported against random neighbors with the same $k$ and against an ensemble of random representations, with its alignment with performance, on several types of meta-task, and that the meta-learning of AutoML systems be tested on datasets outside their meta-knowledge against an uninformed start. The code, the performance matrices and the representations will be released publicly.
 
 \section*{Acknowledgment}
-% Funding (from the ICML draft; the authors decide where it goes, IEEE puts sponsors in a \thanks on the title):
+% Funding (the authors decide where it goes; IEEE puts sponsors in a \thanks on the title):
 % This study was financed in part by the Coordenação de Aperfeiçoamento de Pessoal de Nível Superior - Brasil (CAPES) -
 % Finance Code 001. Computational resources provided by Apuana (CIn-UFPE, Brazil) and the Béluga cluster (Digital
 % Research Alliance of Canada) were used to train and evaluate models across different meta-tasks.
-Following the IEEE policy on AI-generated text, we disclose that Claude (Anthropic) was used to condense an earlier version of this paper and to revise its text in all sections. It did not contribute to the research questions, the methods, the experiments or the results. The authors reviewed every passage and take full responsibility for the content.
+Following the IEEE policy on AI-generated text, we disclose that Claude (Anthropic) was used to condense an earlier version of this paper, to revise its text in all sections, and to write the analysis code of the random baselines under the direction of the authors. It did not contribute to the research questions. The authors reviewed every passage and every result and take full responsibility for the content.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
