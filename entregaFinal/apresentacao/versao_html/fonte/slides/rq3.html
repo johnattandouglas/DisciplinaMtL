@@ -1,0 +1,13 @@
+<section id="rq3" class="alt">
+<p class="eyebrow">RQ3 · Meta-tasks sorted by the margin H</p>
+<h2 class="title">Small margin, no gain. Large margin, no guarantee.</h2>
+<div class="row">
+<div class="card red rise" style="--i:0"><p class="k">H ≤ 0.35</p><p class="t">LCBench 0.23 · PIPES 0.23 · AMLB 0.34† · IR 0.35</p><p class="h" style="margin-top:auto">At most 1 representation beats the constant</p></div>
+<div class="card rise" style="--i:1; border-top:8px solid #9C8A8E"><p class="k">0.40 to 0.50</p><p class="t">HPO-B 5965 0.40† · XGB 0.42 · HPO-B 5971 0.48† · NN vs. GBDT 0.50†</p><p class="h" style="margin-top:auto">Mixed. 7 of 14 on XGB, 5 of 13† on one HPO-B space, none on the others</p></div>
+<div class="card blue rise" style="--i:2"><p class="k">H ≥ 0.66</p><p class="t">HPO-B 5527 0.66† · Tune or not 0.76 · TabRepo 0.81† · SCALING 0.84 · HPO 0.85 · MetaML 0.89</p><p class="h" style="margin-top:auto">Gains on 5 of 6. Tune or not is the exception</p></div>
+</div>
+<p class="dag">† Counts still running. With twelve meta-tasks this describes the link between margin and gain; it does not test it.</p>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>The margin, computed before training anything, tells us where to look. On the four meta-tasks with a margin of 0.35 or less, at most one representation beats the constant under either meta-model. Between 0.40 and 0.50 the picture is mixed. Above 0.66, representations beat the constant on five of the six meta-tasks, and tune or not, with only two configurations, is the exception. So a small margin anticipated the absence of gains in every case, while a large margin did not guarantee them. With twelve meta-tasks this is a description, not a statistical test, and some counts are still running.</aside>
+</section>

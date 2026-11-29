@@ -1,0 +1,17 @@
+<section id="rq2">
+<p class="eyebrow">RQ2 · Averaging k neighbors</p>
+<h2 class="title">Random neighbors recover most of the averaging gain</h2>
+<table class="tbl rise" style="--i:0; font-size:28px">
+<tr><th style="width:34%; text-align:left">Meta-task</th><th style="width:16%; text-align:right">FAST, k = 1</th><th style="width:16%; text-align:right">FAST, k = 11</th><th style="width:17%; text-align:right">Random, k = 11</th><th style="width:17%; text-align:right">FAST lead</th></tr>
+<tr><td>HPO (ADTM, lower is better)</td><td>0.1885</td><td>0.1681</td><td>0.174</td><td>0.006 (p = 0.50)</td></tr>
+<tr><td>PIPES (accuracy)</td><td>0.716</td><td>0.789</td><td>0.772</td><td>0.017 (p &lt; 0.001)</td></tr>
+<tr><td>IR (F1)</td><td>0.241</td><td>0.292</td><td>0.288</td><td>0.003 (p = 0.004)</td></tr>
+</table>
+<div class="row">
+<p class="note rise" style="--i:1; flex:1; font-size:28px">On HPO, <b>30 random neighbors beat the constant</b> (ADTM 0.169 against 0.187). Averaging alone pulls every recommendation toward the popular configurations.</p>
+<p class="note rise" style="--i:2; flex:1; font-size:28px; background:#F3E3E5; border-left:8px solid #7A1C26">The exception is <b>MetaML</b>, where FAST and most references stay above random neighbors for every k.</p>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>One could argue that the 1-NN is too harsh, and that averaging more neighbors helps. It does. From one to eleven neighbors FAST improves on HPO, PIPES and imbalanced regression. But eleven random datasets improve almost as much, and at eleven neighbors FAST leads them by a few thousandths. On HPO, thirty random neighbors even beat the constant. Averaging pulls every recommendation toward the popular configurations at the same pace, whatever the representation. MetaML is the one place where similarity clearly adds something. So any comparison through a k-NN needs random neighbors with the same k as a baseline.</aside>
+</section>

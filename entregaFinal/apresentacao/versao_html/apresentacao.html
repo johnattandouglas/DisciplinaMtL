@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rethinking Dataset Representations in Meta-Learning</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+
+* { margin: 0; box-sizing: border-box; }
+html, body { background: #3a2a2d; }
+body { font: 32px/1.2 sans-serif; }
+body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important;
+  position: relative; isolation: isolate; margin: 0 auto 24px; }
+aside { display: none !important; }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+th { font-weight: 700 }
+x-shape, x-icon, x-embed { display: block }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 32%, 60% 32%, 60% 0, 100% 50%, 60% 100%, 60% 68%, 0 68%); }
+.rise { animation: none !important; }
+.notes { width: 1920px; margin: 0 auto 24px; padding: 48px 64px; background: #F7F2EE; color: #2A1B1E;
+  font: 26px/1.45 'Public Sans', Arial, sans-serif; }
+.notes h2 { font: 600 40px/1.2 'EB Garamond', Georgia, serif; color: #7A1C26; margin-bottom: 24px; }
+.notes p { margin-bottom: 18px; }
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { background: none; }
+  body > section { margin: 0; break-after: page; }
+  .notes { break-before: page; }
+}
+
+:root {
+  --red: #7A1C26;
+  --red-deep: #4E1119;
+  --blue: #3D63C9;
+  --blue-light: #AFC3F2;
+  --blue-wash: #E3E9F8;
+  --ink: #2A1B1E;
+  --body: #5B4A4E;
+  --paper: #F7F2EE;
+  --paper2: #EFE6E0;
+  --card: #FCF9F6;
+  --line: #E0D3CB;
+  --cream: #F6ECE8;
+}
+
+body { font-family: 'Public Sans', Arial, sans-serif; color: var(--ink); }
+
+section {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  counter-increment: page;
+}
+section.alt { background: var(--paper2); }
+section.dark { background: var(--red); color: var(--cream); }
+section.cover {
+  background: linear-gradient(135deg, #4E1119 0%, #7A1C26 100%);
+  color: var(--cream);
+  padding: 128px;
+  justify-content: flex-end;
+  gap: 32px;
+}
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); }
+section.dark .eyebrow { color: var(--blue-light); }
+
+.title { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--red); }
+section.dark .title { color: var(--cream); }
+
+.lead { font-size: 32px; line-height: 1.4; color: var(--body); }
+section.dark .lead { color: var(--cream); }
+
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+
+.card {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 4px 24px rgba(74, 17, 25, .06);
+}
+.card.blue { border-top: 8px solid var(--blue); }
+.card.red { border-top: 8px solid var(--red); }
+.card .h { font-family: 'EB Garamond', Georgia, serif; font-size: 44px; font-weight: 600; line-height: 1.1; color: var(--red); }
+.card .t { font-size: 28px; line-height: 1.4; color: var(--body); }
+.card .k { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); }
+.card .big { font-family: 'EB Garamond', Georgia, serif; font-size: 96px; font-weight: 600; line-height: 1; color: var(--blue); }
+
+.num { font-family: 'EB Garamond', Georgia, serif; font-size: 160px; font-weight: 600; line-height: 1; color: var(--blue); }
+.cap { font-size: 28px; line-height: 1.4; color: var(--body); }
+
+.note {
+  background: var(--blue-wash);
+  border-left: 8px solid var(--blue);
+  border-radius: 12px;
+  padding: 28px 36px;
+  font-size: 30px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1300px; font-size: 24px; color: var(--body); }
+.pg { position: absolute; right: 128px; bottom: 64px; width: 200px; font-size: 24px; color: var(--body); text-align: right; }
+.pg::after { content: counter(page); }
+section.dark .foot, section.dark .pg { color: var(--cream); }
+.dag { position: absolute; left: 128px; bottom: 104px; width: 1664px; font-size: 24px; color: var(--body); }
+section.dark .dag { color: var(--cream); }
+
+/* step boxes and arrows */
+.step {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step .h { font-family: 'EB Garamond', Georgia, serif; font-size: 36px; font-weight: 600; line-height: 1.1; color: var(--red); }
+.step .t { font-size: 26px; line-height: 1.35; color: var(--body); }
+.arrow { flex: none; width: 56px; height: 28px; background: var(--blue); }
+
+/* horizontal bars */
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.bar-row { display: flex; align-items: center; gap: 20px; }
+.bar-label { width: 160px; font-size: 28px; font-weight: 600; color: var(--ink); }
+.bar { height: 36px; border-radius: 6px; background: var(--blue); }
+.bar.red { background: var(--red); }
+.bar-val { font-size: 26px; color: var(--body); }
+
+/* tables */
+.tbl { font-size: 30px; color: var(--ink); width: 1664px; }
+
+/* RQ rows */
+.rq { display: flex; align-items: center; gap: 36px; padding: 22px 0; border-top: 1px solid var(--line); }
+.rq-tag { width: 120px; font-size: 32px; font-weight: 700; color: var(--blue); }
+.rq-q { flex: 1; font-size: 34px; line-height: 1.35; color: var(--ink); }
+
+/* motion: the plain rules above are the finished look */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.rise { animation: rise .6s ease-out both; animation-delay: calc(var(--i) * 120ms); }
+
+</style></head><body>
+<section id="cover" class="cover" data-transition="fade">
+<div style="width:160px; height:8px; background:#AFC3F2"></div>
+<h1 style="font-family:'EB Garamond', Georgia, serif; font-size:104px; font-weight:600; line-height:1.05; letter-spacing:-1px; color:#F6ECE8; width:1500px">Rethinking Dataset Representations in Meta-Learning</h1>
+<p style="font-size:40px; line-height:1.3; color:#AFC3F2; width:1500px">The limits of similarity and why popularity also matters</p>
+<p style="font-size:28px; color:#F6ECE8; margin-top:48px">[Authors] · IJCNN 2027</p>
+<aside>Meta-learning promises to recommend good configurations for a new dataset by looking at similar datasets from the past. In this talk I show that most of what these recommenders gain does not come from similarity at all, but from the popularity of a few configurations that are good almost everywhere. I will present a control that separates the two, a margin that tells in advance where a representation can help, and FAST, an extractor we built to give similarity its best chance.</aside>
+</section>
+
+<section id="bet">
+<p class="eyebrow">The mechanism</p>
+<h2 class="title">Meta-learning bets on similarity</h2>
+<div class="row" style="align-items:center; gap:24px">
+<div class="step rise" style="--i:0"><p class="h">New dataset</p><p class="t">No results yet</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:1"><p class="h">Embed it</p><p class="t">z = φ(D), a dataset representation</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:2"><p class="h">Find neighbors</p><p class="t">The k nearest past datasets in z</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:3"><p class="h">Copy their best</p><p class="t">Configurations, pipelines or algorithms</p></div>
+</div>
+<p class="note rise" style="--i:4">The field assumes that a <b>better representation</b> gives <b>better neighbors</b>, and therefore a <b>better recommendation</b>. We test that assumption.</p>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>Algorithm selection, warm-starting of hyperparameter optimization and pipeline recommendation share one mechanism. A new dataset arrives with no results. We embed it with a representation, find the past datasets closest to it, and copy or average their best configurations. Every paper that proposes a new representation implicitly assumes that a better representation gives better neighbors and so a better recommendation. That is the assumption we put under test.</aside>
+</section>
+
+<section id="gap">
+<p class="eyebrow">Scoping review of learned dataset representations</p>
+<h2 class="title">The obvious alternative is rarely tested: popularity</h2>
+<div class="row">
+<div class="card rise" style="--i:0"><p class="num">3</p><p class="cap">studies compare with the constant recommendation of the most popular configurations</p></div>
+<div class="card rise" style="--i:1"><p class="num">1</p><p class="cap">study compares with random neighbors</p></div>
+<div class="card rise" style="--i:2"><p class="num">0</p><p class="cap">studies measure how much a representation could gain over popularity</p></div>
+</div>
+<p class="note rise" style="--i:3">When the constant was run, it was strong. In liltab (Płudowski et al., 2024) it <b>beats every warm-start</b>. Representations are judged against each other, so a gain that comes from popularity is credited to similarity.</p>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>Some configurations are good on most datasets. A recommender that ignores the new dataset and returns the configurations that are best on average is already strong, and Auto-sklearn 2.0 moved to exactly that kind of portfolio. Our scoping review, under a registered PRISMA-ScR protocol, found that only three studies compare with this constant, only one compares with random neighbors, and none measures how much a representation could gain over popularity. Where the constant was run, it was hard to beat. Because representations are compared only with each other, a gain that really comes from popularity gets credited to similarity.</aside>
+</section>
+
+<section id="controls" class="alt">
+<p class="eyebrow">Controls that need no representation</p>
+<h2 class="title">Separating popularity from similarity</h2>
+<div class="row">
+<div class="card red rise" style="--i:0"><p class="k">Popularity</p><p class="h">Constant</p><p class="t">Gives every new dataset the configurations that score best over all other datasets. It is the single best solver.</p></div>
+<div class="card blue rise" style="--i:1"><p class="k">Popularity without similarity</p><p class="h">Random neighbors</p><p class="t">Replace the k nearest datasets by k drawn at random. Same averaging, no similarity. For the random forest, a random representation plays this role.</p></div>
+<div class="card red rise" style="--i:2"><p class="k">Upper reference</p><p class="h">Oracle</p><p class="t">Uses the past dataset whose best configuration scores highest on the target, the virtual best solver over sources.</p></div>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>We use three controls. The constant recommendation scores each configuration over all other datasets and returns the best, which is popularity and needs no representation. Random neighbors replace the k nearest datasets by k datasets drawn at random, so they keep the popularity of a neighborhood of size k but lose its similarity. For the random forest, which uses no neighbors, the matching control is a random representation that carries no information about the dataset. Finally the oracle picks the best possible source, which tells us how much there is to gain at all.</aside>
+</section>
+
+<section id="questions">
+<p class="eyebrow">Research questions</p>
+<h2 class="title">Four questions</h2>
+<div class="col" style="gap:0">
+<div class="rq rise" style="--i:0"><p class="rq-tag">RQ1</p><p class="rq-q">Does any representation recommend better than the constant?</p></div>
+<div class="rq rise" style="--i:1"><p class="rq-tag">RQ2</p><p class="rq-q">When the meta-model averages k neighbors, how much of the gain comes from popularity?</p></div>
+<div class="rq rise" style="--i:2"><p class="rq-tag">RQ3</p><p class="rq-q">Can the performance matrix alone tell where a representation can gain over popularity?</p></div>
+<div class="rq rise" style="--i:3; border-bottom:1px solid #E0D3CB"><p class="rq-tag">RQ4</p><p class="rq-q">Does a representation gain more when it costs more to extract, or when it is trained on what meta-learning transfers?</p></div>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>These controls let us ask four questions. First, does any representation beat the constant at all. Second, when the meta-model averages several neighbors, how much of the gain is popularity and how much is similarity. Third, can we tell in advance, from the performance matrix alone, where a representation has anything to gain. And fourth, does it help to pay more for extraction, or to train the representation directly on what meta-learning transfers, which is what our extractor FAST does.</aside>
+</section>
+
+<section id="margin" class="alt">
+<p class="eyebrow">Improvement margin</p>
+<h2 class="title">How much is there to gain? The improvement margin</h2>
+<div class="row" style="align-items:stretch">
+<div class="card rise" style="--i:0; flex:1.25; justify-content:center; gap:28px">
+<div class="row" style="align-items:center; gap:28px">
+<p style="font-family:'EB Garamond', Georgia, serif; font-size:72px; font-style:italic; color:#7A1C26">H =</p>
+<div class="col" style="gap:10px; align-items:center">
+<p style="font-size:36px; color:#2A1B1E">oracle − max(random, constant)</p>
+<div style="width:600px; height:3px; background:#2A1B1E"></div>
+<p style="font-size:36px; color:#2A1B1E">oracle − random</p>
+</div>
+</div>
+<p class="t">Computed before any representation is trained. Near 0, the popular configuration is almost as good as the best neighbor. Near 1, popularity adds nothing over chance.</p>
+</div>
+<div class="col" style="flex:1">
+<div class="card red rise" style="--i:1"><p class="k">PIPES</p><p class="t">Popular configuration in the top set on 51× the uniform share</p><p class="big" style="font-size:72px">H = 0.23</p></div>
+<div class="card blue rise" style="--i:2"><p class="k">HPO</p><p class="t">Popular configuration in the top set on 30× the uniform share</p><p class="big" style="font-size:72px">H = 0.85</p></div>
+</div>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>To answer the third question we define an improvement margin. It adapts the classic gap between the single best and the virtual best solver to neighbor-based meta-models. The numerator is what the oracle gains over the better of the two controls, and the denominator is what it gains over chance. It needs only the performance matrix, so it can be reported before any representation is trained. Note that it is not the same as how concentrated popularity is. Popularity is more concentrated on PIPES than on HPO, yet PIPES has a margin of 0.23 and HPO 0.85, because on PIPES the popular pipeline is nearly as good as the best one on almost every dataset.</aside>
+</section>
+
+<section id="fast">
+<p class="eyebrow">Our extractor</p>
+<h2 class="title">FAST, Fast Attention over Sets of Tables</h2>
+<div class="row" style="align-items:center; gap:12px">
+<div class="step rise" style="--i:0"><p class="h">Raw table</p><p class="t">Every cell, with the target column marked</p></div>
+<x-shape kind="arrow-right" class="arrow" style="width:40px; height:24px"></x-shape>
+<div class="step rise" style="--i:1"><p class="h">Row attention</p><p class="t">Features meet each other and the target</p></div>
+<x-shape kind="arrow-right" class="arrow" style="width:40px; height:24px"></x-shape>
+<div class="step rise" style="--i:2"><p class="h">Gated pooling</p><p class="t">Rows meet only here, so order never matters</p></div>
+<x-shape kind="arrow-right" class="arrow" style="width:40px; height:24px"></x-shape>
+<div class="step rise" style="--i:3"><p class="h">Embedding z</p><p class="t">32 dimensions</p></div>
+<x-shape kind="arrow-right" class="arrow" style="width:40px; height:24px"></x-shape>
+<div class="step rise" style="--i:4; border-top:6px solid #7A1C26"><p class="h">Linear heads</p><p class="t">Predict the components of the best configurations</p></div>
+</div>
+<div class="row">
+<div class="card rise" style="--i:5"><p class="big">0.21 M</p><p class="t">parameters, trained from scratch per meta-task</p></div>
+<div class="card rise" style="--i:6"><p class="big">≤ 0.035 s</p><p class="t">to embed one dataset</p></div>
+<div class="card rise" style="--i:7"><p class="big">Y only</p><p class="t">the loss needs just the performance matrix, so it runs on every meta-task</p></div>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>If similarity is to add anything to popularity, the representation should put together datasets whose best configurations agree. FAST is trained for exactly that. It reads the raw table, lets features attend to each other and to the target within a row, and pools rows through a gated mean, so it is invariant to the order of rows and columns. Linear heads predict, for each component of a configuration, how often each value appears among the best configurations of that dataset, with a cross-entropy loss. Because the heads are linear, datasets with similar best configurations must get similar embeddings. It is small, embeds a dataset in hundredths of a second, and since its loss needs only the performance matrix it runs on every meta-task without adaptation.</aside>
+</section>
+
+<section id="bench" class="alt">
+<p class="eyebrow">Benchmark</p>
+<h2 class="title">One protocol for every representation</h2>
+<div class="row">
+<div class="card blue rise" style="--i:0"><p class="big">12</p><p class="h">meta-tasks</p><p class="t">HPO, PIPES, IR, tune or not, MetaML, SCALING, XGB, LCBench, TabRepo, HPO-B, NN vs. GBDT, AMLB</p></div>
+<div class="card blue rise" style="--i:1"><p class="big">14</p><p class="h">representations</p><p class="t"><b>Hand-crafted.</b> PyMFE, ECoL<br><b>Other signals.</b> Dataset2Vec, TabPFN, TabMF, liltab, ClustRecNet<br><b>Past results.</b> MetaBu, Dida, TRIO, Zajko and Woźnica, AutoIRAD, Maldonado et al., FAST</p></div>
+<div class="card blue rise" style="--i:2"><p class="big">3</p><p class="h">meta-models</p><p class="t">1-NN, k-NN and random forest. 5-fold cross-validation over datasets, same folds and distance for all, paired Wilcoxon tests with Holm correction.</p></div>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>We ran fourteen representations on twelve tabular meta-tasks. They cover hyperparameter warm-starting, pipeline recommendation, imbalanced regression, the decision to tune, algorithm selection, the choice of a scaling technique, and AutoML frameworks. The representations go from hand-crafted meta-features, through models trained on other signals such as TabPFN, to methods trained on past results, including FAST. Every one faces the same folds, the same distance, the same three meta-models and the same paired tests. The 1-NN is the purest test of a representation, because its recommendation depends on the representation alone.</aside>
+</section>
+
+<section id="rq1" class="dark" data-transition="fade">
+<p class="eyebrow">RQ1 · Does any representation beat the constant?</p>
+<h2 class="title rise" style="--i:0; font-size:80px; line-height:1.08">With one neighbor, no representation beats the constant on 8 of the 12 meta-tasks†</h2>
+<p class="lead rise" style="--i:1">On PIPES and IR every representation is below it. The random forest gains on HPO even with a random representation (0.837 against 0.814), so that gain needs no information about the dataset.</p>
+<div class="row rise" style="--i:2; gap:24px">
+<div style="flex:1; border-top:2px solid #AFC3F2; padding-top:20px"><p style="font-size:24px; font-weight:700; letter-spacing:2px; color:#AFC3F2">WHERE THEY WIN</p><p style="font-size:30px; line-height:1.35; color:#F6ECE8">SCALING, 12 of 14 with the random forest. Landmarkers measure classifier accuracy, which is the target.</p></div>
+<div style="flex:1; border-top:2px solid #AFC3F2; padding-top:20px"><p style="font-size:24px; font-weight:700; letter-spacing:2px; color:#AFC3F2">ALSO</p><p style="font-size:30px; line-height:1.35; color:#F6ECE8">TabRepo, 11 of 13†, and XGB, 7 of 14, with the random forest.</p></div>
+</div>
+<p class="dag">† Counts on TabRepo, HPO-B, NN vs. GBDT and AMLB are still running.</p>
+<p class="pg"></p>
+<aside>The first answer is blunt. With the 1-NN, the meta-model that depends on the representation alone, no representation beats the constant on eight of the twelve meta-tasks, and on PIPES and imbalanced regression every single representation is below it. The random forest narrows the gap, but look at HPO. There the forest beats the constant even with a random representation, which carries no information about the dataset. That gain is popularity plus memorization. Representations do win where the target is easy to read from the data, as on SCALING, where landmarking meta-features literally measure classifier accuracy, and with the forest on TabRepo and XGB. Some counts on the newest meta-tasks are still running and are marked.</aside>
+</section>
+
+<section id="rq2">
+<p class="eyebrow">RQ2 · Averaging k neighbors</p>
+<h2 class="title">Random neighbors recover most of the averaging gain</h2>
+<table class="tbl rise" style="--i:0; font-size:28px">
+<tr><th style="width:34%; text-align:left">Meta-task</th><th style="width:16%; text-align:right">FAST, k = 1</th><th style="width:16%; text-align:right">FAST, k = 11</th><th style="width:17%; text-align:right">Random, k = 11</th><th style="width:17%; text-align:right">FAST lead</th></tr>
+<tr><td>HPO (ADTM, lower is better)</td><td>0.1885</td><td>0.1681</td><td>0.174</td><td>0.006 (p = 0.50)</td></tr>
+<tr><td>PIPES (accuracy)</td><td>0.716</td><td>0.789</td><td>0.772</td><td>0.017 (p &lt; 0.001)</td></tr>
+<tr><td>IR (F1)</td><td>0.241</td><td>0.292</td><td>0.288</td><td>0.003 (p = 0.004)</td></tr>
+</table>
+<div class="row">
+<p class="note rise" style="--i:1; flex:1; font-size:28px">On HPO, <b>30 random neighbors beat the constant</b> (ADTM 0.169 against 0.187). Averaging alone pulls every recommendation toward the popular configurations.</p>
+<p class="note rise" style="--i:2; flex:1; font-size:28px; background:#F3E3E5; border-left:8px solid #7A1C26">The exception is <b>MetaML</b>, where FAST and most references stay above random neighbors for every k.</p>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>One could argue that the 1-NN is too harsh, and that averaging more neighbors helps. It does. From one to eleven neighbors FAST improves on HPO, PIPES and imbalanced regression. But eleven random datasets improve almost as much, and at eleven neighbors FAST leads them by a few thousandths. On HPO, thirty random neighbors even beat the constant. Averaging pulls every recommendation toward the popular configurations at the same pace, whatever the representation. MetaML is the one place where similarity clearly adds something. So any comparison through a k-NN needs random neighbors with the same k as a baseline.</aside>
+</section>
+
+<section id="rq3" class="alt">
+<p class="eyebrow">RQ3 · Meta-tasks sorted by the margin H</p>
+<h2 class="title">Small margin, no gain. Large margin, no guarantee.</h2>
+<div class="row">
+<div class="card red rise" style="--i:0"><p class="k">H ≤ 0.35</p><p class="t">LCBench 0.23 · PIPES 0.23 · AMLB 0.34† · IR 0.35</p><p class="h" style="margin-top:auto">At most 1 representation beats the constant</p></div>
+<div class="card rise" style="--i:1; border-top:8px solid #9C8A8E"><p class="k">0.40 to 0.50</p><p class="t">HPO-B 5965 0.40† · XGB 0.42 · HPO-B 5971 0.48† · NN vs. GBDT 0.50†</p><p class="h" style="margin-top:auto">Mixed. 7 of 14 on XGB, 5 of 13† on one HPO-B space, none on the others</p></div>
+<div class="card blue rise" style="--i:2"><p class="k">H ≥ 0.66</p><p class="t">HPO-B 5527 0.66† · Tune or not 0.76 · TabRepo 0.81† · SCALING 0.84 · HPO 0.85 · MetaML 0.89</p><p class="h" style="margin-top:auto">Gains on 5 of 6. Tune or not is the exception</p></div>
+</div>
+<p class="dag">† Counts still running. With twelve meta-tasks this describes the link between margin and gain; it does not test it.</p>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>The margin, computed before training anything, tells us where to look. On the four meta-tasks with a margin of 0.35 or less, at most one representation beats the constant under either meta-model. Between 0.40 and 0.50 the picture is mixed. Above 0.66, representations beat the constant on five of the six meta-tasks, and tune or not, with only two configurations, is the exception. So a small margin anticipated the absence of gains in every case, while a large margin did not guarantee them. With twelve meta-tasks this is a description, not a statistical test, and some counts are still running.</aside>
+</section>
+
+<section id="rq4">
+<p class="eyebrow">RQ4 · Cost and supervision</p>
+<h2 class="title">Paying more, or supervising better, did not buy gains</h2>
+<div class="row" style="gap:64px">
+<div class="col rise" style="--i:0; flex:1.1; gap:20px">
+<p style="font-size:24px; font-weight:700; letter-spacing:2px; color:#3D63C9">EXTRACTION TIME PER DATASET, UPPER END, LOG SCALE FROM 0.01 S</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-label">FAST</p><div class="bar" style="width:61px"></div><p class="bar-val">0.035 s</p></div>
+<div class="bar-row"><p class="bar-label">Dida</p><div class="bar" style="width:78px"></div><p class="bar-val">0.049 s</p></div>
+<div class="bar-row"><p class="bar-label">TabPFN</p><div class="bar" style="width:327px"></div><p class="bar-val">7.8 s</p></div>
+<div class="bar-row"><p class="bar-label">ECoL</p><div class="bar red" style="width:480px"></div><p class="bar-val">176 s</p></div>
+</div>
+</div>
+<div class="col" style="flex:1; gap:24px">
+<p class="note rise" style="--i:1; font-size:28px">Cost does not track gain. Spearman from −0.67 to 0.21 within each meta-task, none different from zero.</p>
+<p class="note rise" style="--i:2; font-size:28px">A greedy portfolio with no representation matches them all at equal total cost on TabRepo, NN vs. GBDT and LCBench†.</p>
+<p class="note rise" style="--i:3; font-size:28px; background:#F3E3E5; border-left:8px solid #7A1C26">FAST, trained on what meta-learning transfers, ties with the seven original references and trails PyMFE on SCALING.</p>
+</div>
+</div>
+<p class="dag">† Partial results. AMLB matches up to three configurations.</p>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>Does paying more help? Extraction times span four orders of magnitude, from hundredths of a second for FAST and Dida to minutes for ECoL. Within each meta-task, the correlation between cost and gain over popularity ranges from minus 0.67 to 0.21 and none is significant, though with seven or eight representations per task that is not proof of no association. A user also trains the recommended configurations, so we compared at the same total cost with a greedy portfolio that needs no representation, and in our partial results it is at least as good as every representation. And supervision on the right target did not help either: FAST does not differ from the seven original references, and on SCALING the hand-crafted landmarkers close more of the margin.</aside>
+</section>
+
+<section id="why" class="alt">
+<p class="eyebrow">Why neighbors fail</p>
+<h2 class="title">The signal is in the target, but it does not generalize</h2>
+<div class="row" style="gap:64px">
+<div class="col rise" style="--i:0; flex:1.2; gap:20px">
+<p style="font-size:24px; font-weight:700; letter-spacing:2px; color:#3D63C9">PERCENTILE OF THE CHOSEN NEIGHBOR, LOWER IS BETTER</p>
+<div class="bars" style="gap:12px">
+<div class="bar-row"><p class="bar-label">HPO</p><div class="bar" style="width:440px"></div><p class="bar-val">44 FAST</p></div>
+<div class="bar-row"><p class="bar-label"></p><div class="bar red" style="width:340px"></div><p class="bar-val">34 oracle q</p></div>
+<div class="bar-row" style="margin-top:12px"><p class="bar-label">PIPES</p><div class="bar" style="width:430px"></div><p class="bar-val">43 FAST</p></div>
+<div class="bar-row"><p class="bar-label"></p><div class="bar red" style="width:260px"></div><p class="bar-val">26 oracle q</p></div>
+<div class="bar-row" style="margin-top:12px"><p class="bar-label">IR</p><div class="bar" style="width:390px"></div><p class="bar-val">39 FAST</p></div>
+<div class="bar-row"><p class="bar-label"></p><div class="bar red" style="width:40px"></div><p class="bar-val">4 oracle q</p></div>
+</div>
+<p class="cap">A random source sits at the 50th percentile. Oracle q uses the true targets of each dataset as its representation.</p>
+</div>
+<div class="col" style="flex:1; gap:24px">
+<p class="note rise" style="--i:1; font-size:28px">Six alternative distances change neither the value nor the chosen neighbor.</p>
+<p class="note rise" style="--i:2; font-size:28px">The heads beat the mean on training datasets, but on test datasets they do no better (cross-entropy 1.136 against 1.118, p = 0.23).</p>
+<p class="note rise" style="--i:3; font-size:28px">DeepSets, the Set Transformer and the Dataset2Vec encoder, trained with the same loss, do no better.</p>
+</div>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>Why do the neighbors fail? FAST chooses neighbors around the 40th percentile of the sources, only a little better than a random source at the 50th. The target itself carries the information: if we use the true targets of each dataset as the representation, the chosen neighbors move to the 34th, 26th and 4th percentile. The distance is not the problem, since six alternatives change nothing. What fails is generalization. The trained heads predict the target better than the mean on training datasets, but not on new ones. Swapping the architecture for DeepSets, a Set Transformer or the Dataset2Vec encoder does not change that.</aside>
+</section>
+
+<section id="close">
+<p class="eyebrow">Takeaways</p>
+<h2 class="title">How to report a new dataset representation</h2>
+<div class="row">
+<div class="card red rise" style="--i:0"><p class="big">1</p><p class="h">Beat the constant</p><p class="t">Compare with the most popular configurations, which need no representation.</p></div>
+<div class="card red rise" style="--i:1"><p class="big">2</p><p class="h">Beat random neighbors</p><p class="t">Use the same k. Averaging alone recovers most of what a k-NN gains.</p></div>
+<div class="card red rise" style="--i:2"><p class="big">3</p><p class="h">Report the margin</p><p class="t">Give H for the meta-task and the share of it the representation closes.</p></div>
+</div>
+<p class="lead rise" style="--i:3; font-size:28px">Limits. Tabular meta-tasks only, neighbor and forest meta-models only, one seed per fold. Our failures do not show that a useful representation cannot be learned. Code, performance matrices and representations will be released.</p>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>To close. Neighbor-based meta-learning gains mostly from the popularity of configurations, not from the similarity a representation encodes. So when you propose a new representation, compare it with the constant recommendation, compare it with random neighbors at the same k, and report the improvement margin of the meta-task and how much of it your representation closes. Our study has limits: only tabular meta-tasks, only neighbor and forest meta-models, and one seed per fold. That our representations failed does not prove that a useful one cannot be learned, and training on far more datasets, or on synthetic ones, is the direction we leave open. Thank you.</aside>
+</section>
+
+<div class="notes"><h2>Speaker notes</h2>
+<p><b>1.</b> Meta-learning promises to recommend good configurations for a new dataset by looking at similar datasets from the past. In this talk I show that most of what these recommenders gain does not come from similarity at all, but from the popularity of a few configurations that are good almost everywhere. I will present a control that separates the two, a margin that tells in advance where a representation can help, and FAST, an extractor we built to give similarity its best chance.</p>
+<p><b>2.</b> Algorithm selection, warm-starting of hyperparameter optimization and pipeline recommendation share one mechanism. A new dataset arrives with no results. We embed it with a representation, find the past datasets closest to it, and copy or average their best configurations. Every paper that proposes a new representation implicitly assumes that a better representation gives better neighbors and so a better recommendation. That is the assumption we put under test.</p>
+<p><b>3.</b> Some configurations are good on most datasets. A recommender that ignores the new dataset and returns the configurations that are best on average is already strong, and Auto-sklearn 2.0 moved to exactly that kind of portfolio. Our scoping review, under a registered PRISMA-ScR protocol, found that only three studies compare with this constant, only one compares with random neighbors, and none measures how much a representation could gain over popularity. Where the constant was run, it was hard to beat. Because representations are compared only with each other, a gain that really comes from popularity gets credited to similarity.</p>
+<p><b>4.</b> We use three controls. The constant recommendation scores each configuration over all other datasets and returns the best, which is popularity and needs no representation. Random neighbors replace the k nearest datasets by k datasets drawn at random, so they keep the popularity of a neighborhood of size k but lose its similarity. For the random forest, which uses no neighbors, the matching control is a random representation that carries no information about the dataset. Finally the oracle picks the best possible source, which tells us how much there is to gain at all.</p>
+<p><b>5.</b> These controls let us ask four questions. First, does any representation beat the constant at all. Second, when the meta-model averages several neighbors, how much of the gain is popularity and how much is similarity. Third, can we tell in advance, from the performance matrix alone, where a representation has anything to gain. And fourth, does it help to pay more for extraction, or to train the representation directly on what meta-learning transfers, which is what our extractor FAST does.</p>
+<p><b>6.</b> To answer the third question we define an improvement margin. It adapts the classic gap between the single best and the virtual best solver to neighbor-based meta-models. The numerator is what the oracle gains over the better of the two controls, and the denominator is what it gains over chance. It needs only the performance matrix, so it can be reported before any representation is trained. Note that it is not the same as how concentrated popularity is. Popularity is more concentrated on PIPES than on HPO, yet PIPES has a margin of 0.23 and HPO 0.85, because on PIPES the popular pipeline is nearly as good as the best one on almost every dataset.</p>
+<p><b>7.</b> If similarity is to add anything to popularity, the representation should put together datasets whose best configurations agree. FAST is trained for exactly that. It reads the raw table, lets features attend to each other and to the target within a row, and pools rows through a gated mean, so it is invariant to the order of rows and columns. Linear heads predict, for each component of a configuration, how often each value appears among the best configurations of that dataset, with a cross-entropy loss. Because the heads are linear, datasets with similar best configurations must get similar embeddings. It is small, embeds a dataset in hundredths of a second, and since its loss needs only the performance matrix it runs on every meta-task without adaptation.</p>
+<p><b>8.</b> We ran fourteen representations on twelve tabular meta-tasks. They cover hyperparameter warm-starting, pipeline recommendation, imbalanced regression, the decision to tune, algorithm selection, the choice of a scaling technique, and AutoML frameworks. The representations go from hand-crafted meta-features, through models trained on other signals such as TabPFN, to methods trained on past results, including FAST. Every one faces the same folds, the same distance, the same three meta-models and the same paired tests. The 1-NN is the purest test of a representation, because its recommendation depends on the representation alone.</p>
+<p><b>9.</b> The first answer is blunt. With the 1-NN, the meta-model that depends on the representation alone, no representation beats the constant on eight of the twelve meta-tasks, and on PIPES and imbalanced regression every single representation is below it. The random forest narrows the gap, but look at HPO. There the forest beats the constant even with a random representation, which carries no information about the dataset. That gain is popularity plus memorization. Representations do win where the target is easy to read from the data, as on SCALING, where landmarking meta-features literally measure classifier accuracy, and with the forest on TabRepo and XGB. Some counts on the newest meta-tasks are still running and are marked.</p>
+<p><b>10.</b> One could argue that the 1-NN is too harsh, and that averaging more neighbors helps. It does. From one to eleven neighbors FAST improves on HPO, PIPES and imbalanced regression. But eleven random datasets improve almost as much, and at eleven neighbors FAST leads them by a few thousandths. On HPO, thirty random neighbors even beat the constant. Averaging pulls every recommendation toward the popular configurations at the same pace, whatever the representation. MetaML is the one place where similarity clearly adds something. So any comparison through a k-NN needs random neighbors with the same k as a baseline.</p>
+<p><b>11.</b> The margin, computed before training anything, tells us where to look. On the four meta-tasks with a margin of 0.35 or less, at most one representation beats the constant under either meta-model. Between 0.40 and 0.50 the picture is mixed. Above 0.66, representations beat the constant on five of the six meta-tasks, and tune or not, with only two configurations, is the exception. So a small margin anticipated the absence of gains in every case, while a large margin did not guarantee them. With twelve meta-tasks this is a description, not a statistical test, and some counts are still running.</p>
+<p><b>12.</b> Does paying more help? Extraction times span four orders of magnitude, from hundredths of a second for FAST and Dida to minutes for ECoL. Within each meta-task, the correlation between cost and gain over popularity ranges from minus 0.67 to 0.21 and none is significant, though with seven or eight representations per task that is not proof of no association. A user also trains the recommended configurations, so we compared at the same total cost with a greedy portfolio that needs no representation, and in our partial results it is at least as good as every representation. And supervision on the right target did not help either: FAST does not differ from the seven original references, and on SCALING the hand-crafted landmarkers close more of the margin.</p>
+<p><b>13.</b> Why do the neighbors fail? FAST chooses neighbors around the 40th percentile of the sources, only a little better than a random source at the 50th. The target itself carries the information: if we use the true targets of each dataset as the representation, the chosen neighbors move to the 34th, 26th and 4th percentile. The distance is not the problem, since six alternatives change nothing. What fails is generalization. The trained heads predict the target better than the mean on training datasets, but not on new ones. Swapping the architecture for DeepSets, a Set Transformer or the Dataset2Vec encoder does not change that.</p>
+<p><b>14.</b> To close. Neighbor-based meta-learning gains mostly from the popularity of configurations, not from the similarity a representation encodes. So when you propose a new representation, compare it with the constant recommendation, compare it with random neighbors at the same k, and report the improvement margin of the meta-task and how much of it your representation closes. Our study has limits: only tabular meta-tasks, only neighbor and forest meta-models, and one seed per fold. That our representations failed does not prove that a useful one cannot be learned, and training on far more datasets, or on synthetic ones, is the direction we leave open. Thank you.</p>
+</div>
+</body></html>

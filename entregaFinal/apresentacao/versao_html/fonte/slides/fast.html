@@ -1,0 +1,23 @@
+<section id="fast">
+<p class="eyebrow">Our extractor</p>
+<h2 class="title">FAST, Fast Attention over Sets of Tables</h2>
+<div class="row" style="align-items:center; gap:12px">
+<div class="step rise" style="--i:0"><p class="h">Raw table</p><p class="t">Every cell, with the target column marked</p></div>
+<x-shape kind="arrow-right" class="arrow" style="width:40px; height:24px"></x-shape>
+<div class="step rise" style="--i:1"><p class="h">Row attention</p><p class="t">Features meet each other and the target</p></div>
+<x-shape kind="arrow-right" class="arrow" style="width:40px; height:24px"></x-shape>
+<div class="step rise" style="--i:2"><p class="h">Gated pooling</p><p class="t">Rows meet only here, so order never matters</p></div>
+<x-shape kind="arrow-right" class="arrow" style="width:40px; height:24px"></x-shape>
+<div class="step rise" style="--i:3"><p class="h">Embedding z</p><p class="t">32 dimensions</p></div>
+<x-shape kind="arrow-right" class="arrow" style="width:40px; height:24px"></x-shape>
+<div class="step rise" style="--i:4; border-top:6px solid #7A1C26"><p class="h">Linear heads</p><p class="t">Predict the components of the best configurations</p></div>
+</div>
+<div class="row">
+<div class="card rise" style="--i:5"><p class="big">0.21 M</p><p class="t">parameters, trained from scratch per meta-task</p></div>
+<div class="card rise" style="--i:6"><p class="big">≤ 0.035 s</p><p class="t">to embed one dataset</p></div>
+<div class="card rise" style="--i:7"><p class="big">Y only</p><p class="t">the loss needs just the performance matrix, so it runs on every meta-task</p></div>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>If similarity is to add anything to popularity, the representation should put together datasets whose best configurations agree. FAST is trained for exactly that. It reads the raw table, lets features attend to each other and to the target within a row, and pools rows through a gated mean, so it is invariant to the order of rows and columns. Linear heads predict, for each component of a configuration, how often each value appears among the best configurations of that dataset, with a cross-entropy loss. Because the heads are linear, datasets with similar best configurations must get similar embeddings. It is small, embeds a dataset in hundredths of a second, and since its loss needs only the performance matrix it runs on every meta-task without adaptation.</aside>
+</section>

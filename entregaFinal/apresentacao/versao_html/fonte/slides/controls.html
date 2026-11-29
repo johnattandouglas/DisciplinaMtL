@@ -1,0 +1,12 @@
+<section id="controls" class="alt">
+<p class="eyebrow">Controls that need no representation</p>
+<h2 class="title">Separating popularity from similarity</h2>
+<div class="row">
+<div class="card red rise" style="--i:0"><p class="k">Popularity</p><p class="h">Constant</p><p class="t">Gives every new dataset the configurations that score best over all other datasets. It is the single best solver.</p></div>
+<div class="card blue rise" style="--i:1"><p class="k">Popularity without similarity</p><p class="h">Random neighbors</p><p class="t">Replace the k nearest datasets by k drawn at random. Same averaging, no similarity. For the random forest, a random representation plays this role.</p></div>
+<div class="card red rise" style="--i:2"><p class="k">Upper reference</p><p class="h">Oracle</p><p class="t">Uses the past dataset whose best configuration scores highest on the target, the virtual best solver over sources.</p></div>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>We use three controls. The constant recommendation scores each configuration over all other datasets and returns the best, which is popularity and needs no representation. Random neighbors replace the k nearest datasets by k datasets drawn at random, so they keep the popularity of a neighborhood of size k but lose its similarity. For the random forest, which uses no neighbors, the matching control is a random representation that carries no information about the dataset. Finally the oracle picks the best possible source, which tells us how much there is to gain at all.</aside>
+</section>

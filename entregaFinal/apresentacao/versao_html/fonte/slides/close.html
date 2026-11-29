@@ -1,0 +1,13 @@
+<section id="close">
+<p class="eyebrow">Takeaways</p>
+<h2 class="title">How to report a new dataset representation</h2>
+<div class="row">
+<div class="card red rise" style="--i:0"><p class="big">1</p><p class="h">Beat the constant</p><p class="t">Compare with the most popular configurations, which need no representation.</p></div>
+<div class="card red rise" style="--i:1"><p class="big">2</p><p class="h">Beat random neighbors</p><p class="t">Use the same k. Averaging alone recovers most of what a k-NN gains.</p></div>
+<div class="card red rise" style="--i:2"><p class="big">3</p><p class="h">Report the margin</p><p class="t">Give H for the meta-task and the share of it the representation closes.</p></div>
+</div>
+<p class="lead rise" style="--i:3; font-size:28px">Limits. Tabular meta-tasks only, neighbor and forest meta-models only, one seed per fold. Our failures do not show that a useful representation cannot be learned. Code, performance matrices and representations will be released.</p>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>To close. Neighbor-based meta-learning gains mostly from the popularity of configurations, not from the similarity a representation encodes. So when you propose a new representation, compare it with the constant recommendation, compare it with random neighbors at the same k, and report the improvement margin of the meta-task and how much of it your representation closes. Our study has limits: only tabular meta-tasks, only neighbor and forest meta-models, and one seed per fold. That our representations failed does not prove that a useful one cannot be learned, and training on far more datasets, or on synthetic ones, is the direction we leave open. Thank you.</aside>
+</section>

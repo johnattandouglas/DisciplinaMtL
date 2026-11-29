@@ -1,0 +1,17 @@
+<section id="bet">
+<p class="eyebrow">The mechanism</p>
+<h2 class="title">Meta-learning bets on similarity</h2>
+<div class="row" style="align-items:center; gap:24px">
+<div class="step rise" style="--i:0"><p class="h">New dataset</p><p class="t">No results yet</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:1"><p class="h">Embed it</p><p class="t">z = φ(D), a dataset representation</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:2"><p class="h">Find neighbors</p><p class="t">The k nearest past datasets in z</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:3"><p class="h">Copy their best</p><p class="t">Configurations, pipelines or algorithms</p></div>
+</div>
+<p class="note rise" style="--i:4">The field assumes that a <b>better representation</b> gives <b>better neighbors</b>, and therefore a <b>better recommendation</b>. We test that assumption.</p>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>Algorithm selection, warm-starting of hyperparameter optimization and pipeline recommendation share one mechanism. A new dataset arrives with no results. We embed it with a representation, find the past datasets closest to it, and copy or average their best configurations. Every paper that proposes a new representation implicitly assumes that a better representation gives better neighbors and so a better recommendation. That is the assumption we put under test.</aside>
+</section>

@@ -1,0 +1,24 @@
+<section id="margin" class="alt">
+<p class="eyebrow">Improvement margin</p>
+<h2 class="title">How much is there to gain? The improvement margin</h2>
+<div class="row" style="align-items:stretch">
+<div class="card rise" style="--i:0; flex:1.25; justify-content:center; gap:28px">
+<div class="row" style="align-items:center; gap:28px">
+<p style="font-family:'EB Garamond', Georgia, serif; font-size:72px; font-style:italic; color:#7A1C26">H =</p>
+<div class="col" style="gap:10px; align-items:center">
+<p style="font-size:36px; color:#2A1B1E">oracle − max(random, constant)</p>
+<div style="width:600px; height:3px; background:#2A1B1E"></div>
+<p style="font-size:36px; color:#2A1B1E">oracle − random</p>
+</div>
+</div>
+<p class="t">Computed before any representation is trained. Near 0, the popular configuration is almost as good as the best neighbor. Near 1, popularity adds nothing over chance.</p>
+</div>
+<div class="col" style="flex:1">
+<div class="card red rise" style="--i:1"><p class="k">PIPES</p><p class="t">Popular configuration in the top set on 51× the uniform share</p><p class="big" style="font-size:72px">H = 0.23</p></div>
+<div class="card blue rise" style="--i:2"><p class="k">HPO</p><p class="t">Popular configuration in the top set on 30× the uniform share</p><p class="big" style="font-size:72px">H = 0.85</p></div>
+</div>
+</div>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>To answer the third question we define an improvement margin. It adapts the classic gap between the single best and the virtual best solver to neighbor-based meta-models. The numerator is what the oracle gains over the better of the two controls, and the denominator is what it gains over chance. It needs only the performance matrix, so it can be reported before any representation is trained. Note that it is not the same as how concentrated popularity is. Popularity is more concentrated on PIPES than on HPO, yet PIPES has a margin of 0.23 and HPO 0.85, because on PIPES the popular pipeline is nearly as good as the best one on almost every dataset.</aside>
+</section>

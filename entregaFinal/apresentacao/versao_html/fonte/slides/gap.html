@@ -1,0 +1,13 @@
+<section id="gap">
+<p class="eyebrow">Scoping review of learned dataset representations</p>
+<h2 class="title">The obvious alternative is rarely tested: popularity</h2>
+<div class="row">
+<div class="card rise" style="--i:0"><p class="num">3</p><p class="cap">studies compare with the constant recommendation of the most popular configurations</p></div>
+<div class="card rise" style="--i:1"><p class="num">1</p><p class="cap">study compares with random neighbors</p></div>
+<div class="card rise" style="--i:2"><p class="num">0</p><p class="cap">studies measure how much a representation could gain over popularity</p></div>
+</div>
+<p class="note rise" style="--i:3">When the constant was run, it was strong. In liltab (Płudowski et al., 2024) it <b>beats every warm-start</b>. Representations are judged against each other, so a gain that comes from popularity is credited to similarity.</p>
+<p class="foot">Rethinking dataset representations in meta-learning · IJCNN 2027</p>
+<p class="pg"></p>
+<aside>Some configurations are good on most datasets. A recommender that ignores the new dataset and returns the configurations that are best on average is already strong, and Auto-sklearn 2.0 moved to exactly that kind of portfolio. Our scoping review, under a registered PRISMA-ScR protocol, found that only three studies compare with this constant, only one compares with random neighbors, and none measures how much a representation could gain over popularity. Where the constant was run, it was hard to beat. Because representations are compared only with each other, a gain that really comes from popularity gets credited to similarity.</aside>
+</section>

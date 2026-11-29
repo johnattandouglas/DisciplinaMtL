@@ -1,0 +1,120 @@
+:root {
+  --red: #7A1C26;
+  --red-deep: #4E1119;
+  --blue: #3D63C9;
+  --blue-light: #AFC3F2;
+  --blue-wash: #E3E9F8;
+  --ink: #2A1B1E;
+  --body: #5B4A4E;
+  --paper: #F7F2EE;
+  --paper2: #EFE6E0;
+  --card: #FCF9F6;
+  --line: #E0D3CB;
+  --cream: #F6ECE8;
+}
+
+body { font-family: 'Public Sans', Arial, sans-serif; color: var(--ink); }
+
+section {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  counter-increment: page;
+}
+section.alt { background: var(--paper2); }
+section.dark { background: var(--red); color: var(--cream); }
+section.cover {
+  background: linear-gradient(135deg, #4E1119 0%, #7A1C26 100%);
+  color: var(--cream);
+  padding: 128px;
+  justify-content: flex-end;
+  gap: 32px;
+}
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); }
+section.dark .eyebrow { color: var(--blue-light); }
+
+.title { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--red); }
+section.dark .title { color: var(--cream); }
+
+.lead { font-size: 32px; line-height: 1.4; color: var(--body); }
+section.dark .lead { color: var(--cream); }
+
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+
+.card {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 4px 24px rgba(74, 17, 25, .06);
+}
+.card.blue { border-top: 8px solid var(--blue); }
+.card.red { border-top: 8px solid var(--red); }
+.card .h { font-family: 'EB Garamond', Georgia, serif; font-size: 44px; font-weight: 600; line-height: 1.1; color: var(--red); }
+.card .t { font-size: 28px; line-height: 1.4; color: var(--body); }
+.card .k { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); }
+.card .big { font-family: 'EB Garamond', Georgia, serif; font-size: 96px; font-weight: 600; line-height: 1; color: var(--blue); }
+
+.num { font-family: 'EB Garamond', Georgia, serif; font-size: 160px; font-weight: 600; line-height: 1; color: var(--blue); }
+.cap { font-size: 28px; line-height: 1.4; color: var(--body); }
+
+.note {
+  background: var(--blue-wash);
+  border-left: 8px solid var(--blue);
+  border-radius: 12px;
+  padding: 28px 36px;
+  font-size: 30px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1300px; font-size: 24px; color: var(--body); }
+.pg { position: absolute; right: 128px; bottom: 64px; width: 200px; font-size: 24px; color: var(--body); text-align: right; }
+.pg::after { content: counter(page); }
+section.dark .foot, section.dark .pg { color: var(--cream); }
+.dag { position: absolute; left: 128px; bottom: 104px; width: 1664px; font-size: 24px; color: var(--body); }
+section.dark .dag { color: var(--cream); }
+
+/* step boxes and arrows */
+.step {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step .h { font-family: 'EB Garamond', Georgia, serif; font-size: 36px; font-weight: 600; line-height: 1.1; color: var(--red); }
+.step .t { font-size: 26px; line-height: 1.35; color: var(--body); }
+.arrow { flex: none; width: 56px; height: 28px; background: var(--blue); }
+
+/* horizontal bars */
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.bar-row { display: flex; align-items: center; gap: 20px; }
+.bar-label { width: 160px; font-size: 28px; font-weight: 600; color: var(--ink); }
+.bar { height: 36px; border-radius: 6px; background: var(--blue); }
+.bar.red { background: var(--red); }
+.bar-val { font-size: 26px; color: var(--body); }
+
+/* tables */
+.tbl { font-size: 30px; color: var(--ink); width: 1664px; }
+
+/* RQ rows */
+.rq { display: flex; align-items: center; gap: 36px; padding: 22px 0; border-top: 1px solid var(--line); }
+.rq-tag { width: 120px; font-size: 32px; font-weight: 700; color: var(--blue); }
+.rq-q { flex: 1; font-size: 34px; line-height: 1.35; color: var(--ink); }
+
+/* motion: the plain rules above are the finished look */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.rise { animation: rise .6s ease-out both; animation-delay: calc(var(--i) * 120ms); }

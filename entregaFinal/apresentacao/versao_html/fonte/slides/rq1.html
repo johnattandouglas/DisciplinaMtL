@@ -1,0 +1,12 @@
+<section id="rq1" class="dark" data-transition="fade">
+<p class="eyebrow">RQ1 · Does any representation beat the constant?</p>
+<h2 class="title rise" style="--i:0; font-size:80px; line-height:1.08">With one neighbor, no representation beats the constant on 8 of the 12 meta-tasks†</h2>
+<p class="lead rise" style="--i:1">On PIPES and IR every representation is below it. The random forest gains on HPO even with a random representation (0.837 against 0.814), so that gain needs no information about the dataset.</p>
+<div class="row rise" style="--i:2; gap:24px">
+<div style="flex:1; border-top:2px solid #AFC3F2; padding-top:20px"><p style="font-size:24px; font-weight:700; letter-spacing:2px; color:#AFC3F2">WHERE THEY WIN</p><p style="font-size:30px; line-height:1.35; color:#F6ECE8">SCALING, 12 of 14 with the random forest. Landmarkers measure classifier accuracy, which is the target.</p></div>
+<div style="flex:1; border-top:2px solid #AFC3F2; padding-top:20px"><p style="font-size:24px; font-weight:700; letter-spacing:2px; color:#AFC3F2">ALSO</p><p style="font-size:30px; line-height:1.35; color:#F6ECE8">TabRepo, 11 of 13†, and XGB, 7 of 14, with the random forest.</p></div>
+</div>
+<p class="dag">† Counts on TabRepo, HPO-B, NN vs. GBDT and AMLB are still running.</p>
+<p class="pg"></p>
+<aside>The first answer is blunt. With the 1-NN, the meta-model that depends on the representation alone, no representation beats the constant on eight of the twelve meta-tasks, and on PIPES and imbalanced regression every single representation is below it. The random forest narrows the gap, but look at HPO. There the forest beats the constant even with a random representation, which carries no information about the dataset. That gain is popularity plus memorization. Representations do win where the target is easy to read from the data, as on SCALING, where landmarking meta-features literally measure classifier accuracy, and with the forest on TabRepo and XGB. Some counts on the newest meta-tasks are still running and are marked.</aside>
+</section>
