@@ -27,7 +27,7 @@ REPS = [("PyMFE", "PyMFE"), ("TabPFN", "TabPFN"), ("Dida", "Dida"), ("D2V", "Dat
 
 
 def main(src, out):
-    fig, axes = plt.subplots(1, len(TASKS), figsize=(3.5, 1.75), sharey=True)
+    fig, axes = plt.subplots(1, len(TASKS), figsize=(7.1, 1.3), sharey=True)   # full width, under Fig. 2a
     ys = {r: len(REPS) - 1 - i for i, (r, _) in enumerate(REPS)}
     for ax, (t, title) in zip(axes, TASKS):
         D = pd.read_csv(Path(src) / f"distances_{t}.csv")
@@ -37,9 +37,10 @@ def main(src, out):
         ax.axvline(S.loc["Oracle", "ali"], color=ORANGE, lw=1.3, ls=(0, (1, 1.2)), zorder=1)
         for r, _ in REPS:
             x = D[D.rep == r]
-            if x.empty:
-                continue
             y = ys[r]
+            if x.empty:   # MetaBu on MetaML: no distribution of good configurations in one-hot labels (caption: *)
+                ax.text(0.05, y, "*", fontsize=9, color=INK, ha="center", va="center")
+                continue
             ax.plot([x.ali.min(), x.ali.max()], [y, y], color=RANGE, lw=2.2, solid_capstyle="round", zorder=2)
             ax.plot(x[x.dist == "Euclidean"].ali, [y], "o", ms=3.2, color=BLUE, zorder=3)
         ax.set_xlim(-0.12, 1.05)
@@ -53,14 +54,13 @@ def main(src, out):
     axes[0].set_yticks(list(ys.values()))
     axes[0].set_yticklabels([lab for _, lab in REPS], fontsize=6.5)
     axes[0].set_ylim(-0.7, len(REPS) - 0.3)
-    fig.supxlabel("alignment of distance with usefulness", fontsize=7, y=0.1)
     h = [plt.Line2D([], [], marker="o", ls="", color=BLUE, ms=3.2),
          plt.Line2D([], [], color=RANGE, lw=2.2),
          plt.Line2D([], [], color=ORANGE, lw=1.3, ls=(0, (1, 1.2))),
          plt.Line2D([], [], color=GRAY, lw=0.8, ls=(0, (3, 2)))]
     fig.legend(h, ["Euclidean", "range over 8 metrics", "oracle", "random repr."], loc="lower center", ncol=4,
-               frameon=False, fontsize=6, bbox_to_anchor=(0.55, -0.02), handlelength=1.8, columnspacing=0.9)
-    fig.tight_layout(pad=0.3, rect=(0, 0.11, 1, 1), w_pad=0.4)
+               frameon=False, fontsize=6.5, bbox_to_anchor=(0.55, -0.04), handlelength=2.0, columnspacing=1.6)
+    fig.tight_layout(pad=0.3, rect=(0, 0.11, 1, 1), w_pad=1.0)
     fig.savefig(out)
 
 

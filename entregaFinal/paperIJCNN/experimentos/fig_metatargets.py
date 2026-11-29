@@ -33,7 +33,7 @@ def shares(Y):
 
 def main(root, out):
     root = Path(root)
-    fig, axes = plt.subplots(1, len(TASKS), figsize=(7.1, 1.6),   # full text width (figure*)
+    fig, axes = plt.subplots(1, len(TASKS), figsize=(7.1, 1.5),   # full text width (figure*)
                              gridspec_kw=dict(width_ratios=[1.2, 2.4, 0.9, 1.4]), sharey=True)
     for ax, (t, resp, title, col) in zip(axes, TASKS):
         f = np.load(root / "meta-tasks" / t / "data" / "meta_task.npz", allow_pickle=False)
