@@ -21,13 +21,14 @@ plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "seri
                      "font.serif": ["Times New Roman", "Times", "DejaVu Serif"], "font.size": 7,
                      "mathtext.fontset": "stix", "axes.linewidth": 0.6})
 INK, GRAY, RANGE, BLUE, ORANGE, GRID = "#191919", "#666666", "#9a9a9a", "#257de0", "#f47230", "#e6e6e6"
-TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs. GBDT"), ("METAML", "MetaML"), ("IR", "IR")]
+TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs. GBDT"), ("METAML", "MetaML"), ("IR", "IR"),
+         ("SCALING", "Meta-Scaler")]
 REPS = [("PyMFE", "PyMFE"), ("TabPFN", "TabPFN"), ("Dida", "Dida"), ("D2V", "Dataset2Vec"), ("TRIO", "TRIO"),
         ("MetaBu", "MetaBu"), ("liltab", "liltab"), ("Zajko", "Zajko & Woźnica")]
 
 
 def main(src, out):
-    fig, axes = plt.subplots(1, len(TASKS), figsize=(7.1, 1.3), sharey=True)   # full width, under Fig. 2a
+    fig, axes = plt.subplots(1, len(TASKS), figsize=(7.1, 1.2), sharey=True)   # full width, under Fig. 2a
     ys = {r: len(REPS) - 1 - i for i, (r, _) in enumerate(REPS)}
     for ax, (t, title) in zip(axes, TASKS):
         D = pd.read_csv(Path(src) / f"distances_{t}.csv")

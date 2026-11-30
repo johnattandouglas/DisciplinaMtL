@@ -3,9 +3,9 @@
 Artigo no formato do IJCNN 2027, "Dataset Representations in Meta-Learning and the Power of Randomness: A Scoping
 Review", seu material suplementar e a apresentação de 15 minutos. O artigo faz uma revisão de escopo (PRISMA-ScR) das
 representações aprendidas de datasets para meta-aprendizagem e deriva cinco desafios abertos. Em seguida, testa cada
-desafio com o k-NN em quatro meta-tarefas que cobrem três usos clássicos da meta-aprendizagem: otimização de
-hiperparâmetros (HPO), seleção de algoritmos (NN vs. GBDT) e recomendação de pipelines, para classificação (MetaML) e
-para regressão desbalanceada (IR). Compara as seis representações aprendidas para
+desafio com o k-NN em cinco meta-tarefas que cobrem três usos clássicos da meta-aprendizagem: otimização de
+hiperparâmetros (HPO), seleção de algoritmos (NN vs. GBDT) e projeto de pipelines, com o pipeline para classificação
+(MetaML) e para regressão desbalanceada (IR) e a técnica de scaling (Meta-Scaler). Compara as seis representações aprendidas para
 meta-aprendizagem de 2020 a 2025 que se aplicam a essas meta-tarefas, mais PyMFE e TabPFN como referências, com
 vizinhos aleatórios e representações aleatórias. Também testa a meta-aprendizagem do Auto-sklearn em datasets fora
 da sua base de meta-conhecimento.
@@ -34,6 +34,10 @@ da sua base de meta-conhecimento.
     - `distances.py`: refaz o k-NN com oito métricas de distância (Euclidiana, Manhattan, Chebyshev, Minkowski com
       p = 0,5, cosseno, Mahalanobis, Hamming e Jaccard).
     - `transfer.py`: quanto vale em cada dataset a configuração boa em média (texto da Seção IV-B).
+    - `robustness.py`: intervalos por bootstrap, k-NN ponderado pela distância, teste de permutação entre os grupos
+      de representações e sensibilidade do nulo à dimensão da representação aleatória (suplementar).
+    - `automl/`: Auto-sklearn 2.0 contra portfólio e política aleatórios (`rodar_askl2.py`, fila `fila_askl2.sh` e
+      instalação `setup_wsl.sh`, no WSL). Roda há cerca de um dia de CPU; os resultados entram em `automl/resultados/`.
     - `tabelas.py`, `fig_metatargets.py`, `fig_random_k.py` e `fig_alignment.py`: geram `tables/`, a Fig. 2 (a e b) e a Fig. 3.
     - `resultados/`: saídas (`summary_<TAREFA>.csv`, `kcurve_<TAREFA>.csv`, `distances_<TAREFA>.csv`,
       `random_baselines_<TAREFA>.txt` e os logs). `random_baselines.py --tasks IR` roda uma tarefa só.
@@ -55,6 +59,9 @@ python distances.py --icml-root "<caminho do repositório ICML-2027>" --task HPO
 python distances.py --icml-root "<caminho do repositório ICML-2027>" --task TABZILLA --out resultados
 python distances.py --icml-root "<caminho do repositório ICML-2027>" --task METAML --out resultados
 python distances.py --icml-root "<caminho do repositório ICML-2027>" --task IR --out resultados
+python distances.py --icml-root "<caminho do repositório ICML-2027>" --task SCALING --out resultados
+python robustness.py --icml-root "<caminho do repositório ICML-2027>" --task <TAREFA> --out resultados   # cada tarefa
+python robustness.py --group-test --out resultados
 python tabelas.py resultados ../tables
 python fig_metatargets.py "<caminho do repositório ICML-2027>" ../img/metatargets.pdf
 python fig_random_k.py resultados ../img/random_k.pdf

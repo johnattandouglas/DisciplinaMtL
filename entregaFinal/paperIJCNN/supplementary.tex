@@ -134,7 +134,7 @@ TabPFN, PyMFE, ECoL, SeFNet & -- & -- & -- & -- & -- & 0 \\ \bottomrule
 % =====================================================================
 \section{Meta-Tasks of the Reviewed Studies}\label{sec:s-tasks}
 
-Table~\ref{tab:catalog} lists the 15 meta-tasks on which eight of the methods are evaluated. TabPFN is evaluated on tabular prediction, PyMFE and ECoL are libraries, and SeFNet runs no meta-task. We classify a meta-task by its objective (prediction, recommendation, optimization or learning the representation) and by the role of the representation (input of the meta-model, seed of a search on the target, output, or none). The 15 meta-tasks fall into five of the ten boxes: warm-starting of Bayesian optimization (4), algorithm ranking (3), algorithm selection (3), dataset similarity learning (3), and performance prediction and pipeline recommendation (1 each). Warm-starting HPO always uses a $k$-NN that passes the best configurations of the nearest datasets to an optimizer, and half of the meta-tasks with configurations use a $k$-NN, which is why the paper analyzes the $k$-NN. The paper takes four meta-tasks that cover three classic uses of meta-learning \cite{brazdil2022metalearning}: HPO for optimization (kept from Dataset2Vec), NN vs.\ GBDT \cite{mcelfresh2023neural} for algorithm selection, and MetaML \cite{maia2025metaml} and IR \cite{avelino2025} for pipeline recommendation in classification and in imbalanced regression.
+Table~\ref{tab:catalog} lists the 15 meta-tasks on which eight of the methods are evaluated. TabPFN is evaluated on tabular prediction, PyMFE and ECoL are libraries, and SeFNet runs no meta-task. We classify a meta-task by its objective (prediction, recommendation, optimization or learning the representation) and by the role of the representation (input of the meta-model, seed of a search on the target, output, or none). The 15 meta-tasks fall into five of the ten boxes: warm-starting of Bayesian optimization (4), algorithm ranking (3), algorithm selection (3), dataset similarity learning (3), and performance prediction and pipeline recommendation (1 each). Warm-starting HPO always uses a $k$-NN that passes the best configurations of the nearest datasets to an optimizer, and half of the meta-tasks with configurations use a $k$-NN, which is why the paper analyzes the $k$-NN. The paper takes four meta-tasks that cover three classic uses of meta-learning \cite{brazdil2022metalearning}: HPO for optimization (kept from Dataset2Vec), NN vs.\ GBDT \cite{mcelfresh2023neural} for algorithm selection, and MetaML \cite{maia2025metaml} and IR \cite{avelino2025} for pipeline recommendation in classification and in imbalanced regression, and Meta-Scaler \cite{amorim2025metascaler} for the choice of the scaling technique, the view of its meta-dataset in which each of six techniques is scored by the mean accuracy of 12 classifiers trained after it.
 
 \begin{table}[h]
 \caption{Meta-tasks evaluated by the methods of the review. Types: WS (warm-start of HPO), Rank (ranking of configurations), Rec (recognition of a dataset), AS (algorithm selection), Pipe (pipeline recommendation).}
@@ -196,13 +196,13 @@ The comparison covers the representations learned for meta-learning that the rev
 \begin{table}[h]
 \caption{Alignment of each representation with performance (higher is better; $^{*}$: above or below random, $p<0.05$, with Holm correction except for the controls) and mean percentile of the source chosen by the 1-NN (lower is better; 50 for a random source).}\label{tab:align}
 \centering\small
-\input{tables/alignment.tex}
+\resizebox{\textwidth}{!}{\input{tables/alignment.tex}}
 \end{table}
 
 \begin{table}[h]
 \caption{Alignment of each representation with performance on the training datasets of a fold (whose rows of $Y$ a representation that learns from past results saw) and on its test datasets, with the training datasets as sources in both cases. $^{*}$: the two differ, paired Wilcoxon over datasets with Holm correction.}\label{tab:gen}
 \centering\small
-\input{tables/generalization.tex}
+\resizebox{\textwidth}{!}{\input{tables/generalization.tex}}
 \end{table}
 
 % =====================================================================
@@ -217,6 +217,43 @@ The comparison covers the representations learned for meta-learning that the rev
 \centering\small\setlength{\tabcolsep}{3.5pt}
 \resizebox{\textwidth}{!}{\input{tables/distances.tex}}
 \end{table*}
+
+% =====================================================================
+\section{Robustness Checks}\label{sec:s-robust}
+
+\texttt{robustness.py} reproduces the per-target values of the main experiment exactly (same loading, folds, normalization, seed and order of random draws) and adds four checks.
+
+\paragraph*{Bootstrap intervals} Table~\ref{tab:boot} gives the 95\% interval of the gain at $k=1$ from 2{,}000 resamples of the targets. The resampling ignores the dependence between the targets of one embedding, which the Monte Carlo test of the paper keeps, so an interval that excludes zero is not a test; it shows the spread over datasets.
+
+\paragraph*{Distance-weighted $k$-NN} Each of the $k$ nearest datasets is weighted by the inverse of its distance. The gain is tested against 500 random representations under the same weighted $k$-NN, with Holm correction (Table~\ref{tab:weighted}; with $k=1$ the weights do not matter). Weighting changes the number of representations above random by at most one and keeps the gains on HPO, NN vs.\ GBDT, IR and Meta-Scaler; it raises them only on MetaML, where the representations carry signal.
+
+\paragraph*{Learning from past results} An exact permutation test over all splits of the eight representations into the four that learn from past results (Dida, TRIO, MetaBu, Zajko and Wo\'znica) and the four that see no performance (PyMFE, TabPFN, Dataset2Vec, liltab) compares their mean gain and alignment, per meta-task and pooled over the meta-tasks by stratified Monte Carlo permutations (Table~\ref{tab:groups}).
+
+\paragraph*{Dimension of the random representations} The null of the test is recomputed with 500 random representations of 8, 32, 128 and 1{,}024 dimensions (Table~\ref{tab:nulldim}). The counts differ from Table~II of the paper only in borderline cases, which move with the dimension and with the size of the null.
+
+\begin{table}[h]
+\caption{Gain at $k=1$ over random neighbors, in points, with its 95\% bootstrap interval over targets.}\label{tab:boot}
+\centering\small
+\resizebox{\textwidth}{!}{\input{tables/bootstrap.tex}}
+\end{table}
+
+\begin{table}[h]
+\caption{Plain against distance-weighted $k$-NN: number of representations above random (Holm $p<0.05$) and, in parentheses, their mean gain in points.}\label{tab:weighted}
+\centering\small
+\resizebox{\textwidth}{!}{\input{tables/weighted.tex}}
+\end{table}
+
+\begin{table}[h]
+\caption{Mean of the representations that learn from past results minus mean of those that see no performance (gain in points, alignment in units), with the permutation $p$ in parentheses.}\label{tab:groups}
+\centering\small
+\resizebox{\textwidth}{!}{\input{tables/groups.tex}}
+\end{table}
+
+\begin{table}[h]
+\caption{Number of representations above random at $k=1/11/30$ (Holm $p<0.05$) when the null uses random representations of each dimension.}\label{tab:nulldim}
+\centering\small
+\input{tables/nulldim.tex}
+\end{table}
 
 % =====================================================================
 \section{Auto-sklearn With and Without Meta-Learning}\label{sec:s-automl}
@@ -241,7 +278,7 @@ Budget & Difference & W/L & $p$ & Holm & Difference & W/L & $p$ & Holm \\
 \end{tabular}
 \end{table}
 
-\paragraph*{Proposed test of Auto-sklearn 2.0} Auto-sklearn 2.0 \cite{feurer2022} replaces the warm-start by a greedy portfolio and a policy selector. The same question applies to it: on datasets outside its meta-training data, compare its portfolio with portfolios of the same size drawn at random from the same candidate configurations, and its selected policy with a policy drawn at random, under the same budgets and seeds.
+\paragraph*{Test of Auto-sklearn 2.0} Auto-sklearn 2.0 \cite{feurer2022} replaces the warm-start by a greedy portfolio of 32 configurations and a selector that picks one of eight policies (holdout or 3, 5 or 10-fold cross-validation, with or without successive halving) from the number of rows and columns. The script \texttt{rodar\_askl2.py} (folder \texttt{automl}) runs the Auto-sklearn 2.0 that ships with Auto-sklearn 0.15.0 on the 120 datasets of HPO, with the same split, budgets of 30, 60 and 120 seconds, one job, a memory limit of 4{,}096 MB and seed 0, in three conditions: as released; with the selected policy but a portfolio of 32 configurations drawn at random from the configuration space; and with a policy drawn at random among the eight, with its portfolio. The random parts are swapped in at run time, so the installed package is not modified; a check on one dataset confirmed that the drawn policy is the one used. \textcolor{red}{The runs are in progress; their results will be added here and to Section IV-E of the paper.}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

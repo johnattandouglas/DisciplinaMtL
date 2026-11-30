@@ -24,13 +24,15 @@ INK, GRAY, BAND, EDGE, BLUE, ORANGE, GRID = ("#191919", "#666666", "#c4c4c4", "#
 PANELS = [("HPO", "HPO (optimization)", "1 $-$ ADTM"),
           ("TABZILLA", "NN vs. GBDT (algorithm sel.)", "accuracy"),
           ("METAML", "MetaML (pipelines)", "accuracy of the pipeline"),
-          ("IR", "IR (pipelines, regression)", "relevance-based F1")]
+          ("IR", "IR (pipelines, regression)", "relevance-based F1"),
+          ("SCALING", "Meta-Scaler (scaling)", "accuracy")]
 NOT_REPS = {"k", "random_neighbors", "Random", "Oracle"}
 YLIM, YTICKS = (0.2, 1.03), [0.2, 0.4, 0.6, 0.8, 1.0]   # one scale for every panel, so gaps compare across them
 # zoom insets (box in axes fraction, y limits) where the curves are too close for the common scale
 ZOOM = {"HPO": ((0.2, 0.06, 0.78, 0.44), (0.78, 0.88)),
         "TABZILLA": ((0.2, 0.06, 0.78, 0.44), (0.83, 0.88)),
-        "IR": ((0.2, 0.5, 0.78, 0.44), (0.21, 0.34))}
+        "IR": ((0.2, 0.5, 0.78, 0.44), (0.21, 0.34)),
+        "SCALING": ((0.2, 0.06, 0.78, 0.44), (0.818, 0.842))}
 
 
 def series(ax, c, others, legend, thin=False):
@@ -50,7 +52,7 @@ def series(ax, c, others, legend, thin=False):
 
 
 def main(src, out):
-    fig, axes = plt.subplots(1, len(PANELS), figsize=(7.1, 2.05))
+    fig, axes = plt.subplots(1, len(PANELS), figsize=(7.1, 1.85))
     for ax, (task, title, ylab) in zip(axes, PANELS):
         c = pd.read_csv(Path(src) / f"kcurve_{task}.csv")
         others = [x for x in c.columns if x not in NOT_REPS]

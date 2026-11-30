@@ -132,7 +132,7 @@ def main():
     if not keep.all():
         names, fl, reps = EM.drop_datasets(keep, names, fl, reps)
     reps = {r: reps[r] for r in RB.REPS if r in reps and r != "Random"}
-    Y = f[opt["response"]].astype(float)[keep]
+    Y = RB.task_matrix(EM, f, pd.read_csv(task / "data" / "config_grid.csv"), opt)[0][keep]
     if opt["normalized"]:
         Y = EM.norm_rows(Y)
     Yv = Y

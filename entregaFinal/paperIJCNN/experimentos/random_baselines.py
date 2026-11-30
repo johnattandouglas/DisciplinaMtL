@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -68,8 +69,32 @@ TASKS = {   # name: (folder, evaluator options as in run_unified_eval.sh, b of t
                                              raw=False), 1),
     "PIPES": ("meta-tasks/pipes", dict(splits=None, response="Y", normalized=False, fold_dirs=[f"{FR}/pipes"],
                                        raw=False), 10),
+    # Meta-Scaler (de Amorim et al., TNNLS 2025): selection of the scaling technique, the agg:Scaler view of the
+    # SCALING meta-task (mean accuracy of each of 6 scaling techniques over 12 classifiers, 382 datasets)
+    "SCALING": ("meta-tasks/scaling_techniques", dict(splits=None, response="Y", normalized=False, view="agg:Scaler",
+                                                      fold_dirs=[f"{FR}/scaling", f"{FR}/scaling_baselines/pipes"],
+                                                      raw=False), 1),
 }
-DEFAULT_TASKS = ["HPO", "TABZILLA", "METAML", "IR"]   # optimization, algorithm selection, pipelines (classification, imbalanced regression)
+# optimization, algorithm selection, and pipelines (classification, imbalanced regression, scaling technique)
+DEFAULT_TASKS = ["HPO", "TABZILLA", "METAML", "IR", "SCALING"]
+
+
+def task_matrix(EM, f, grid, opt):
+    """Performance matrix of a meta-task and its configuration grid, after the view of the unified evaluation
+    (all, where:<col>=<value> or agg:<col>)."""
+    view = opt.get("view", "all")
+    Y = EM.make_view(f[opt["response"]].astype(float), grid, view)
+    if view.startswith("agg:"):
+        col = view[4:]
+        grid = pd.DataFrame({col: sorted(grid[col].astype(str).unique())})
+    elif view.startswith("where:"):
+        col, val = view[6:].split("=")
+        grid = grid[grid[col].astype(str) == val].drop(columns=[col]).reset_index(drop=True)
+    return Y, grid
+
+
+def view_tag(opt):
+    return re.sub(r"[^A-Za-z0-9]+", "_", opt.get("view", "all")).strip("_")
 
 
 def holm(ps):
@@ -105,7 +130,7 @@ def run_task(EM, root, name, folder, opt, b, rng):
     task = root / folder
     f = np.load(task / "data" / "meta_task.npz", allow_pickle=False)
     names = [str(x) for x in f["names"]]
-    grid = pd.read_csv(task / "data" / "config_grid.csv")
+    Yall, grid = task_matrix(EM, f, pd.read_csv(task / "data" / "config_grid.csv"), opt)
     fl = EM.splits_folds(root / opt["splits"], names) if opt["splits"] else EM.folds(len(names))
     EM.DROP_MISSING.clear()
     EM.MISSING.clear()
@@ -116,7 +141,7 @@ def run_task(EM, root, name, folder, opt, b, rng):
         names, fl, reps = EM.drop_datasets(keep, names, fl, reps)
     reps = {r: reps[r] for r in REPS if r in reps}
     missing = [r for r in REPS if r not in reps]
-    Y = f[opt["response"]].astype(float)[keep]
+    Y = Yall[keep]
     if opt["normalized"]:
         Y = EM.norm_rows(Y)
     Yv = Y
@@ -200,7 +225,7 @@ def run_task(EM, root, name, folder, opt, b, rng):
     for c in CTRL:
         rows[c].update(ali=np.nanmean(res[c][2]), p_ali=p_null(np.nanmean(res[c][2]), null_a))
     # reproduction check: the 1-NN of this script must match the per-target values of the unified evaluation
-    tf = task / "results" / f"eval_{name}_all_targets.csv"
+    tf = task / "results" / f"eval_{name}_{view_tag(opt)}_targets.csv"
     check = {}
     if tf.exists():
         T = pd.read_csv(tf)

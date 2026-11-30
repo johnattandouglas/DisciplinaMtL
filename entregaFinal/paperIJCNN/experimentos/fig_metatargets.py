@@ -21,7 +21,10 @@ plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "seri
                      "mathtext.fontset": "stix", "axes.linewidth": 0.6})
 INK, BLUE, GRID = "#191919", "#257de0", "#e6e6e6"
 TASKS = [("hpo", "Y_valid", "HPO", None), ("tabzilla", "Y", "NN vs. GBDT", "Algorithm"),
-         ("metaml", "Y", "MetaML", "Pipeline"), ("imbalanced_regression", "Y", "IR", None)]
+         ("metaml", "Y", "MetaML", "Pipeline"), ("imbalanced_regression", "Y", "IR", None),
+         ("scaling_techniques", "Y", "Meta-Scaler", "Scaler")]
+# Meta-Scaler: the scaling technique is chosen by the mean accuracy over the 12 classifiers (agg:Scaler view)
+AGG = {"scaling_techniques": "Scaler"}
 SHORT = {"onehot+varthr+scaler+SVC": "prep.+SVC", "onehot+varthr+scaler+DT": "prep.+DT", "LinearModel": "Linear",
          "FTTransformer": "FT-Transf.", "RandomForest": "RF", "DecisionTree": "DT", "MLP-rtdl": "MLP-rtdl"}
 
@@ -33,11 +36,14 @@ def shares(Y):
 
 def main(root, out):
     root = Path(root)
-    fig, axes = plt.subplots(1, len(TASKS), figsize=(7.1, 1.5),   # full text width (figure*)
-                             gridspec_kw=dict(width_ratios=[1.2, 2.4, 0.9, 1.4]), sharey=True)
+    fig, axes = plt.subplots(1, len(TASKS), figsize=(7.1, 1.4),   # full text width (figure*)
+                             gridspec_kw=dict(width_ratios=[1.1, 2.3, 0.85, 1.3, 0.95]), sharey=True)
     for ax, (t, resp, title, col) in zip(axes, TASKS):
         f = np.load(root / "meta-tasks" / t / "data" / "meta_task.npz", allow_pickle=False)
         Y = f[resp].astype(float)
+        if t in AGG:
+            g = pd.read_csv(root / "meta-tasks" / t / "data" / "config_grid.csv")[AGG[t]].astype(str)
+            Y = np.column_stack([Y[:, (g == v).to_numpy()].mean(axis=1) for v in sorted(g.unique())])
         s = shares(Y)
         o = np.argsort(-s, kind="stable")
         if col is None:   # HPO and IR: too many configurations to name; ranked shares (log axis for HPO)
@@ -56,7 +62,8 @@ def main(root, out):
                     ha="right", va="top", color=INK, fontsize=6.5)
             ax.set_title(title, fontsize=7)
         else:
-            g = pd.read_csv(root / "meta-tasks" / t / "data" / "config_grid.csv")[col].astype(str).to_numpy()
+            g = pd.read_csv(root / "meta-tasks" / t / "data" / "config_grid.csv")[col].astype(str)
+            g = np.array(sorted(g.unique())) if t in AGG else g.to_numpy()
             ax.bar(np.arange(len(s)), s[o], width=0.72, color=BLUE, lw=0)
             ax.set_xticks(np.arange(len(s)))
             ax.set_xticklabels([SHORT.get(g[i], g[i]) for i in o], rotation=60, ha="right", rotation_mode="anchor", fontsize=6.3)

@@ -30,7 +30,8 @@ def main(root, out):
     rows = []
     for name in RB.DEFAULT_TASKS:
         folder, opt, _ = RB.TASKS[name]
-        Y = np.load(root / folder / "data" / "meta_task.npz", allow_pickle=False)[opt["response"]].astype(float)
+        f = np.load(root / folder / "data" / "meta_task.npz", allow_pickle=False)
+        Y = RB.task_matrix(EM, f, pd.read_csv(root / folder / "data" / "config_grid.csv"), opt)[0]
         if opt["normalized"]:
             Y = EM.norm_rows(Y)
         Yn = Y.copy() if opt["raw"] else EM.norm_rows(Y)

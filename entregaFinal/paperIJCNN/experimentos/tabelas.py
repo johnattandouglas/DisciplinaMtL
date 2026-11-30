@@ -11,7 +11,8 @@ from pathlib import Path
 
 import pandas as pd
 
-TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs.\\ GBDT"), ("METAML", "MetaML"), ("IR", "IR")]
+TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs.\\ GBDT"), ("METAML", "MetaML"), ("IR", "IR"),
+         ("SCALING", "Meta-Scaler")]
 # groups of the scoping review: references (hand-crafted, pre-trained) and representations learned for meta-learning
 # (2020 to 2025, by year); a rule separates the groups and the controls
 GROUPS = [[("PyMFE", "PyMFE (hand-crafted)"), ("TabPFN", "TabPFN (pre-trained)")],
@@ -119,6 +120,76 @@ def main(src, out):
             T.append(f"{d.replace('Minkowski-0.5', 'Minkowski ($p{=}0.5$)')} & " + " & ".join(cells) + " \\\\")
         T += ["\\bottomrule", "\\end{tabular}"]
         (out / "distances.tex").write_text("\n".join(T) + "\n", encoding="utf-8")
+
+    robustness_tables(Path(src), out, get)
+
+
+def robustness_tables(src, out, get):
+    """Supplementary tables of robustness.py: bootstrap intervals (R1), weighted k-NN (R2), groups (R3), null (R4)."""
+    if not all((src / f"robust_{t}.csv").exists() for t, _ in TASKS):
+        return
+    R = {t: pd.read_csv(src / f"robust_{t}.csv").set_index("rep") for t, _ in TASKS}
+    N = {t: pd.read_csv(src / f"robust_null_{t}.csv") for t, _ in TASKS}
+    head = " & ".join(f"\\multicolumn{{1}}{{c}}{{{lab}}}" for _, lab in TASKS)
+    # R1: gain at k = 1 with its 95% bootstrap interval, in points
+    B = ["\\begin{tabular}{l" + "c" * len(TASKS) + "}", "\\toprule", f"Representation & {head} \\\\", "\\midrule"]
+    for rep, lab in ROWS:
+        if rules(rep):
+            B.append("\\midrule")
+        cells = []
+        for t, _ in TASKS:
+            if rep not in R[t].index:
+                cells.append("--")
+                continue
+            r = R[t].loc[rep]
+            cells.append(f"${100 * r['d1']:+.1f}$ [{100 * r['d1_lo']:+.1f}, {100 * r['d1_hi']:+.1f}]")
+        B.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+    B += ["\\bottomrule", "\\end{tabular}"]
+    (out / "bootstrap.tex").write_text("\n".join(B) + "\n", encoding="utf-8")
+    # R2: representations above random and mean gain, plain against weighted k-NN
+    head2 = " & ".join(f"\\multicolumn{{2}}{{c}}{{{lab}}}" for _, lab in TASKS)
+    cm = "".join(f"\\cmidrule(lr){{{2 + 2 * j}-{3 + 2 * j}}}" for j in range(len(TASKS)))
+    W = ["\\begin{tabular}{l" + "cc" * len(TASKS) + "}", "\\toprule", f" & {head2} \\\\", cm,
+         "$k$ & " + " & ".join(["Plain & Weighted"] * len(TASKS)) + " \\\\", "\\midrule"]
+    for k in ("11", "30"):   # with k = 1 the weights do not matter
+        cells = []
+        for t, _ in TASKS:
+            r = R[t]
+            beat_w = int(((r[f"pw{k}"] < 0.05) & (r[f"w{k}"] > 0)).sum())
+            s = [x for x in r.index]
+            beat_p = sum(1 for rep in s if get(t, rep) and get(t, rep)[f"p{k}"] < 0.05 and get(t, rep)[f"d{k}"] > 0)
+            cells += [f"{beat_p} ({100 * r[f'd{k}'].mean():+.1f})", f"{beat_w} ({100 * r[f'w{k}'].mean():+.1f})"]
+        W.append(f"{k} & " + " & ".join(cells) + " \\\\")
+    W += ["\\bottomrule", "\\end{tabular}"]
+    (out / "weighted.tex").write_text("\n".join(W) + "\n", encoding="utf-8")
+    # R4: representations above random under random representations of each dimension, at k = 1, 11, 30
+    D = ["\\begin{tabular}{l" + "c" * len(TASKS) + "}", "\\toprule", f"Dimensions & {head} \\\\", "\\midrule"]
+    for dim in sorted(N[TASKS[0][0]].dim.unique()):
+        cells = []
+        for t, _ in TASKS:
+            x = N[t][N[t].dim == dim].set_index("k")
+            cells.append("/".join(str(int(x.loc[k, "n_above"])) for k in (1, 11, 30)))
+        D.append(f"{dim} & " + " & ".join(cells) + " \\\\")
+    D += ["\\bottomrule", "\\end{tabular}"]
+    (out / "nulldim.tex").write_text("\n".join(D) + "\n", encoding="utf-8")
+    # R3: difference between the groups (learn from past results minus see no performance) and its permutation p
+    if (src / "robust_groups.csv").exists():
+        G = pd.read_csv(src / "robust_groups.csv")
+        cols = [t for t, _ in TASKS] + ["pooled"]
+        labs = [lab for _, lab in TASKS] + ["Pooled"]
+        P = ["\\begin{tabular}{l" + "c" * len(cols) + "}", "\\toprule", "Statistic & " + " & ".join(labs) + " \\\\",
+             "\\midrule"]
+        names = {"d1": "Gain, $k{=}1$", "d11": "Gain, $k{=}11$", "d30": "Gain, $k{=}30$", "ali": "Alignment"}
+        for stat, lab in names.items():
+            cells = []
+            for c in cols:
+                g = G[(G.stat == stat) & (G.task == c)].iloc[0]
+                scale = 1 if stat == "ali" else 100
+                fmt = "{:+.3f}" if stat == "ali" else "{:+.1f}"
+                cells.append(f"${fmt.format(scale * g['diff'])}$ ({g['p']:.2f})")
+            P.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+        P += ["\\bottomrule", "\\end{tabular}"]
+        (out / "groups.tex").write_text("\n".join(P) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

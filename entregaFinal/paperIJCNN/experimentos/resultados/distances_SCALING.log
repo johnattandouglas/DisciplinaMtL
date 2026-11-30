@@ -1,0 +1,9 @@
+SCALING Euclidean done
+SCALING Manhattan done
+SCALING Chebyshev done
+SCALING Minkowski-0.5 done
+SCALING Cosine done
+SCALING Mahalanobis done
+SCALING Hamming done
+SCALING Jaccard done
+SCALING: max |Euclidean 1-NN here - random_baselines| = 0.00e+00
