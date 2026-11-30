@@ -20,8 +20,8 @@ da sua base de meta-conhecimento.
     distância e o experimento do Auto-sklearn).
   - `refs.bib`: referências dos dois documentos.
   - `img/venn.tex`: Fig. 1 (TikZ), métodos da revisão em três conjuntos e linha do tempo.
-  - `img/metatargets.pdf`: Fig. 2, distribuição do meta-alvo (melhor configuração de cada dataset) por meta-tarefa.
-  - `img/alignment.pdf`: Fig. 4, alinhamento das distâncias com a utilidade, com a faixa das oito métricas.
+  - `img/metatargets.pdf`: Fig. 2a, distribuição do meta-alvo (melhor configuração de cada dataset) por meta-tarefa.
+  - `img/alignment.pdf`: Fig. 2b (embaixo da Fig. 2a), alinhamento das distâncias com a utilidade, com a faixa das oito métricas.
   - `img/random_k.pdf`: Fig. 3, valor do k-NN contra k nas quatro meta-tarefas, na mesma escala, com zoom onde as
     curvas ficam próximas.
   - `tables/`: tabelas geradas a partir dos resultados (`random_results.tex` no artigo; `alignment.tex`,
@@ -34,7 +34,7 @@ da sua base de meta-conhecimento.
     - `distances.py`: refaz o k-NN com oito métricas de distância (Euclidiana, Manhattan, Chebyshev, Minkowski com
       p = 0,5, cosseno, Mahalanobis, Hamming e Jaccard).
     - `transfer.py`: quanto vale em cada dataset a configuração boa em média (texto da Seção IV-B).
-    - `tabelas.py`, `fig_metatargets.py`, `fig_random_k.py` e `fig_alignment.py`: geram `tables/` e as Figs. 2 a 4.
+    - `tabelas.py`, `fig_metatargets.py`, `fig_random_k.py` e `fig_alignment.py`: geram `tables/`, a Fig. 2 (a e b) e a Fig. 3.
     - `resultados/`: saídas (`summary_<TAREFA>.csv`, `kcurve_<TAREFA>.csv`, `distances_<TAREFA>.csv`,
       `random_baselines_<TAREFA>.txt` e os logs). `random_baselines.py --tasks IR` roda uma tarefa só.
 - `apresentacao/`: os 14 slides, com notas do apresentador. A versão editável está no Google Slides. Os slides
