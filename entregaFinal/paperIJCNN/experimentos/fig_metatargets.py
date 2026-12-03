@@ -21,7 +21,7 @@ plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "seri
                      "mathtext.fontset": "stix", "axes.linewidth": 0.6})
 INK, BLUE, GRID = "#191919", "#257de0", "#e6e6e6"
 TASKS = [("hpo", "Y_valid", "HPO", None), ("tabzilla", "Y", "NN vs. GBDT", "Algorithm"),
-         ("metaml", "Y", "MetaML", "Pipeline"), ("imbalanced_regression", "Y", "IR", None),
+         ("metaml", "Y", "MetaML", "Pipeline"), ("imbalanced_regression", "Y", "Meta-IR", None),
          ("scaling_techniques", "Y", "Meta-Scaler", "Scaler")]
 # Meta-Scaler: the scaling technique is chosen by the mean accuracy over the 12 classifiers (agg:Scaler view)
 AGG = {"scaling_techniques": "Scaler"}

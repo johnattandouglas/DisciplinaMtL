@@ -24,7 +24,7 @@ INK, GRAY, BAND, EDGE, BLUE, ORANGE, GRID = ("#191919", "#666666", "#c4c4c4", "#
 PANELS = [("HPO", "HPO (optimization)", "1 $-$ ADTM"),
           ("TABZILLA", "NN vs. GBDT (algorithm sel.)", "accuracy"),
           ("METAML", "MetaML (pipelines)", "accuracy of the pipeline"),
-          ("IR", "IR (pipelines, regression)", "relevance-based F1"),
+          ("IR", "Meta-IR (pipelines, regression)", "relevance-based F1"),
           ("SCALING", "Meta-Scaler (scaling)", "accuracy")]
 NOT_REPS = {"k", "random_neighbors", "Random", "Oracle"}
 YLIM, YTICKS = (0.2, 1.03), [0.2, 0.4, 0.6, 0.8, 1.0]   # one scale for every panel, so gaps compare across them
@@ -51,10 +51,23 @@ def series(ax, c, others, legend, thin=False):
             zorder=2, clip_on=thin)
 
 
-def main(src, out):
+def set_x(ax, grid5, inset=False):
+    """Log axis for the original k list; linear axis for the regular grid 1, 5, ..., 60 (kcurve5_*.csv)."""
+    if grid5:
+        ticks = [1, 30, 60] if inset else [1, 20, 40, 60]
+        ax.set_xlim(0, 61)
+    else:
+        ax.set_xscale("log")
+        ticks = [1, 11, 60] if inset else [1, 3, 11, 30, 60]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([str(t) for t in ticks])
+    ax.minorticks_off()
+
+
+def main(src, out, grid5=False):
     fig, axes = plt.subplots(1, len(PANELS), figsize=(7.1, 1.85))
     for ax, (task, title, ylab) in zip(axes, PANELS):
-        c = pd.read_csv(Path(src) / f"kcurve_{task}.csv")
+        c = pd.read_csv(Path(src) / f"{'kcurve5' if grid5 else 'kcurve'}_{task}.csv")
         others = [x for x in c.columns if x not in NOT_REPS]
         series(ax, c, others, legend=True)
         if task in ZOOM:   # narrow range on the common scale: a zoom in the empty part of the panel shows the band
@@ -63,10 +76,7 @@ def main(src, out):
             series(ins, c, others, legend=False, thin=True)
             ins.set_ylim(*ylim)
             ins.set_yticks(ylim)
-            ins.set_xscale("log")
-            ins.set_xticks([1, 11, 60])
-            ins.set_xticklabels(["1", "11", "60"])
-            ins.minorticks_off()
+            set_x(ins, grid5, inset=True)
             ins.tick_params(labelsize=5, length=1.5, width=0.4, pad=1)
             for sp in ins.spines.values():
                 sp.set_linewidth(0.4)
@@ -75,10 +85,7 @@ def main(src, out):
             ins.text(0.03, 0.95, "zoom", transform=ins.transAxes, fontsize=5, va="top", color=GRAY)
         ax.set_ylim(*YLIM)
         ax.set_yticks(YTICKS)
-        ax.set_xscale("log")
-        ax.set_xticks([1, 3, 11, 30, 60])
-        ax.set_xticklabels(["1", "3", "11", "30", "60"])
-        ax.minorticks_off()
+        set_x(ax, grid5)
         ax.set_xlabel("neighbors $k$")
         ax.set_ylabel(ylab, labelpad=1.5)
         ax.set_title(title, fontsize=7.5)
@@ -94,4 +101,4 @@ def main(src, out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], grid5="--grid5" in sys.argv[3:])

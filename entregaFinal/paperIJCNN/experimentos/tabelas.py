@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs.\\ GBDT"), ("METAML", "MetaML"), ("IR", "IR"),
+TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs.\\ GBDT"), ("METAML", "MetaML"), ("IR", "Meta-IR"),
          ("SCALING", "Meta-Scaler")]
 # groups of the scoping review: references (hand-crafted, pre-trained) and representations learned for meta-learning
 # (2020 to 2025, by year); a rule separates the groups and the controls
