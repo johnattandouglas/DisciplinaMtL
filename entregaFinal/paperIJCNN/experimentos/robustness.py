@@ -196,7 +196,7 @@ def group_test(out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--icml-root", type=Path)
-    ap.add_argument("--task", choices=RB.DEFAULT_TASKS)
+    ap.add_argument("--task", choices=list(RB.TASKS))
     ap.add_argument("--group-test", action="store_true")
     ap.add_argument("--out", default="resultados", type=Path)
     a = ap.parse_args()

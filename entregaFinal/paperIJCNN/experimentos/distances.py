@@ -110,7 +110,7 @@ def per_target(Zs, fl, test_fold, name, Yv, Yn, src, rng, ks, with_ali=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--icml-root", required=True, type=Path)
-    ap.add_argument("--task", required=True, choices=RB.DEFAULT_TASKS)
+    ap.add_argument("--task", required=True, choices=list(RB.TASKS))
     ap.add_argument("--out", default="resultados", type=Path)
     a = ap.parse_args()
     out = a.out.resolve()
