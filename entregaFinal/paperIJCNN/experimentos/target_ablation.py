@@ -27,7 +27,7 @@ import pandas as pd
 
 import random_baselines as RB
 
-K_TEST = [1] + list(range(5, 61, 5))   # the k-NN averages the neighbors (no vote), so k need not be odd
+K_TEST = [1] + list(range(5, 31, 5))   # the k-NN averages the neighbors (no vote), so k need not be odd
 DRAWS = 50
 MODES = ["uniform", "permuted", "gaussian"]
 
@@ -91,17 +91,20 @@ def run_task(EM, root, folder, opt, rng):
             for k, x in zip(K_TEST, v):
                 real[k][i] = x
             mu, cov = Z[o].mean(axis=0), np.cov(Z[o], rowvar=False).reshape(dim, dim)
-            for _ in range(DRAWS):
-                v, first = vals(i, (o, Z[o]), rng.uniform(0, 1, dim))
+            # all draws of a target at once: one factorization of the covariance per target, not per draw
+            U = rng.uniform(0, 1, (DRAWS, dim))
+            J = rng.choice(o, DRAWS)
+            G = rng.multivariate_normal(mu, cov, size=DRAWS, method="eigh")
+            for t in range(DRAWS):
+                v, first = vals(i, (o, Z[o]), U[t])
                 picks.append(first)
                 for k, x in zip(K_TEST, v):
                     abl["uniform"][k][i] += x / DRAWS
-                j = rng.choice(o)
-                oj = o[o != j]
-                v, _ = vals(i, (oj, Z[oj]), Z[j])
+                oj = o[o != J[t]]
+                v, _ = vals(i, (oj, Z[oj]), Z[J[t]])
                 for k, x in zip(K_TEST, v):
                     abl["permuted"][k][i] += x / DRAWS
-                v, _ = vals(i, (o, Z[o]), rng.multivariate_normal(mu, cov, method="eigh"))
+                v, _ = vals(i, (o, Z[o]), G[t])
                 for k, x in zip(K_TEST, v):
                     abl["gaussian"][k][i] += x / DRAWS
         cnt = np.bincount(picks, minlength=n)

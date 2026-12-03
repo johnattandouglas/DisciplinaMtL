@@ -13,10 +13,10 @@ import pandas as pd
 
 TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs.\\ GBDT"), ("METAML", "MetaML"), ("IR", "Meta-IR"),
          ("SCALING", "Meta-Scaler")]
-# groups of the scoping review: references (hand-crafted, pre-trained) and representations learned for meta-learning
+# groups: the hand-crafted reference and the representations learned for meta-learning found by the scoping review
 # (2020 to 2025, by year); a rule separates the groups and the controls
-GROUPS = [[("PyMFE", "PyMFE (hand-crafted)"), ("TabPFN", "TabPFN (pre-trained)")],
-          [("Dida", "Dida"), ("D2V", "Dataset2Vec"), ("TRIO", "TRIO"), ("MetaBu", "MetaBu"), ("liltab", "liltab"),
+GROUPS = [[("PyMFE", "PyMFE (hand-crafted)")],
+          [("D2V", "Dataset2Vec"), ("TRIO", "TRIO"), ("liltab", "liltab"),
            ("Zajko", "Zajko \\& Wo\\'znica")]]
 ROWS = [r for g in GROUPS for r in g]
 CTRL = [("Random", "Random representation"), ("Oracle", "Oracle (true performance)")]

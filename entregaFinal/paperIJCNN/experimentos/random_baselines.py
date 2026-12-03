@@ -1,10 +1,10 @@
 """Why is random hard to beat? Experiments of the IJCNN paper on three meta-tasks, one per use of meta-learning:
 HPO (optimization), NN vs. GBDT (TABZILLA, algorithm selection) and MetaML (pipeline recommendation).
 
-Representations (REPS): the six learned for meta-learning that the scoping review found from 2020 to 2025 and whose
-input does not depend on the order of rows and columns (Dida, Dataset2Vec, TRIO, MetaBu, liltab, Zajko and Woznica),
-and PyMFE (hand-crafted) and TabPFN (pre-trained) as references for the other two groups of the review. MetaBu needs a distribution of good configurations and does not apply to MetaML, whose
-performance matrix is the one-hot label of the right pipeline.
+Representations (REPS): the four learned for meta-learning that the search of the scoping review found from 2020 to
+2025 and whose input does not depend on the order of rows and columns (Dataset2Vec, TRIO, liltab, Zajko and Woznica),
+and PyMFE (hand-crafted) as the reference. TabPFN, Dida and MetaBu left the IJCNN paper with the methods added to the
+review by hand (author, 03/12/2026).
 
 The script reuses the loading, folds, normalization and scoring of the unified evaluation of the benchmark
 (src/experiments/analysis/evaluate_metatask.py in the ICML-2027 repository, which holds the meta-tasks and the
@@ -27,7 +27,7 @@ that evaluation. It adds:
   E4  does a representation that learns from past results fit the datasets it was trained on without generalizing?
       Alignment as in E3 with the training datasets of the fold as sources, for training targets (in-sample) and test
       targets; per dataset, the mean over the folds in which it trains minus the fold in which it is tested; paired
-      Wilcoxon over datasets, Holm. Representations that see no performance (PyMFE, TabPFN) are the sanity check;
+      Wilcoxon over datasets, Holm. Representations that see no performance (PyMFE) are the sanity check;
   plus the oracle: each dataset represented by the share of each component value among its b best configurations,
   computed from its own row of Y (b = 20 on HPO, whose 3,456 configurations have many near-ties at the top, and 1
   elsewhere). It sees the row of the target and is a reference, not a method.
@@ -53,7 +53,7 @@ K_LIST = [1, 3, 5, 7, 11, 15, 21, 30, 45, 60]
 K_TEST = [1, 11, 30]
 DRAWS = 200        # random neighbor sets per target and k (expected value and percentile)
 NULL_REPS = 1000   # random representations of the null distribution of the tests
-REPS = "PyMFE TabPFN Dida D2V TRIO MetaBu liltab Zajko Random".split()
+REPS = "PyMFE D2V TRIO liltab Zajko Random".split()
 FR = "src/experiments/fast/results"
 TASKS = {   # name: (folder, evaluator options as in run_unified_eval.sh, b of the oracle)
     "HPO": ("meta-tasks/hpo", dict(splits="meta-tasks/hpo/data/splits.csv", response="Y_valid", normalized=True,

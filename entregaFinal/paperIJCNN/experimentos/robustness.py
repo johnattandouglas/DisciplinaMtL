@@ -11,8 +11,8 @@
       dimensions, NULL_REPS each): quantiles of the null and the set of representations above random (Holm p < 0.05)
       under each dimension;
   R3  (--group-test, after all tasks) exact permutation test of the difference in mean gain and in mean alignment between
-      the representations that learn from past results (Dida, TRIO, MetaBu, Zajko and Woznica) and those that see no
-      performance (PyMFE, TabPFN, Dataset2Vec, liltab), per meta-task (all splits of the labels) and pooled over the
+      the representations that learn from past results (TRIO, Zajko and Woznica) and those that see no
+      performance (PyMFE, Dataset2Vec, liltab), per meta-task (all splits of the labels) and pooled over the
       meta-tasks (stratified Monte Carlo permutations).
 The per-target values reproduce random_baselines.py exactly: same loading, folds, normalization and seed, and the same
 order of random draws for the random neighbors.
@@ -39,8 +39,8 @@ K_TEST = [1, 11, 30]
 NULL_REPS = 500
 BOOT = 2000
 DIMS = [8, 32, 128, 1024]
-PAST = ["Dida", "TRIO", "MetaBu", "Zajko"]         # learn from past results
-NOPERF = ["PyMFE", "TabPFN", "D2V", "liltab"]       # see no performance
+PAST = ["TRIO", "Zajko"]                           # learn from past results
+NOPERF = ["PyMFE", "D2V", "liltab"]                 # see no performance
 
 
 def load(EM, root, name):
