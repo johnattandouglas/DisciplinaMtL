@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs.\\ GBDT"), ("METAML", "MetaML"), ("IR", "Meta-IR"),
+TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs.\\ GBDT"), ("PIPES", "PIPES"), ("IR", "Meta-IR"),
          ("SCALING", "Meta-Scaler")]
 # groups: the hand-crafted reference and the representations learned for meta-learning found by the scoping review
 # (2020 to 2025, by year); a rule separates the groups and the controls
@@ -122,6 +122,33 @@ def main(src, out):
         (out / "distances.tex").write_text("\n".join(T) + "\n", encoding="utf-8")
 
     robustness_tables(Path(src), out, get)
+    metaml_table(Path(src), out)
+
+
+def metaml_table(src, out):
+    """Supplementary: MetaML, the meta-task with a 0/1 score that left the paper (gain over random neighbors at
+    k = 1, 11, 30 in points, alignment, and alignment on training against test datasets)."""
+    f = src / "summary_METAML.csv"
+    if not f.exists():
+        return
+    S = pd.read_csv(f).set_index("rep")
+    M = ["\\begin{tabular}{lrrrrrr}", "\\toprule",
+         " & \\multicolumn{3}{c}{Gain over random neighbors} & & \\multicolumn{2}{c}{Alignment, sources: training} \\\\",
+         "\\cmidrule(lr){2-4}\\cmidrule(lr){6-7}",
+         "Representation & $k{=}1$ & $k{=}11$ & $k{=}30$ & Alignment & Training & Test \\\\", "\\midrule",
+         "\\textit{Random neighbors (value)} & "
+         + " & ".join(f"{100 * (S.loc['Oracle', f'v{k}'] - S.loc['Oracle', f'd{k}']):.1f}" for k in ("1", "11", "30"))
+         + " & & & \\\\", "\\midrule"]
+    for rep, lab in ROWS + CTRL:
+        if rules(rep):
+            M.append("\\midrule")
+        r = S.loc[rep].to_dict() if rep in S.index else None
+        cells = [cell(r, f"d{k}", f"p{k}") for k in ("1", "11", "30")]
+        cells.append(num(r, "ali", None if rep == "Random" else "p_ali"))
+        cells += ["--", "--"] if rep == "Oracle" else [num(r, "ali_in", "p_gap"), num(r, "ali_out")]
+        M.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+    M += ["\\bottomrule", "\\end{tabular}"]
+    (out / "metaml.tex").write_text("\n".join(M) + "\n", encoding="utf-8")
 
 
 def robustness_tables(src, out, get):

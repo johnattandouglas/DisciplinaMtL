@@ -76,7 +76,7 @@ TASKS = {   # name: (folder, evaluator options as in run_unified_eval.sh, b of t
                                                       raw=False), 1),
 }
 # optimization, algorithm selection, and pipelines (classification, imbalanced regression, scaling technique)
-DEFAULT_TASKS = ["HPO", "TABZILLA", "METAML", "IR", "SCALING"]
+DEFAULT_TASKS = ["HPO", "TABZILLA", "PIPES", "IR", "SCALING"]   # MetaML (0/1 score) moved to the supplementary (author, 03/12/2026)
 
 
 def task_matrix(EM, f, grid, opt):

@@ -23,7 +23,7 @@ INK, GRAY, BAND, EDGE, BLUE, ORANGE, GRID = ("#191919", "#666666", "#c4c4c4", "#
                                             "#e6e6e6")
 PANELS = [("HPO", "HPO (optimization)", "1 $-$ ADTM"),
           ("TABZILLA", "NN vs. GBDT (algorithm sel.)", "accuracy"),
-          ("METAML", "MetaML (pipelines)", "accuracy of the pipeline"),
+          ("PIPES", "PIPES (pipelines)", "accuracy of the pipeline"),
           ("IR", "Meta-IR (pipelines, regression)", "relevance-based F1"),
           ("SCALING", "Meta-Scaler (scaling)", "accuracy")]
 NOT_REPS = {"k", "random_neighbors", "Random", "Oracle"}
@@ -31,6 +31,7 @@ YLIM, YTICKS = (0.2, 1.03), [0.2, 0.4, 0.6, 0.8, 1.0]   # one scale for every pa
 # zoom insets (box in axes fraction, y limits) where the curves are too close for the common scale
 ZOOM = {"HPO": ((0.2, 0.06, 0.78, 0.44), (0.78, 0.88)),
         "TABZILLA": ((0.2, 0.06, 0.78, 0.44), (0.83, 0.88)),
+        "PIPES": ((0.2, 0.06, 0.78, 0.44), (0.68, 0.81)),
         "IR": ((0.2, 0.5, 0.78, 0.44), (0.21, 0.34)),
         "SCALING": ((0.2, 0.06, 0.78, 0.44), (0.818, 0.842))}
 

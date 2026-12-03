@@ -21,7 +21,7 @@ plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "seri
                      "mathtext.fontset": "stix", "axes.linewidth": 0.6})
 INK, BLUE, GRID = "#191919", "#257de0", "#e6e6e6"
 TASKS = [("hpo", "Y_valid", "HPO", None), ("tabzilla", "Y", "NN vs. GBDT", "Algorithm"),
-         ("metaml", "Y", "MetaML", "Pipeline"), ("imbalanced_regression", "Y", "Meta-IR", None),
+         ("pipes", "Y", "PIPES", None), ("imbalanced_regression", "Y", "Meta-IR", None),
          ("scaling_techniques", "Y", "Meta-Scaler", "Scaler")]
 # Meta-Scaler: the scaling technique is chosen by the mean accuracy over the 12 classifiers (agg:Scaler view)
 AGG = {"scaling_techniques": "Scaler"}
@@ -37,7 +37,7 @@ def shares(Y):
 def main(root, out):
     root = Path(root)
     fig, axes = plt.subplots(1, len(TASKS), figsize=(7.1, 1.4),   # full text width (figure*)
-                             gridspec_kw=dict(width_ratios=[1.1, 2.3, 0.85, 1.3, 0.95]), sharey=True)
+                             gridspec_kw=dict(width_ratios=[1.1, 2.3, 1.1, 1.3, 0.95]), sharey=True)
     for ax, (t, resp, title, col) in zip(axes, TASKS):
         f = np.load(root / "meta-tasks" / t / "data" / "meta_task.npz", allow_pickle=False)
         Y = f[resp].astype(float)
