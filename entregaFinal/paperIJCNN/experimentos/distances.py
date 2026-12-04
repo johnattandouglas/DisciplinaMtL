@@ -9,7 +9,7 @@ Every embedding is min-max scaled per column first, as in the main experiment. T
 experiment, except for the discrete Hamming and Jaccard distances, whose frequent ties are broken at random.
 
 Outputs, per task (resultados/distances_<TASK>.csv), one row per representation and distance:
-  v{k}, d{k}  value of the k-NN and gain over random neighbors with the same k (k = 1, 11, 30);
+  v{k}, d{k}  value of the k-NN and gain over random neighbors with the same k (k = 1, 10, 30);
   p{k}        two-sided Monte Carlo p against NULL_REPS random representations under the same distance, Holm over the
               representations within a distance;
   ali         alignment with performance (minus the Spearman correlation between distance and source value);
@@ -35,7 +35,7 @@ from sklearn.covariance import LedoitWolf
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import random_baselines as RB  # noqa: E402
 
-K_TEST = [1, 11, 30]
+K_TEST = [1, 10, 30]
 NULL_REPS = 500
 DISTS = ["Euclidean", "Manhattan", "Chebyshev", "Minkowski-0.5", "Cosine", "Mahalanobis", "Hamming", "Jaccard"]
 

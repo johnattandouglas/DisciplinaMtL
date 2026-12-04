@@ -15,7 +15,7 @@ that evaluation. It adds:
       Test: is the mean value over targets higher than that of a random representation? The null distribution comes
       from NULL_REPS random representations (32 dimensions from U(-1, 1)) evaluated exactly like the real ones, so it
       keeps the dependence between targets that one fixed embedding creates; two-sided Monte Carlo p, Holm over the
-      representations, at k = 1, 11 and 30. A Wilcoxon test over targets is not used here: the value of a random set
+      representations, at k = 1, 10 and 30. A Wilcoxon test over targets is not used here: the value of a random set
       is skewed and often tied, and the targets of one embedding are not independent, so it flags even the random
       representation. We also report d, the mean difference from random neighbors, and the mean percentile of the
       value among the random sets (0 = above every random set, 50 = a typical one, mid-ranks for ties);
@@ -49,8 +49,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr, wilcoxon
 
-K_LIST = [1, 3, 5, 7, 11, 15, 21, 30, 45, 60]
-K_TEST = [1, 11, 30]
+K_LIST = [1] + list(range(5, 61, 5))   # regular grid: the k-NN averages the neighbors (no vote), so k need not be odd
+K_TEST = [1, 10, 30]
 DRAWS = 200        # random neighbor sets per target and k (expected value and percentile)
 NULL_REPS = 1000   # random representations of the null distribution of the tests
 REPS = "PyMFE D2V TRIO liltab Zajko Random".split()

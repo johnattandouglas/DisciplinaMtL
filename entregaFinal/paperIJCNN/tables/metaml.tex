@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Gain over random neighbors} & & \multicolumn{2}{c}{Alignment, sources: training} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-7}
+Representation & $k{=}1$ & $k{=}10$ & $k{=}30$ & Alignment & Training & Test \\
+\midrule
+\textit{Random neighbors (value)} & 28.6 & 31.6 & 32.5 & & & \\
+\midrule
+PyMFE (hand-crafted) & $+19.8^{*}$ & $+22.6^{*}$ & $+19.6^{*}$ & $0.051^{*}$ & $0.058$ & $0.058$ \\
+\midrule
+Dataset2Vec & $+14.2^{*}$ & $+12.0^{*}$ & $+12.7^{*}$ & $0.039^{*}$ & $0.041$ & $0.041$ \\
+TRIO & $+2.6$ & $-0.5$ & $-1.5$ & $0.003$ & $0.202^{*}$ & $0.005$ \\
+liltab & $+6.8$ & $+8.8^{*}$ & $+4.8$ & $0.041^{*}$ & $0.041$ & $0.042$ \\
+Zajko \& Wo\'znica & $+8.2^{*}$ & $+13.1^{*}$ & $+9.6^{*}$ & $0.049^{*}$ & $0.093^{*}$ & $0.058$ \\
+\midrule
+Random representation & $+0.2$ & $-0.7$ & $-4.0$ & $-0.005$ & $-0.005$ & $-0.005$ \\
+Oracle (true performance) & $+71.4^{*}$ & $+68.4^{*}$ & $+63.6^{*}$ & $1.000^{*}$ & -- & -- \\
+\bottomrule
+\end{tabular}

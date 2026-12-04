@@ -1,7 +1,7 @@
 """Robustness checks of the IJCNN paper (supplementary material).
 
   R1  bootstrap 95% intervals over targets (2,000 resamples) of the gain of the k-NN over random neighbors with the same
-      k (k = 1, 11, 30) and of the alignment, per representation. The resampling ignores the dependence between the
+      k (k = 1, 10, 30) and of the alignment, per representation. The resampling ignores the dependence between the
       targets of one embedding, so the intervals describe the spread over datasets; the tests of the paper stay the
       Monte Carlo ones;
   R2  k-NN weighted by inverse distance (w_j = 1 / d_j over the k nearest datasets): does weighting the nearest
@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import distances as DS  # noqa: E402
 import random_baselines as RB  # noqa: E402
 
-K_TEST = [1, 11, 30]
+K_TEST = [1, 10, 30]
 NULL_REPS = 500
 BOOT = 2000
 DIMS = [8, 32, 128, 1024]
@@ -171,7 +171,7 @@ def group_test(out):
     rng = np.random.default_rng(2)
     S = {t: pd.read_csv(out / f"summary_{t}.csv").set_index("rep") for t in RB.DEFAULT_TASKS}
     rows = []
-    for stat in ["d1", "d11", "d30", "ali"]:
+    for stat in ["d1", "d10", "d30", "ali"]:
         per, obs_all, perms_all = {}, 0.0, []
         for t, s in S.items():
             reps = [r for r in PAST + NOPERF if r in s.index]

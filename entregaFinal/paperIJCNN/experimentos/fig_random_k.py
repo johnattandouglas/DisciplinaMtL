@@ -2,7 +2,7 @@
 representation, the mean and range of the compared representations, and the oracle.
 
 Reads resultados/kcurve_<TASK>.csv (written by random_baselines.py).
-Usage: python fig_random_k.py resultados ../img/random_k.pdf
+Usage: python fig_random_k.py resultados ../img/random_k.pdf   (linear axis; --log for a log axis)
 Colors: categorical slots 1 and 2 of the reference palette (blue mean of the representations, orange oracle, OKLab
 CVD separation >= 26),
 ink for random neighbors and secondary gray for the random representation; the orange line is dotted (it is under 3:1
@@ -65,10 +65,10 @@ def set_x(ax, grid5, inset=False):
     ax.minorticks_off()
 
 
-def main(src, out, grid5=False):
+def main(src, out, grid5=True):
     fig, axes = plt.subplots(1, len(PANELS), figsize=(7.1, 1.85))
     for ax, (task, title, ylab) in zip(axes, PANELS):
-        c = pd.read_csv(Path(src) / f"{'kcurve5' if grid5 else 'kcurve'}_{task}.csv")
+        c = pd.read_csv(Path(src) / f"kcurve_{task}.csv")   # regular grid 1, 5, ..., 60 since 04/12/2026
         others = [x for x in c.columns if x not in NOT_REPS]
         series(ax, c, others, legend=True)
         if task in ZOOM:   # narrow range on the common scale: a zoom in the empty part of the panel shows the band
@@ -102,4 +102,4 @@ def main(src, out, grid5=False):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], grid5="--grid5" in sys.argv[3:])
+    main(sys.argv[1], sys.argv[2], grid5="--log" not in sys.argv[3:])

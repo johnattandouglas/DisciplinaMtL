@@ -1,6 +1,6 @@
 """LaTeX tables of the IJCNN paper from resultados/summary_<TASK>.csv (written by random_baselines.py).
 
-  ../tables/random_results.tex   main text: gain of the k-NN over random neighbors (k = 1, 11, 30), in points (x100),
+  ../tables/random_results.tex   main text: gain of the k-NN over random neighbors (k = 1, 10, 30), in points (x100),
                                  * when p < 0.05 (Holm for the compared representations, uncorrected for the controls);
   ../tables/alignment.tex        supplementary: alignment with performance and percentile of the chosen source;
   ../tables/generalization.tex   supplementary: alignment on training datasets against test datasets (E5).
@@ -46,10 +46,10 @@ def main(src, out):
     out.mkdir(parents=True, exist_ok=True)
 
     # main text: gain over random neighbors with the same k (k-NN only)
-    K = ("1", "11", "30")
+    K = ("1", "10", "30")
     head = " & ".join(f"\\multicolumn{{3}}{{c}}{{{lab}}}" for _, lab in TASKS)
     cm = "".join(f"\\cmidrule(lr){{{2 + 3 * j}-{4 + 3 * j}}}" for j in range(len(TASKS)))
-    sub = " & ".join(["$k{=}1$ & $k{=}11$ & $k{=}30$"] * len(TASKS))
+    sub = " & ".join(["$k{=}1$ & $k{=}10$ & $k{=}30$"] * len(TASKS))
     L = ["\\begin{tabular}{l" + "rrr" * len(TASKS) + "}", "\\toprule", f" & {head} \\\\", cm,
          f"Representation & {sub} \\\\", "\\midrule"]
     base = []
@@ -114,7 +114,7 @@ def main(src, out):
             cells = []
             for t, _ in TASKS:
                 x = D[t][D[t].dist == d]
-                beat = "/".join(str(int(((x[f"p{k}"] < 0.05) & (x[f"d{k}"] > 0)).sum())) for k in ("1", "11", "30"))
+                beat = "/".join(str(int(((x[f"p{k}"] < 0.05) & (x[f"d{k}"] > 0)).sum())) for k in ("1", "10", "30"))
                 cells += [beat, f"{100 * x['d1'].mean():+.1f}", f"{x['ali'].mean():.3f}",
                           "--" if d == "Euclidean" else f"{100 * x['chg1'].mean():.0f}\\%"]
             T.append(f"{d.replace('Minkowski-0.5', 'Minkowski ($p{=}0.5$)')} & " + " & ".join(cells) + " \\\\")
@@ -127,7 +127,7 @@ def main(src, out):
 
 def metaml_table(src, out):
     """Supplementary: MetaML, the meta-task with a 0/1 score that left the paper (gain over random neighbors at
-    k = 1, 11, 30 in points, alignment, and alignment on training against test datasets)."""
+    k = 1, 10, 30 in points, alignment, and alignment on training against test datasets)."""
     f = src / "summary_METAML.csv"
     if not f.exists():
         return
@@ -135,15 +135,15 @@ def metaml_table(src, out):
     M = ["\\begin{tabular}{lrrrrrr}", "\\toprule",
          " & \\multicolumn{3}{c}{Gain over random neighbors} & & \\multicolumn{2}{c}{Alignment, sources: training} \\\\",
          "\\cmidrule(lr){2-4}\\cmidrule(lr){6-7}",
-         "Representation & $k{=}1$ & $k{=}11$ & $k{=}30$ & Alignment & Training & Test \\\\", "\\midrule",
+         "Representation & $k{=}1$ & $k{=}10$ & $k{=}30$ & Alignment & Training & Test \\\\", "\\midrule",
          "\\textit{Random neighbors (value)} & "
-         + " & ".join(f"{100 * (S.loc['Oracle', f'v{k}'] - S.loc['Oracle', f'd{k}']):.1f}" for k in ("1", "11", "30"))
+         + " & ".join(f"{100 * (S.loc['Oracle', f'v{k}'] - S.loc['Oracle', f'd{k}']):.1f}" for k in ("1", "10", "30"))
          + " & & & \\\\", "\\midrule"]
     for rep, lab in ROWS + CTRL:
         if rules(rep):
             M.append("\\midrule")
         r = S.loc[rep].to_dict() if rep in S.index else None
-        cells = [cell(r, f"d{k}", f"p{k}") for k in ("1", "11", "30")]
+        cells = [cell(r, f"d{k}", f"p{k}") for k in ("1", "10", "30")]
         cells.append(num(r, "ali", None if rep == "Random" else "p_ali"))
         cells += ["--", "--"] if rep == "Oracle" else [num(r, "ali_in", "p_gap"), num(r, "ali_out")]
         M.append(f"{lab} & " + " & ".join(cells) + " \\\\")
@@ -178,7 +178,7 @@ def robustness_tables(src, out, get):
     cm = "".join(f"\\cmidrule(lr){{{2 + 2 * j}-{3 + 2 * j}}}" for j in range(len(TASKS)))
     W = ["\\begin{tabular}{l" + "cc" * len(TASKS) + "}", "\\toprule", f" & {head2} \\\\", cm,
          "$k$ & " + " & ".join(["Plain & Weighted"] * len(TASKS)) + " \\\\", "\\midrule"]
-    for k in ("11", "30"):   # with k = 1 the weights do not matter
+    for k in ("10", "30"):   # with k = 1 the weights do not matter
         cells = []
         for t, _ in TASKS:
             r = R[t]
@@ -189,13 +189,13 @@ def robustness_tables(src, out, get):
         W.append(f"{k} & " + " & ".join(cells) + " \\\\")
     W += ["\\bottomrule", "\\end{tabular}"]
     (out / "weighted.tex").write_text("\n".join(W) + "\n", encoding="utf-8")
-    # R4: representations above random under random representations of each dimension, at k = 1, 11, 30
+    # R4: representations above random under random representations of each dimension, at k = 1, 10, 30
     D = ["\\begin{tabular}{l" + "c" * len(TASKS) + "}", "\\toprule", f"Dimensions & {head} \\\\", "\\midrule"]
     for dim in sorted(N[TASKS[0][0]].dim.unique()):
         cells = []
         for t, _ in TASKS:
             x = N[t][N[t].dim == dim].set_index("k")
-            cells.append("/".join(str(int(x.loc[k, "n_above"])) for k in (1, 11, 30)))
+            cells.append("/".join(str(int(x.loc[k, "n_above"])) for k in (1, 10, 30)))
         D.append(f"{dim} & " + " & ".join(cells) + " \\\\")
     D += ["\\bottomrule", "\\end{tabular}"]
     (out / "nulldim.tex").write_text("\n".join(D) + "\n", encoding="utf-8")
@@ -206,7 +206,7 @@ def robustness_tables(src, out, get):
         labs = [lab for _, lab in TASKS] + ["Pooled"]
         P = ["\\begin{tabular}{l" + "c" * len(cols) + "}", "\\toprule", "Statistic & " + " & ".join(labs) + " \\\\",
              "\\midrule"]
-        names = {"d1": "Gain, $k{=}1$", "d11": "Gain, $k{=}11$", "d30": "Gain, $k{=}30$", "ali": "Alignment"}
+        names = {"d1": "Gain, $k{=}1$", "d10": "Gain, $k{=}10$", "d30": "Gain, $k{=}30$", "ali": "Alignment"}
         for stat, lab in names.items():
             cells = []
             for c in cols:

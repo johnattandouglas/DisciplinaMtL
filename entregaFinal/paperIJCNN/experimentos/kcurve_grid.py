@@ -1,7 +1,7 @@
 """k-curve of the paper's figure on a regular grid of k (1, 5, 10, ..., 60), without the null tests.
 
 Same evaluation as random_baselines.py (fold embeddings, random neighbors with DRAWS draws, random representation,
-oracle); the tables at k = 1, 11 and 30 stay in random_baselines.py.
+oracle); the tables at k = 1, 10 and 30 stay in random_baselines.py.
 Usage: python kcurve_grid.py --icml-root "D:/Projetos/ICML-2027" --out resultados
 Output: resultados/kcurve5_<TASK>.csv (same columns as kcurve_<TASK>.csv), read by fig_random_k.py --grid5.
 """
