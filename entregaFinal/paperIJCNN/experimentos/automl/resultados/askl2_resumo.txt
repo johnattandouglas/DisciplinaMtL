@@ -1,0 +1,33 @@
+ASKL2 - random portfolio       30s all           n=120 diff=+1.89 pts wins= 63 losses= 40 p=0.000902 pHolm=0.0027
+ASKL2 - random portfolio       30s in meta-base  n= 33 diff=+2.15 pts wins= 19 losses= 10 p=0.00988 pHolm=0.01
+ASKL2 - random portfolio       30s outside       n= 87 diff=+1.79 pts wins= 44 losses= 30 p=0.0137 pHolm=0.0411
+ASKL2 - random portfolio       60s all           n=120 diff=+0.99 pts wins= 63 losses= 30 p=0.00156 pHolm=0.00312
+ASKL2 - random portfolio       60s in meta-base  n= 33 diff=+0.50 pts wins= 20 losses=  7 p=0.00502 pHolm=0.01
+ASKL2 - random portfolio       60s outside       n= 87 diff=+1.18 pts wins= 43 losses= 23 p=0.0209 pHolm=0.0419
+ASKL2 - random portfolio      120s all           n=120 diff=+0.54 pts wins= 60 losses= 32 p=0.0136 pHolm=0.0136
+ASKL2 - random portfolio      120s in meta-base  n= 33 diff=+1.09 pts wins= 21 losses=  6 p=0.00092 pHolm=0.00276
+ASKL2 - random portfolio      120s outside       n= 87 diff=+0.33 pts wins= 39 losses= 26 p=0.205 pHolm=0.205
+ASKL2 - random policy          30s all           n=119 diff=-0.57 pts wins= 35 losses= 54 p=0.0198 pHolm=0.0594 same_policy=15
+ASKL2 - random policy          30s in meta-base  n= 33 diff=-0.51 pts wins= 12 losses= 17 p=0.393 pHolm=1 same_policy=3
+ASKL2 - random policy          30s outside       n= 86 diff=-0.60 pts wins= 23 losses= 37 p=0.0359 pHolm=0.108 same_policy=12
+ASKL2 - random policy          60s all           n=119 diff=-0.27 pts wins= 42 losses= 42 p=0.389 pHolm=0.779 same_policy=15
+ASKL2 - random policy          60s in meta-base  n= 33 diff=-0.95 pts wins= 10 losses= 12 p=0.566 pHolm=1 same_policy=3
+ASKL2 - random policy          60s outside       n= 86 diff=-0.01 pts wins= 32 losses= 30 p=0.572 pHolm=0.913 same_policy=12
+ASKL2 - random policy         120s all           n=118 diff=-0.28 pts wins= 36 losses= 46 p=0.412 pHolm=0.779 same_policy=15
+ASKL2 - random policy         120s in meta-base  n= 33 diff=+0.02 pts wins= 14 losses= 14 p=0.849 pHolm=1 same_policy=3
+ASKL2 - random policy         120s outside       n= 85 diff=-0.39 pts wins= 22 losses= 32 p=0.456 pHolm=0.913 same_policy=12
+
+Mean accuracy and datasets done per condition and budget:
+                                mean  count
+sistema          orcamento                 
+askl2            30         0.821923    120
+                 60         0.834483    120
+                 120        0.839323    120
+askl2_randpolicy 30         0.828244    119
+                 60         0.839975    119
+                 120        0.844764    118
+askl2_randport   30         0.803014    120
+                 60         0.824577    120
+                 120        0.833952    120
+
+Failed runs: 4
