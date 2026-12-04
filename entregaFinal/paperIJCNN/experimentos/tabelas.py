@@ -123,6 +123,34 @@ def main(src, out):
 
     robustness_tables(Path(src), out, get)
     metaml_table(Path(src), out)
+    ablation_table(Path(src), out)
+
+
+def ablation_table(src, out):
+    """Supplementary: target ablation (target_ablation.py). Gain over random neighbors, in points, of the k-NN with the
+    real target vector and with three queries that ignore the target, mean over the compared representations, and the
+    share of the 1-NN picks of the uniform query that fall on the ten most picked sources (hubs)."""
+    if not all((src / f"target_ablation_{t}.csv").exists() for t, _ in TASKS):
+        return
+    reps = [r for r, _ in ROWS]
+    K = ("1", "10", "30")
+    modes = [("real", "Real"), ("uniform", "Unif."), ("permuted", "Other"), ("gaussian", "Gauss.")]
+    head = " & ".join(f"\\multicolumn{{{len(modes)}}}{{c}}{{$k{{=}}{k}$}}" for k in K)
+    cm = "".join(f"\\cmidrule(lr){{{3 + len(modes) * j}-{2 + len(modes) * (j + 1)}}}" for j in range(len(K)))
+    sub = " & ".join([" & ".join(lab for _, lab in modes)] * len(K))
+    A = ["\\begin{tabular}{lr" + "rrrr" * len(K) + "}", "\\toprule", f" & & {head} \\\\", cm,
+         f"Meta-task & Hubs & {sub} \\\\", "\\midrule"]
+    for t, lab in TASKS:
+        d = pd.read_csv(src / f"target_ablation_{t}.csv")
+        d = d[d.rep.isin(reps)]
+        cells = [f"{100 * d.hub10.mean():.0f}\\%"]
+        for k in K:
+            for m, _ in modes:
+                x = round((d[f"{m}{k}"] - d[f"rnd{k}"]).mean(), 1)
+                cells.append("$0.0$" if x == 0 else f"${x:+.1f}$")
+        A.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+    A += ["\\bottomrule", "\\end{tabular}"]
+    (out / "ablation.tex").write_text("\n".join(A) + "\n", encoding="utf-8")
 
 
 def metaml_table(src, out):
