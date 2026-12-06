@@ -21,11 +21,11 @@ plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "seri
                      "mathtext.fontset": "stix", "axes.linewidth": 0.6})
 INK, GRAY, BAND, EDGE, BLUE, ORANGE, GRID = ("#191919", "#666666", "#c4c4c4", "#8c8c8c", "#257de0", "#f47230",
                                             "#e6e6e6")
-PANELS = [("HPO", "HPO (optimization)", "1 $-$ ADTM"),
-          ("TABZILLA", "NN vs. GBDT (algorithm sel.)", "accuracy"),
-          ("PIPES", "PIPES (pipelines)", "accuracy of the pipeline"),
-          ("IR", "Meta-IR (pipelines, regression)", "relevance-based F1"),
-          ("SCALING", "Meta-Scaler (scaling)", "accuracy")]
+PANELS = [("HPO", "HPO\n(optimization)", "1 $-$ ADTM"),   # name, then the description on a line below
+          ("TABZILLA", "NN vs. GBDT\n(algorithm selection)", "accuracy"),
+          ("PIPES", "PIPES\n(pipelines)", "accuracy of the pipeline"),
+          ("IR", "Meta-IR\n(pipelines, regression)", "relevance-based F1"),
+          ("SCALING", "Meta-Scaler\n(scaling)", "accuracy")]
 NOT_REPS = {"k", "random_neighbors", "Random", "Oracle"}
 YLIM, YTICKS = (0.2, 1.03), [0.2, 0.4, 0.6, 0.8, 1.0]   # one scale for every panel, so gaps compare across them
 # zoom insets (box in axes fraction, y limits) where the curves are too close for the common scale
@@ -52,11 +52,14 @@ def series(ax, c, others, legend, thin=False):
             zorder=2, clip_on=thin)
 
 
+KMAX = 30   # the paper tests k = 1, 10 and 30, so the figure stops at 30 too (author, 06/12/2026)
+
+
 def set_x(ax, grid5, inset=False):
-    """Log axis for the original k list; linear axis for the regular grid 1, 5, ..., 60 (kcurve5_*.csv)."""
+    """Log axis for the original k list; linear axis for the regular grid 1, 5, ..., KMAX."""
     if grid5:
-        ticks = [1, 30, 60] if inset else [1, 20, 40, 60]
-        ax.set_xlim(0, 61)
+        ticks = [1, 10, 30] if inset else [1, 10, 20, 30]
+        ax.set_xlim(0, KMAX + 1)
     else:
         ax.set_xscale("log")
         ticks = [1, 11, 60] if inset else [1, 3, 11, 30, 60]
@@ -66,9 +69,10 @@ def set_x(ax, grid5, inset=False):
 
 
 def main(src, out, grid5=True):
-    fig, axes = plt.subplots(1, len(PANELS), figsize=(7.1, 1.85))
+    fig, axes = plt.subplots(1, len(PANELS), figsize=(7.1, 2.0))
     for ax, (task, title, ylab) in zip(axes, PANELS):
         c = pd.read_csv(Path(src) / f"kcurve_{task}.csv")   # regular grid 1, 5, ..., 60 since 04/12/2026
+        c = c[c.k <= KMAX]
         others = [x for x in c.columns if x not in NOT_REPS]
         series(ax, c, others, legend=True)
         if task in ZOOM:   # narrow range on the common scale: a zoom in the empty part of the panel shows the band
