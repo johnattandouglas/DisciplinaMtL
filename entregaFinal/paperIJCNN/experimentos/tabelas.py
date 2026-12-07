@@ -31,7 +31,7 @@ NOTEST = ("Random", "Oracle")
 NAN = float("nan")
 # macro around new rows while the authors review them (e.g. "\\bl", blue, defined in main.tex and
 # supplementary.tex); empty after the review of 07/12/2026, so every row prints in black
-NEW = ""
+NEW = "\\x"   # red: the rows and tables added on 07/12/2026 (check_rows, mechanism.tex, n in the headers)
 
 
 def cell(r, d, p, sig=True):
@@ -58,8 +58,10 @@ def main(src, out):
     out.mkdir(parents=True, exist_ok=True)
 
     # main text: gain over random neighbors with the same k (k-NN only), with the constant recommendation as a control
-    (out / "random_results.tex").write_text("\n".join(gain_table(S, TASKS, consts(Path(src)))) + "\n",
+    extra, ns = check_rows(Path(src))
+    (out / "random_results.tex").write_text("\n".join(gain_table(S, TASKS, consts(Path(src)), ns, extra)) + "\n",
                                             encoding="utf-8")
+    mechanism_table(Path(src), out)
 
     # supplementary: alignment and percentile of the chosen source
     head = " & ".join(f"\\multicolumn{{2}}{{c}}{{{lab}}}" for _, lab in TASKS)
@@ -133,25 +135,27 @@ def consts(src, tag=""):
     return pd.read_csv(f).set_index("task")["const"].to_dict() if f.exists() else None
 
 
-def gain_table(S, tasks, const=None):
+def red(x):
+    """x inside the revision macro NEW (red while the authors review it), or x itself when NEW is empty."""
+    return f"{NEW}{{{x}}}" if NEW else x
+
+
+def gain_table(S, tasks, const=None, n=None, extra=None):
     """Gain of the k-NN on each representation over random neighbors with the same k (k = 1, 10, 30), in points,
-    one block of columns per meta-task. First row: value of random neighbors. const: value of the constant
-    recommendation per meta-task, a control row with no test."""
+    one block of columns per meta-task. Rows (order asked by the authors, 07/12/2026): the oracle and the constant
+    recommendation (best on average, no test), the representations, then the random baselines, namely the random
+    representation and the value of random neighbors. n: number of datasets per meta-task, shown in the header;
+    extra: rows appended after a rule (Table II: checks of reviewer_checks.py and the power of the test)."""
     K = ("1", "10", "30")
-    head = " & ".join(f"\\multicolumn{{3}}{{c}}{{{lab}}}" for _, lab in tasks)
+    nlab = lambda t: red(f"($n{{=}}{n[t]}$)") if n and t in n else ""
+    head = " & ".join(f"\\multicolumn{{3}}{{c}}{{{lab} {nlab(t)}}}".replace(" }", "}") for t, lab in tasks)
     cm = "".join(f"\\cmidrule(lr){{{2 + 3 * j}-{4 + 3 * j}}}" for j in range(len(tasks)))
     sub = " & ".join(["$k{=}1$ & $k{=}10$ & $k{=}30$"] * len(tasks))
     L = ["\\begin{tabular}{l" + "rrr" * len(tasks) + "}", "\\toprule", f" & {head} \\\\", cm,
          f"Representation & {sub} \\\\", "\\midrule"]
     base = {t: {k: S[t].loc["Oracle", f"v{k}"] - S[t].loc["Oracle", f"d{k}"] for k in K} for t, _ in tasks}
-    L += ["\\textit{Random neighbors (value)} & " + " & ".join(pp(base[t][k], sign=False) for t, _ in tasks for k in K)
-          + " \\\\", "\\midrule"]
-    for rep, lab in ROWS + CTRL:
-        if rules(rep):
-            L.append("\\midrule")
-        if rep == "Oracle" and const and all(t in const for t, _ in tasks):
-            L.append(f"{NEW}{{Constant (best on average)}} & "
-                     + " & ".join(f"${NEW}{{{pp(const[t] - base[t][k])}}}$" for t, _ in tasks for k in K) + " \\\\")
+
+    def row(rep, lab):
         cells = []
         for t, _ in tasks:
             for k in K:
@@ -161,9 +165,80 @@ def gain_table(S, tasks, const=None):
                 r = S[t].loc[rep]
                 above = r[f"v{k}"] > S[t].loc["Random", f"null_mean{k}"]
                 cells.append(bold_mark(pp(r[f'd{k}']), NAN if rep == "Oracle" else r[f'p{k}'], above))
-        L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+        return f"{lab} & " + " & ".join(cells) + " \\\\"
+
+    L.append(row("Oracle", dict(CTRL)["Oracle"]))
+    if const and all(t in const for t, _ in tasks):
+        L.append("Constant (best on average) & "
+                 + " & ".join(f"${pp(const[t] - base[t][k])}$" for t, _ in tasks for k in K) + " \\\\")
+    L.append("\\midrule")   # no rule between PyMFE and the learned representations (author, 07/12/2026)
+    for g in GROUPS:
+        L += [row(rep, lab) for rep, lab in g]
+    L += ["\\midrule", row("Random", dict(CTRL)["Random"]),
+          "\\textit{Random neighbors (value)} & " + " & ".join(pp(base[t][k], sign=False) for t, _ in tasks for k in K)
+          + " \\\\"]
+    if extra:
+        L += ["\\midrule"] + extra
     L += ["\\bottomrule", "\\end{tabular}"]
     return L
+
+
+def check_rows(src):
+    """Rows of Table II under its gains: how many of the six representations beat the random representations with k
+    chosen by nested cross-validation (one count per meta-task) and with the warm-start scored by its best seed
+    (k = 10 and 30; with k = 1 it is the k-NN), and the smallest distance from the centre of the null that the test
+    rejects at 5% (two-sided), in points. Also returns n per meta-task."""
+    f = src / "reviewer_tasks.csv"
+    if not f.exists():
+        return None, None
+    T = pd.read_csv(f).set_index("task")
+    R = {t: pd.read_csv(src / f"reviewer_{t}.csv").set_index("rep") for t, _ in TASKS}
+    reps = [r for r, _ in ROWS]
+    nest, seed, mde = [], [], []
+    for t, _ in TASKS:
+        x = R[t].loc[reps]
+        c = int(((x.p_nested < 0.05) & (x.nested > T.loc[t, "null_nested"])).sum())
+        nest.append(f"\\multicolumn{{3}}{{c}}{{{red(c)}}}")
+        seed.append("")
+        for k in (10, 30):
+            seed.append(red(int(((x[f"p_seed{k}"] < 0.05) & (x[f"seed{k}"] > T.loc[t, f"null_seed{k}"])).sum())))
+        mde += [red(f"{100 * T.loc[t, f'mde05_k{k}']:.1f}") for k in (1, 10, 30)]
+    rows = [red("Wins, nested $k$") + " & " + " & ".join(nest) + " \\\\",
+            red("Wins, warm-start") + " & " + " & ".join(seed) + " \\\\",
+            red("Detectable gain") + " & " + " & ".join(mde) + " \\\\"]
+    return rows, {t: int(T.loc[t, "n"]) for t, _ in TASKS}
+
+
+def mechanism_table(src, out):
+    """Main text (Table III): why random is hard to beat, one row per meta-task. Alignment (minus the Spearman
+    correlation between the distance to each source and the value of its best configuration on the target) and
+    percentile of the source picked by the 1-NN (0 = best source, 50 = a random one), mean over the six representations
+    and value of the oracle (resultados/summary_<T>.csv); gain over random neighbors at k = 1, in points, with the real
+    target vector and with three random vectors in its place, mean over the six representations, and the share of the
+    1-NN picks of the uniform vector that fall on its ten most picked sources (target_ablation_<T>.csv)."""
+    if not all((src / f"target_ablation_{t}.csv").exists() for t, _ in TASKS):
+        return
+    reps = [r for r, _ in ROWS]
+    modes = [("real", "Real"), ("uniform", "Unif."), ("permuted", "Other"), ("gaussian", "Gauss.")]
+    A = ["\\begin{tabular}{lrrrrrrrrr}", "\\toprule",
+         " & \\multicolumn{2}{c}{" + red("Alignment") + "} & \\multicolumn{2}{c}{" + red("Percentile") + "} & "
+         "\\multicolumn{4}{c}{" + red("Target vector, $k{=}1$") + "} & \\\\",
+         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-9}",
+         "Meta-task & " + " & ".join(red(x) for x in ["Mean", "Oracle", "Mean", "Oracle"] + [l for _, l in modes]
+                                     + ["Top 10"]) + " \\\\", "\\midrule"]
+    for t, lab in TASKS:
+        S = pd.read_csv(src / f"summary_{t}.csv").set_index("rep")
+        d = pd.read_csv(src / f"target_ablation_{t}.csv")
+        d = d[d.rep.isin(reps)]
+        cells = [f"{S.loc[reps, 'ali'].mean():.2f}", f"{S.loc['Oracle', 'ali']:.2f}",
+                 f"{S.loc[reps, 'pct1'].mean():.0f}", f"{S.loc['Oracle', 'pct1']:.0f}"]
+        for m, _ in modes:
+            x = round((d[f"{m}1"] - d["rnd1"]).mean(), 1)
+            cells.append("$0.0$" if x == 0 else f"${x:+.1f}$")
+        cells.append(f"{100 * d.hub10.mean():.0f}\\%")
+        A.append(f"{lab} & " + " & ".join(red(c) for c in cells) + " \\\\")
+    A += ["\\bottomrule", "\\end{tabular}"]
+    (out / "mechanism.tex").write_text("\n".join(A) + "\n", encoding="utf-8")
 
 
 def bold_mark(v, p, above):   # Table II and HPO-B: bold above the random representations, dagger below, p < 0.05

@@ -9,7 +9,8 @@
       Monte Carlo p against NULL_REPS random representations under the same weighted k-NN, Holm over the representations;
   R4  sensitivity of the null distribution to the dimension of the random representation (8, 32, 128 and 1,024
       dimensions, NULL_REPS each): quantiles of the null and the set of representations above random (Holm p < 0.05)
-      under each dimension;
+      under each dimension; the 32-dimensional null is the one of Table II of the paper (the same 1,000 draws), so
+      its row repeats that test, and R2 evaluates these same random representations with the weighted k-NN;
   R3  (--group-test, after all tasks) exact permutation test of the difference in mean gain and in mean alignment between
       the representations that learn from past results (TRIO, MetaBu, Zajko and Woznica) and those that see no
       performance (PyMFE, Dataset2Vec, liltab), per meta-task (all splits of the labels) and pooled over the
@@ -39,7 +40,7 @@ import distances as DS  # noqa: E402
 import random_baselines as RB  # noqa: E402
 
 K_TEST = [1, 10, 30]
-NULL_REPS = 500
+NULL_REPS = 1000   # as in random_baselines.py
 BOOT = 2000
 DIMS = [8, 32, 128, 1024]
 PAST = ["TRIO", "MetaBu", "Zajko"]                 # learn from past results
@@ -84,7 +85,7 @@ def random_neighbors(EM, Yv, Yn, src):
         else:
             rnd[k] = np.array([np.mean([EM.value(Yv[i], Yn[rng.choice(np.delete(allidx, i), k, replace=False)]
                                                  .mean(axis=0)) for _ in range(RB.DRAWS)]) for i in allidx])
-    return rnd
+    return rnd, rng   # rng now stands where random_baselines.py starts drawing its null representations
 
 
 def weighted_values(Zs, fl, Yv, Yn, ks):
@@ -121,7 +122,7 @@ def run_task(EM, root, name, out):
     test_fold = np.empty(n, int)
     for k, (_, test, _, _) in enumerate(fl):
         test_fold[test] = k
-    rnd = random_neighbors(EM, Yv, Yn, src)
+    rnd, rng0 = random_neighbors(EM, Yv, Yn, src)
     rng = np.random.default_rng(1)
     rows = []
     # R1 and R2 on the real representations
@@ -156,21 +157,24 @@ def run_task(EM, root, name, out):
         crow.append(row)
     pd.DataFrame(crow).to_csv(out / f"robust_ctrl_{name}.csv", index=False)
     # null distributions: plain k-NN for each dimension (R4) and weighted k-NN with 32 dimensions (R2)
+    # 32 dimensions: the very draws of the null of Table II (generator rng0, continued from the random neighbors), so
+    # that row of R4 repeats the test of the paper and R2 uses the same random representations; the other
+    # dimensions draw the same number of representations from their own generator (07/12/2026)
+    rng_d = np.random.default_rng(4)
     nulls = {}
+    wnull = {k: np.empty(NULL_REPS) for k in K_TEST}
     for dim in DIMS:
         nulls[dim] = {k: np.empty(NULL_REPS) for k in K_TEST}
         for r in range(NULL_REPS):
-            Zr = EM.scale_cols(rng.uniform(-1, 1, size=(n, dim)))
+            Zr = EM.scale_cols((rng0 if dim == 32 else rng_d).uniform(-1, 1, size=(n, dim)))
             v, _, _ = DS.per_target([Zr] * len(fl), fl, test_fold, "Euclidean", Yv, Yn, src, rng, K_TEST,
                                     with_ali=False)
             for k in K_TEST:
                 nulls[dim][k][r] = v[k].mean()
-    wnull = {k: np.empty(NULL_REPS) for k in K_TEST}
-    for r in range(NULL_REPS):
-        Zr = EM.scale_cols(rng.uniform(-1, 1, size=(n, 32)))
-        v = weighted_values([Zr] * len(fl), fl, Yv, Yn, K_TEST)
-        for k in K_TEST:
-            wnull[k][r] = v[k].mean()
+            if dim == 32:
+                w = weighted_values([Zr] * len(fl), fl, Yv, Yn, K_TEST)
+                for k in K_TEST:
+                    wnull[k][r] = w[k].mean()
     reps_ = list(reps)
     for k in K_TEST:
         ps = RB.holm([DS.RB_p(wtd[rep][k].mean(), wnull[k]) for rep in reps_])

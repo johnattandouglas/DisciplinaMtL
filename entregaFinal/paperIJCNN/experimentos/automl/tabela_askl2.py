@@ -2,7 +2,10 @@
 written by analisar_askl2.py. One panel per comparison (portfolio against a random portfolio, selector against a random
 policy), one row per budget, and for each group (all datasets, in the meta-base, outside it) the mean difference in
 accuracy points, the wins/losses of Auto-sklearn 2.0 and the Holm p over the three budgets.
-Usage: python tabela_askl2.py resultados/askl2_resumo.csv <overleaf>/tables/automl.tex
+Usage: python tabela_askl2.py resultados/askl2_resumo.csv <overleaf>/tables/automl.tex [<overleaf>/tables/automl_main.tex]
+With the third argument it also writes the compact table of the main text (07/12/2026): one row per comparison and
+budget, the mean difference and the Holm p on all datasets and on those outside the meta-base, cells inside the revision
+macro NEW (red) while the authors review them.
 """
 import sys
 
@@ -38,3 +41,30 @@ for comp, title in PANELS:
 L.append(r"\end{tabular}")
 open(sys.argv[2], "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
 print("\n".join(L))
+
+NEW = "\\x"   # red while the authors review the table of the main text; "" afterwards
+
+
+def red(x):
+    return f"{NEW}{{{x}}}" if NEW else x
+
+
+if len(sys.argv) > 3:
+    M = [r"\begin{tabular}{llrrrr}", r"\toprule",
+         r" & & \multicolumn{2}{c}{" + red("All") + r"} & \multicolumn{2}{c}{" + red("Outside the meta-base") + r"} \\",
+         r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
+         r" & " + " & ".join(red(x) for x in ["Budget", "Diff.", "Holm $p$", "Diff.", "Holm $p$"]) + r" \\", r"\midrule"]
+    for comp, title in PANELS:
+        x = R[R.comparison == comp].set_index(["budget", "group"])
+        for j, b in enumerate((30, 60, 120)):
+            cells = []
+            for g in ("all", "outside"):
+                r = x.loc[(b, g)]
+                d = r.mean_diff_pts if abs(r.mean_diff_pts) >= 0.05 else 0.0
+                cells += [f"${d:+.1f}$" if d else "$0.0$", p_fmt(r.p_holm)]
+            lab = red(title.split(" against")[0]) if j == 0 else ""
+            M.append(f"{lab} & " + " & ".join(red(c) for c in [f"{b} s"] + cells) + r" \\")
+        if comp != PANELS[-1][0]:
+            M.append(r"\midrule")
+    M += [r"\bottomrule", r"\end{tabular}"]
+    open(sys.argv[3], "w", encoding="utf-8", newline="\n").write("\n".join(M) + "\n")
