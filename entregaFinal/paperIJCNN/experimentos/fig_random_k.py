@@ -1,7 +1,9 @@
 """Fig. of the IJCNN paper: value of the k-NN against k on the three meta-tasks, for random neighbors, the random
 representation, the mean and range of the compared representations, and the oracle.
 
-Reads resultados/kcurve_<TASK>.csv (written by random_baselines.py).
+Reads resultados/kcurve_<TASK>.csv (written by random_baselines.py) and, for the constant recommendation (the
+configuration with the best mean over the other datasets, a thin dash-dot line in ink), resultados/reviewer_tasks.csv
+(written by reviewer_checks.py).
 Usage: python fig_random_k.py resultados ../img/random_k.pdf   (linear axis; --log for a log axis)
 Colors: categorical slots 1 and 2 of the reference palette (blue mean of the representations, orange oracle, OKLab
 CVD separation >= 26),
@@ -36,9 +38,9 @@ ZOOM = {"HPO": ((0.2, 0.06, 0.78, 0.44), (0.78, 0.88)),
         "SCALING": ((0.2, 0.06, 0.78, 0.44), (0.818, 0.842))}
 
 
-def series(ax, c, others, legend, thin=False):
-    """Band (range) of the representations with its outline, random neighbors, random representation, mean of the
-    representations and oracle."""
+def series(ax, c, others, legend, thin=False, const=None):
+    """Band (range) of the representations with its outline, random neighbors, random representation, constant
+    recommendation, mean of the representations and oracle."""
     w = 0.75 if thin else 1.0
     lo, hi = c[others].min(axis=1), c[others].max(axis=1)
     lab = (lambda s: s) if legend else (lambda s: None)
@@ -47,6 +49,8 @@ def series(ax, c, others, legend, thin=False):
     ax.plot(c.k, hi, color=EDGE, lw=0.5 * w, zorder=1)
     ax.plot(c.k, c["random_neighbors"], color=INK, lw=1.2 * w, label=lab("random neighbors"), zorder=4)
     ax.plot(c.k, c["Random"], color=GRAY, lw=0.9 * w, ls=(0, (4, 2)), label=lab("random representation"), zorder=3)
+    if const is not None:   # reference line: neutral ink, thin, dash-dot, so it reads as a level and not a series
+        ax.axhline(const, color=INK, lw=0.7 * w, ls=(0, (6, 1.6, 1.2, 1.6)), label=lab("constant"), zorder=2)
     ax.plot(c.k, c[others].mean(axis=1), color=BLUE, lw=1.1 * w, label=lab("representations (mean)"), zorder=5)
     ax.plot(c.k, c["Oracle"], color=ORANGE, lw=1.4 * w, ls=(0, (1, 1.4)), label=lab("oracle (true performance)"),
             zorder=2, clip_on=thin)
@@ -70,15 +74,17 @@ def set_x(ax, grid5, inset=False):
 
 def main(src, out, grid5=True):
     fig, axes = plt.subplots(1, len(PANELS), figsize=(7.1, 2.0))
+    fc = Path(src) / "reviewer_tasks.csv"
+    const = pd.read_csv(fc).set_index("task")["const"] if fc.exists() else {}
     for ax, (task, title, ylab) in zip(axes, PANELS):
         c = pd.read_csv(Path(src) / f"kcurve_{task}.csv")   # regular grid 1, 5, ..., 60 since 04/12/2026
         c = c[c.k <= KMAX]
         others = [x for x in c.columns if x not in NOT_REPS]
-        series(ax, c, others, legend=True)
+        series(ax, c, others, legend=True, const=const.get(task))
         if task in ZOOM:   # narrow range on the common scale: a zoom in the empty part of the panel shows the band
             box, ylim = ZOOM[task]
             ins = ax.inset_axes(box)
-            series(ins, c, others, legend=False, thin=True)
+            series(ins, c, others, legend=False, thin=True, const=const.get(task))
             ins.set_ylim(*ylim)
             ins.set_yticks(ylim)
             set_x(ins, grid5, inset=True)
@@ -99,8 +105,8 @@ def main(src, out, grid5=True):
             ax.spines[sp].set_visible(False)
         ax.tick_params(length=2.5, width=0.6)
     h, lab = axes[0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="lower center", ncol=5, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.02),
-               handlelength=2.6, columnspacing=1.4)
+    fig.legend(h, lab, loc="lower center", ncol=len(h), frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.02),
+               handlelength=2.4, handletextpad=0.6, columnspacing=1.1)
     fig.tight_layout(pad=0.6, rect=(0.012, 0.1, 1, 1), w_pad=1.2)
     fig.savefig(out)
 

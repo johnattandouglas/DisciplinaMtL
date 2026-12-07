@@ -1,7 +1,12 @@
 """LaTeX tables of the IJCNN paper from resultados/summary_<TASK>.csv (written by random_baselines.py).
 
-  ../tables/random_results.tex   main text: gain of the k-NN over random neighbors (k = 1, 10, 30), in points (x100),
-                                 * when p < 0.05 (Holm for the compared representations, uncorrected for the controls);
+  ../tables/random_results.tex   main text (Table II): gain of the k-NN over random neighbors (k = 1, 10, 30), in
+                                 points (x100), * above and dagger below the random representations when p < 0.05 (Holm
+                                 for the compared representations, uncorrected for the controls), with the constant
+                                 recommendation as a control row (resultados/reviewer_tasks.csv);
+  ../tables/nested.tex, seeds.tex, power.tex   supplementary: checks of reviewer_checks.py (nested k against the
+                                 constant, warm-start with the best of k seeds, power of the test);
+  ../tables/hpob.tex             supplementary: the gain table on three search spaces of HPO-B;
   ../tables/alignment.tex        supplementary: alignment with performance and percentile of the chosen source;
   ../tables/generalization.tex   supplementary: alignment on training datasets against test datasets (E5).
 Usage: python tabelas.py resultados ../tables
@@ -20,6 +25,9 @@ GROUPS = [[("PyMFE", "PyMFE (hand-crafted)")],
            ("Zajko", "Zajko \\& Wo\\'znica")]]
 ROWS = [r for g in GROUPS for r in g]
 CTRL = [("Random", "Random representation"), ("Oracle", "Oracle (true performance)")]
+# macro around rows added after the simulated review (06/12/2026): blue (\bl, defined in main.tex and
+# supplementary.tex) while the authors review them; set NEW = "" to print them in black
+NEW = "\\bl"
 
 
 def cell(r, d, p, sig=True):
@@ -45,28 +53,9 @@ def main(src, out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
 
-    # main text: gain over random neighbors with the same k (k-NN only)
-    K = ("1", "10", "30")
-    head = " & ".join(f"\\multicolumn{{3}}{{c}}{{{lab}}}" for _, lab in TASKS)
-    cm = "".join(f"\\cmidrule(lr){{{2 + 3 * j}-{4 + 3 * j}}}" for j in range(len(TASKS)))
-    sub = " & ".join(["$k{=}1$ & $k{=}10$ & $k{=}30$"] * len(TASKS))
-    L = ["\\begin{tabular}{l" + "rrr" * len(TASKS) + "}", "\\toprule", f" & {head} \\\\", cm,
-         f"Representation & {sub} \\\\", "\\midrule"]
-    base = []
-    for t, _ in TASKS:
-        q = S[t].loc["Oracle"]
-        base += [f"{100 * (q[f'v{k}'] - q[f'd{k}']):.1f}" for k in K]
-    L += ["\\textit{Random neighbors (value)} & " + " & ".join(base) + " \\\\", "\\midrule"]
-    for rep, lab in ROWS + CTRL:
-        if rules(rep):
-            L.append("\\midrule")
-        cells = []
-        for t, _ in TASKS:
-            r = get(t, rep)
-            cells += [cell(r, f"d{k}", f"p{k}") for k in K]
-        L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
-    L += ["\\bottomrule", "\\end{tabular}"]
-    (out / "random_results.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
+    # main text: gain over random neighbors with the same k (k-NN only), with the constant recommendation as a control
+    (out / "random_results.tex").write_text("\n".join(gain_table(S, TASKS, consts(Path(src)))) + "\n",
+                                            encoding="utf-8")
 
     # supplementary: alignment and percentile of the chosen source
     head = " & ".join(f"\\multicolumn{{2}}{{c}}{{{lab}}}" for _, lab in TASKS)
@@ -124,6 +113,125 @@ def main(src, out):
     robustness_tables(Path(src), out, get)
     metaml_table(Path(src), out)
     ablation_table(Path(src), out)
+    reviewer_tables(Path(src), out)
+    hpob_table(Path(src), out)
+
+
+def pp(x, nd=1, sign=True):
+    """x in points (x100) with nd decimals, and 0.0 without a sign."""
+    v = round(100 * x, nd)
+    return f"{0:.{nd}f}" if v == 0 else (f"{v:+.{nd}f}" if sign else f"{v:.{nd}f}")
+
+
+def consts(src, tag=""):
+    """Value of the constant recommendation per meta-task (reviewer_checks.py), or None before that script runs."""
+    f = src / f"reviewer_tasks{tag}.csv"
+    return pd.read_csv(f).set_index("task")["const"].to_dict() if f.exists() else None
+
+
+def gain_table(S, tasks, const=None):
+    """Gain of the k-NN on each representation over random neighbors with the same k (k = 1, 10, 30), in points,
+    one block of columns per meta-task. First row: value of random neighbors. const: value of the constant
+    recommendation per meta-task, a control row with no test."""
+    K = ("1", "10", "30")
+    head = " & ".join(f"\\multicolumn{{3}}{{c}}{{{lab}}}" for _, lab in tasks)
+    cm = "".join(f"\\cmidrule(lr){{{2 + 3 * j}-{4 + 3 * j}}}" for j in range(len(tasks)))
+    sub = " & ".join(["$k{=}1$ & $k{=}10$ & $k{=}30$"] * len(tasks))
+    L = ["\\begin{tabular}{l" + "rrr" * len(tasks) + "}", "\\toprule", f" & {head} \\\\", cm,
+         f"Representation & {sub} \\\\", "\\midrule"]
+    base = {t: {k: S[t].loc["Oracle", f"v{k}"] - S[t].loc["Oracle", f"d{k}"] for k in K} for t, _ in tasks}
+    L += ["\\textit{Random neighbors (value)} & " + " & ".join(pp(base[t][k], sign=False) for t, _ in tasks for k in K)
+          + " \\\\", "\\midrule"]
+    for rep, lab in ROWS + CTRL:
+        if rules(rep):
+            L.append("\\midrule")
+        if rep == "Oracle" and const and all(t in const for t, _ in tasks):
+            L.append(f"{NEW}{{Constant (best on average)}} & "
+                     + " & ".join(f"${NEW}{{{pp(const[t] - base[t][k])}}}$" for t, _ in tasks for k in K) + " \\\\")
+        cells = []
+        for t, _ in tasks:
+            for k in K:
+                if rep not in S[t].index:
+                    cells.append("--")
+                    continue
+                r = S[t].loc[rep]
+                above = r[f"v{k}"] > S[t].loc["Random", f"null_mean{k}"]
+                cells.append(f"${pp(r[f'd{k}'])}{mark(r[f'p{k}'], above)}$")
+        L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    return L
+
+
+def mark(p, above):   # * above the random representations, dagger below them, p < 0.05
+    return "" if pd.isna(p) or p >= 0.05 else ("^{*}" if above else "^{\\dagger}")
+
+
+def reviewer_tables(src, out):
+    """Supplementary: checks asked by the simulated review (reviewer_checks.py).
+    nested.tex: k-NN with k chosen by nested validation minus the constant recommendation, in points, with its 95%
+                bootstrap interval over targets; mark: test against random representations under the same choice;
+    seeds.tex:  warm-start, best of the k seeds passed by the k nearest sources minus the exact expectation for k
+                random sources, in points, at k = 10 and 30; mark: test against random representations;
+    power.tex:  smallest distance from the centre of the null that the test of the paper rejects, in points."""
+    f = src / "reviewer_tasks.csv"
+    if not f.exists():
+        return
+    T = pd.read_csv(f).set_index("task")
+    R = {t: pd.read_csv(src / f"reviewer_{t}.csv").set_index("rep") for t, _ in TASKS}
+    head = " & ".join(f"\\multicolumn{{2}}{{c}}{{{lab}}}" for _, lab in TASKS)
+    cm = "".join(f"\\cmidrule(lr){{{2 + 2 * j}-{3 + 2 * j}}}" for j in range(len(TASKS)))
+    N = ["\\begin{tabular}{l" + "rr" * len(TASKS) + "}", "\\toprule", f" & {head} \\\\", cm,
+         "Representation & " + " & ".join(["Diff. & 95\\% CI"] * len(TASKS)) + " \\\\", "\\midrule",
+         "\\textit{Constant (value)} & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{pp(T.loc[t, 'const'], sign=False)}}}"
+                                                     for t, _ in TASKS) + " \\\\", "\\midrule"]
+    Sd = ["\\begin{tabular}{l" + "rr" * len(TASKS) + "}", "\\toprule", f" & {head} \\\\", cm,
+          "Representation & " + " & ".join(["$k{=}10$ & $k{=}30$"] * len(TASKS)) + " \\\\", "\\midrule",
+          "\\textit{Random sources (value)} & " + " & ".join(f"{pp(T.loc[t, f'rnd_seed{k}'], sign=False)}"
+                                                           for t, _ in TASKS for k in (10, 30)) + " \\\\", "\\midrule"]
+    for rep, lab in ROWS + CTRL:
+        if rules(rep):
+            N.append("\\midrule")
+            Sd.append("\\midrule")
+        cn, cs = [], []
+        for t, _ in TASKS:
+            r = R[t].loc[rep]
+            cn += [f"${pp(r['d_const'])}{mark(r['p_nested'], r['nested'] > T.loc[t, 'null_nested'])}$",
+                   f"$[{pp(r['d_const_lo'])}, {pp(r['d_const_hi'])}]$"]
+            cs += [f"${pp(r[f'dseed{k}'], 2)}{mark(r[f'p_seed{k}'], r[f'seed{k}'] > T.loc[t, f'null_seed{k}'])}$"
+                   for k in (10, 30)]
+        N.append(f"{lab} & " + " & ".join(cn) + " \\\\")
+        Sd.append(f"{lab} & " + " & ".join(cs) + " \\\\")
+    N += ["\\bottomrule", "\\end{tabular}"]
+    Sd += ["\\bottomrule", "\\end{tabular}"]
+    (out / "nested.tex").write_text("\n".join(N) + "\n", encoding="utf-8")
+    (out / "seeds.tex").write_text("\n".join(Sd) + "\n", encoding="utf-8")
+    # power, with the HPO-B spaces when reviewer_checks.py ran on them (--tag _HPOB)
+    rows = [(t, lab, T) for t, lab in TASKS]
+    fh = src / "reviewer_tasks_HPOB.csv"
+    if fh.exists():
+        TH = pd.read_csv(fh).set_index("task")
+        rows += [(t, f"HPO-B, {lab}", TH) for t, lab in HPOB if t in TH.index]
+    P = ["\\begin{tabular}{lr" + "rr" * 3 + "}", "\\toprule",
+         " & & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{$k{{=}}{k}$}}" for k in (1, 10, 30)) + " \\\\",
+         "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
+         "Meta-task & Datasets & " + " & ".join(["5\\% & Holm"] * 3) + " \\\\", "\\midrule"]
+    for t, lab, X in rows:
+        P.append(f"{lab} & {int(X.loc[t, 'n'])} & "
+                 + " & ".join(f"{100 * X.loc[t, f'mde{a}_k{k}']:.2f}" for k in (1, 10, 30) for a in ("05", "01"))
+                 + " \\\\")
+    P += ["\\bottomrule", "\\end{tabular}"]
+    (out / "power.tex").write_text("\n".join(P) + "\n", encoding="utf-8")
+
+
+HPOB = [("HPOB5965", "ranger"), ("HPOB5971", "XGBoost"), ("HPOB5527", "SVM")]
+
+
+def hpob_table(src, out):
+    """Supplementary: the gain table on the three search spaces of HPO-B (random_baselines.py --tasks HPOB...)."""
+    if not all((src / f"summary_{t}.csv").exists() for t, _ in HPOB):
+        return
+    S = {t: pd.read_csv(src / f"summary_{t}.csv").set_index("rep") for t, _ in HPOB}
+    (out / "hpob.tex").write_text("\n".join(gain_table(S, HPOB, consts(src, "_HPOB"))) + "\n", encoding="utf-8")
 
 
 def ablation_table(src, out):

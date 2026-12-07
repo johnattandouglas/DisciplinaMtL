@@ -74,9 +74,28 @@ TASKS = {   # name: (folder, evaluator options as in run_unified_eval.sh, b of t
     "SCALING": ("meta-tasks/scaling_techniques", dict(splits=None, response="Y", normalized=False, view="agg:Scaler",
                                                       fold_dirs=[f"{FR}/scaling", f"{FR}/scaling_baselines/pipes"],
                                                       raw=False), 1),
+    # HPO-B (Pineda Arango et al., 2021): three search spaces on the 54 datasets of the benchmark, 1,000 configurations
+    # each, with the options of run_unified_eval.sh (asked by the simulated review, 06/12/2026; supplementary only)
+    # config_grid.csv stacks the three spaces, so space keeps the rows of one; its continuous hyperparameters are cut
+    # into quintiles for the oracle, which then counts these bins among the b = 20 best configurations, as on HPO
+    **{f"HPOB{s}": ("meta-tasks/hpo_b", dict(splits=None, response=f"Y_{s}", normalized=False, drop=["ECoL"],
+                                              fold_dirs=[f"{FR}/hpob{s}", f"{FR}/hpob{s}_baselines/pipes"],
+                                              raw=False, space=s), 20)
+       for s in (5527, 5965, 5971)},
 }
 # optimization, algorithm selection, and pipelines (classification, imbalanced regression, scaling technique)
 DEFAULT_TASKS = ["HPO", "TABZILLA", "PIPES", "IR", "SCALING"]   # MetaML (0/1 score) moved to the supplementary (author, 03/12/2026)
+
+
+def load_grid(task, opt):
+    """config_grid.csv of a meta-task; on HPO-B, the rows of one search space, its active hyperparameters only, with
+    the continuous ones cut into quintiles."""
+    grid = pd.read_csv(task / "data" / "config_grid.csv")
+    if "space" in opt:
+        grid = grid[grid.Space == opt["space"]].drop(columns=["Space", "Config"]).dropna(axis=1, how="all")
+        grid = grid.reset_index(drop=True).apply(lambda c: pd.qcut(c, 5, duplicates="drop") if c.nunique() > 10 else c)
+        grid = grid.astype(object).map(str)
+    return grid
 
 
 def task_matrix(EM, f, grid, opt):
@@ -130,7 +149,8 @@ def run_task(EM, root, name, folder, opt, b, rng):
     task = root / folder
     f = np.load(task / "data" / "meta_task.npz", allow_pickle=False)
     names = [str(x) for x in f["names"]]
-    Yall, grid = task_matrix(EM, f, pd.read_csv(task / "data" / "config_grid.csv"), opt)
+    Yall, grid = task_matrix(EM, f, load_grid(task, opt), opt)
+    assert Yall.shape[1] == len(grid), (Yall.shape, grid.shape)
     fl = EM.splits_folds(root / opt["splits"], names) if opt["splits"] else EM.folds(len(names))
     EM.DROP_MISSING.clear()
     EM.MISSING.clear()
@@ -147,6 +167,7 @@ def run_task(EM, root, name, folder, opt, b, rng):
     Yv = Y
     Yn = Y.copy() if opt["raw"] else EM.norm_rows(Y)
     n = len(names)
+    K = [k for k in K_LIST if k < n]   # every k of the grid on the five meta-tasks of the paper; up to 50 on HPO-B (54 datasets)
     allidx = np.arange(n)
     best_of = [np.flatnonzero(np.isclose(Yn[j], Yn[j].max())) for j in range(n)]
     src = np.array([[Yv[i, best_of[j]].mean() for j in range(n)] for i in range(n)])
@@ -156,7 +177,7 @@ def run_task(EM, root, name, folder, opt, b, rng):
         test_fold[test] = k
     # random neighbors: exact for k = 1 (all sources), DRAWS draws otherwise; oracle neighbors for reference
     rnd, dist = {}, {}
-    for k in K_LIST:
+    for k in K:
         if k == 1:
             dist[k] = [src[i, np.delete(allidx, i)] for i in allidx]
         else:
@@ -200,7 +221,7 @@ def run_task(EM, root, name, folder, opt, b, rng):
     orc = np.array([src[i, np.delete(allidx, i)].max() for i in allidx])
     res = {}
     for rep, Zs in reps.items():
-        vk, ali = eval_rep(Zs, K_LIST)
+        vk, ali = eval_rep(Zs, K)
         pk = {k: np.array([pctl(vk[k][i], dist[k][i]) for i in allidx]) for k in K_TEST}
         res[rep] = (vk, pk, ali)
     # tests over the compared representations; the random representation and the oracle are controls, stay out of
@@ -259,8 +280,8 @@ def run_task(EM, root, name, folder, opt, b, rng):
     rows["Random"].update(ali_in=gaps["Random"][0].mean(), ali_out=gaps["Random"][1].mean(),
                           p_gap=wil(gaps["Random"][0] - gaps["Random"][1]))
     summ = pd.DataFrame(rows.values())
-    curve = pd.DataFrame({"k": K_LIST, "random_neighbors": [rnd[k].mean() for k in K_LIST],
-                          **{r: [res[r][0][k].mean() for k in K_LIST] for r in res}})
+    curve = pd.DataFrame({"k": K, "random_neighbors": [rnd[k].mean() for k in K],
+                          **{r: [res[r][0][k].mean() for k in K] for r in res}})
     meta = dict(n=n, oracle1=orc.mean(), random1=rnd[1].mean(), missing=missing, check=check)
     return summ, curve, meta
 
