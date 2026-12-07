@@ -18,7 +18,7 @@ target); the constant portfolio (the K_SEEDS configurations best on average over
 the null distribution of the test of the paper (two-sided Monte Carlo p around its centre, Holm over the six).
 
 Usage: python bo_warmstart.py --icml-root "<path to ICML 2027>" [--task HPO] [--null 200] [--jobs 10]
-Outputs: resultados/bo_<TASK>.csv (mean value at the checkpoints, gain over random sources, p and Holm p per condition)
+Outputs (resultados/bo_cache/<TASK>/ keeps one file per condition, so a rerun resumes): resultados/bo_<TASK>.csv (mean value at the checkpoints, gain over random sources, p and Holm p per condition)
 and resultados/bo_curve_<TASK>.csv (mean value after each evaluation, per condition).
 """
 from __future__ import annotations
@@ -179,11 +179,15 @@ def main():
         conds[f"null{q}"] = [knn_design(Zq, i, rng) for i in allidx]
     print(f"{a.task}: n={n}, {len(conds)} conditions, {Xenc.shape[1]} inputs, {a.jobs} jobs", flush=True)
 
+    # one file per condition, so an interrupted run resumes where it stopped
+    cache = out / "bo_cache" / a.task
+    cache.mkdir(parents=True, exist_ok=True)
+    res = {nm: np.load(cache / f"{nm}.npy") for nm in conds if (cache / f"{nm}.npy").exists()}
     t0 = time.time()
-    res = {}
     for name, C, sec in Parallel(n_jobs=a.jobs, return_as="generator_unordered")(
-            delayed(job)(nm, d, Xenc, Yv) for nm, d in conds.items()):
+            delayed(job)(nm, d, Xenc, Yv) for nm, d in conds.items() if nm not in res):
         res[name] = C
+        np.save(cache / f"{name}.npy", C)
         if not name.startswith("null") or len(res) % 20 == 0:
             print(f"{time.time() - t0:7.0f} s  {name:15s} {sec:6.0f} s  ({len(res)}/{len(conds)})", flush=True)
 
