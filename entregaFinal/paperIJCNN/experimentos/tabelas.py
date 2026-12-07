@@ -31,7 +31,7 @@ NOTEST = ("Random", "Oracle")
 NAN = float("nan")
 # macro around new rows while the authors review them (e.g. "\\bl", blue, defined in main.tex and
 # supplementary.tex); empty after the review of 07/12/2026, so every row prints in black
-NEW = "\\x"   # revision macro ("\\x" for red, "" after the authors review); red: the reordered and relabelled rows of Table II (07/12/2026)
+NEW = "\\bl"   # revision macro (blue, "\\bl", for changes the authors have not reviewed yet; "" after they do)
 
 
 def cell(r, d, p, sig=True):
@@ -121,6 +121,7 @@ def main(src, out):
     ablation_table(Path(src), out)
     reviewer_tables(Path(src), out)
     hpob_table(Path(src), out)
+    check_tables(Path(src), out)
 
 
 def pp(x, nd=1, sign=True):
@@ -175,10 +176,10 @@ def gain_table(S, tasks, const=None, n=None, extra=None):
     if const and all(t in const for t, _ in tasks):
         L.append("Constant (best on average) & "
                  + " & ".join(f"${pp(const[t] - base[t][k])}$" for t, _ in tasks for k in K) + " \\\\")
+    L.append(row("Random", dict(CTRL)["Random"]))   # with the references, after the constant (author, 07/12/2026)
     L.append("\\midrule")   # no rule between PyMFE and the learned representations (author, 07/12/2026)
     for g in GROUPS:
         L += [row(rep, lab) for rep, lab in g]
-    L += ["\\midrule", row("Random", dict(CTRL)["Random"])]
     if extra:
         L += ["\\midrule"] + extra
     L += ["\\bottomrule", "\\end{tabular}"]
@@ -317,6 +318,51 @@ def reviewer_tables(src, out):
 
 
 HPOB = [("HPOB5965", "ranger"), ("HPOB5971", "XGBoost"), ("HPOB5527", "SVM")]
+
+
+def check_tables(src, out):
+    """Supplementary (simulated ICML review, 07/12/2026): poscontrol.tex, the oracle mixed with random vectors
+    (positive_control.py), gain over random neighbors and share of draws the test detects, per meta-task and k, plus
+    the alignment of each mixture; equiv.tex, the equivalence reading of the bootstrap intervals and the margin of the
+    oracle over the constant (equivalence.py)."""
+    f, g = src / "positive_control_summary.csv", src / "equivalence.csv"
+    if f.exists():
+        P = pd.read_csv(f)
+        ws = [0.0, 0.5, 0.7, 0.8, 1.0]
+        head = " & ".join(f"\\multicolumn{{3}}{{c}}{{{lab}}}" for _, lab in TASKS)
+        cm = "".join(f"\\cmidrule(lr){{{2 + 3 * j}-{4 + 3 * j}}}" for j in range(len(TASKS)))
+        sub = " & ".join(["$k{=}1$ & $k{=}10$ & $k{=}30$"] * len(TASKS))
+        L = ["\\begin{tabular}{l" + "rrr" * len(TASKS) + "}", "\\toprule", f" & {head} \\\\", cm,
+             f"Noise $w$ & {sub} \\\\"]
+        get = lambda t, w, k, c: P[(P.task == t) & ((P.w - w).abs() < 1e-9) & (P.k == k)][c].iloc[0]
+        for title, col, fmt in (("Gain over random neighbors (pp)", "gain", lambda x: f"${pp(x)}$"),
+                                ("Draws detected (\\%)", "detected", lambda x: f"{100 * x:.0f}")):
+            L += ["\\midrule", f"\\multicolumn{{{1 + 3 * len(TASKS)}}}{{l}}{{\\emph{{{title}}}}} \\\\"]
+            for w in ws:
+                L.append(f"{w:g} & " + " & ".join(fmt(get(t, w, k, col)) for t, _ in TASKS for k in (1, 10, 30))
+                         + " \\\\")
+        L += ["\\midrule", f"\\multicolumn{{{1 + 3 * len(TASKS)}}}{{l}}{{\\emph{{Alignment}}}} \\\\"]
+        for w in ws:
+            L.append(f"{w:g} & " + " & ".join(f"\\multicolumn{{3}}{{c}}{{{get(t, w, 1, 'ali'):.2f}}}" for t, _ in TASKS)
+                     + " \\\\")
+        L += ["\\bottomrule", "\\end{tabular}"]
+        (out / "poscontrol.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
+    if g.exists():
+        E = pd.read_csv(g).set_index(["task", "k"])
+        head = " & ".join(f"\\multicolumn{{4}}{{c}}{{$k{{=}}{k}$}}" for k in (1, 10, 30))
+        cm = "".join(f"\\cmidrule(lr){{{2 + 4 * j}-{5 + 4 * j}}}" for j in range(3))
+        sub = " & ".join(["Upper & $\\pm$1 pp & Margin & Det."] * 3)
+        L = ["\\begin{tabular}{l" + "rrrr" * 3 + "}", "\\toprule", f" & {head} \\\\", cm, f"Meta-task & {sub} \\\\",
+             "\\midrule"]
+        for t, lab in TASKS:
+            cells = []
+            for k in (1, 10, 30):
+                e = E.loc[(t, k)]
+                cells += [f"{e.max_hi:.1f}", f"{int(e.equiv1)}", f"${pp(e.margin / 100)}$",
+                          f"{e.mde:.1f}"]
+            L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+        L += ["\\bottomrule", "\\end{tabular}"]
+        (out / "equiv.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def hpob_table(src, out):
