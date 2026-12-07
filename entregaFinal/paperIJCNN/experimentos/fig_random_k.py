@@ -25,7 +25,7 @@ INK, GRAY, BAND, EDGE, BLUE, ORANGE, GRID = ("#191919", "#666666", "#c4c4c4", "#
                                             "#e6e6e6")
 PANELS = [("HPO", "HPO\n(optimization)", "1 $-$ ADTM"),   # name, then the description on a line below
           ("TABZILLA", "NN vs. GBDT\n(algorithm selection)", "accuracy"),
-          ("PIPES", "PIPES\n(pipelines)", "accuracy of the pipeline"),
+          ("PIPES", "PIPES\n(pipelines, classification)", "accuracy of the pipeline"),
           ("IR", "Meta-IR\n(pipelines, regression)", "relevance-based F1"),
           ("SCALING", "Meta-Scaler\n(scaling)", "accuracy")]
 NOT_REPS = {"k", "random_neighbors", "Random", "Oracle"}

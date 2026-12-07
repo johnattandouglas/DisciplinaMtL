@@ -1,0 +1,24 @@
+   PIPES: 100 random representations, 1081 s
+   PIPES: 200 random representations, 1660 s
+   PIPES: 300 random representations, 2026 s
+   PIPES: 400 random representations, 2349 s
+   PIPES: 500 random representations, 2644 s
+   PIPES: 600 random representations, 2959 s
+   PIPES: 700 random representations, 3255 s
+   PIPES: 800 random representations, 3553 s
+   PIPES: 900 random representations, 3847 s
+   PIPES: 1000 random representations, 4142 s
+== PIPES done, max |v here - paper| = 0.0e+00
+== PIPES  n=105  constant=0.7941  random neighbors k=1/10/30/60: 0.6953/0.7695/0.7875/0.7910  check=0.0e+00
+   power, smallest detectable distance from the null centre (pp), 5% / Holm 1%: k=1 1.94/2.60, k=10 1.40/1.74, k=30 0.65/0.88
+   best seed of k random sources: k=10 0.7921, k=30 0.8136
+   rep  nested          kstar   d_const  d_const_lo  d_const_hi  p_nested    dseed10  p_seed10    dseed30  p_seed30
+ PyMFE  0.7928 15/40/55/30/25  -0.00135   -0.006648    0.003654    0.8891 -0.0008833         1   0.003933    0.2278
+   D2V  0.7935 20/30/55/25/45 -0.000642   -0.006333    0.004522    0.6653  4.098e-05         1  -0.002618    0.6633
+  TRIO  0.7906 50/55/25/55/60 -0.003511   -0.007596   0.0003657         1   0.004913         1 -0.0003169         1
+MetaBu  0.7926 60/40/55/25/20 -0.001536   -0.007198    0.003559    0.8891   0.005134         1   0.003783    0.2278
+liltab  0.7913 20/45/45/30/30 -0.002829    -0.01008    0.002677         1   0.002913         1   0.001999    0.8661
+ Zajko  0.7915 45/55/25/60/25  -0.00264    -0.01031    0.003444         1  0.0004277         1  6.083e-05         1
+Random   0.791 60/60/45/60/50 -0.003115   -0.007817   0.0004995    0.5415   0.005829    0.2977  -0.001633    0.3626
+Oracle  0.7962 15/15/10/30/10   0.00206   -0.005546    0.009045   0.01399     0.0262  0.000999   0.008176  0.000999
+

@@ -1,0 +1,9 @@
+PIPES Euclidean done
+PIPES Manhattan done
+PIPES Chebyshev done
+PIPES Minkowski-0.5 done
+PIPES Cosine done
+PIPES Mahalanobis done
+PIPES Hamming done
+PIPES Jaccard done
+PIPES: max |Euclidean 1-NN here - random_baselines| = 0.00e+00

@@ -1,0 +1,9 @@
+IR Euclidean done
+IR Manhattan done
+IR Chebyshev done
+IR Minkowski-0.5 done
+IR Cosine done
+IR Mahalanobis done
+IR Hamming done
+IR Jaccard done
+IR: max |Euclidean 1-NN here - random_baselines| = 5.55e-17

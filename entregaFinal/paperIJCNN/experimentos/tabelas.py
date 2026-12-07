@@ -1,7 +1,7 @@
 """LaTeX tables of the IJCNN paper from resultados/summary_<TASK>.csv (written by random_baselines.py).
 
   ../tables/random_results.tex   main text (Table II): gain of the k-NN over random neighbors (k = 1, 10, 30), in
-                                 points (x100), * above and dagger below the random representations when p < 0.05 (Holm
+                                 points (x100), bold above and dagger below the random representations when p < 0.05 (Holm
                                  for the compared representations, uncorrected for the controls), with the constant
                                  recommendation as a control row (resultados/reviewer_tasks.csv);
   ../tables/nested.tex, seeds.tex, power.tex   supplementary: checks of reviewer_checks.py (nested k against the
@@ -21,13 +21,17 @@ TASKS = [("HPO", "HPO"), ("TABZILLA", "NN vs.\\ GBDT"), ("PIPES", "PIPES"), ("IR
 # groups: the hand-crafted reference and the representations learned for meta-learning found by the scoping review
 # (2020 to 2025, by year); a rule separates the groups and the controls
 GROUPS = [[("PyMFE", "PyMFE (hand-crafted)")],
-          [("D2V", "Dataset2Vec"), ("TRIO", "TRIO"), ("liltab", "liltab"),
+          [("D2V", "Dataset2Vec"), ("TRIO", "TRIO"), ("MetaBu", "MetaBu"), ("liltab", "liltab"),
            ("Zajko", "Zajko \\& Wo\\'znica")]]
 ROWS = [r for g in GROUPS for r in g]
 CTRL = [("Random", "Random representation"), ("Oracle", "Oracle (true performance)")]
-# macro around rows added after the simulated review (06/12/2026): blue (\bl, defined in main.tex and
-# supplementary.tex) while the authors review them; set NEW = "" to print them in black
-NEW = "\\bl"
+# the oracle reads the results of the target, so it only marks the room for improvement and is never marked as
+# above random (author, 07/12/2026); the random representation is the control of the null
+NOTEST = ("Random", "Oracle")
+NAN = float("nan")
+# macro around new rows while the authors review them (e.g. "\\bl", blue, defined in main.tex and
+# supplementary.tex); empty after the review of 07/12/2026, so every row prints in black
+NEW = ""
 
 
 def cell(r, d, p, sig=True):
@@ -71,7 +75,7 @@ def main(src, out):
             if r is None:
                 cells += ["--", "--"]
                 continue
-            cells += [num(r, "ali", None if rep == "Random" else "p_ali"), f"{r['pct1']:.1f}"]
+            cells += [num(r, "ali", None if rep in NOTEST else "p_ali"), f"{r['pct1']:.1f}"]
         A.append(f"{lab} & " + " & ".join(cells) + " \\\\")
     A += ["\\bottomrule", "\\end{tabular}"]
     (out / "alignment.tex").write_text("\n".join(A) + "\n", encoding="utf-8")
@@ -156,10 +160,16 @@ def gain_table(S, tasks, const=None):
                     continue
                 r = S[t].loc[rep]
                 above = r[f"v{k}"] > S[t].loc["Random", f"null_mean{k}"]
-                cells.append(f"${pp(r[f'd{k}'])}{mark(r[f'p{k}'], above)}$")
+                cells.append(bold_mark(pp(r[f'd{k}']), NAN if rep == "Oracle" else r[f'p{k}'], above))
         L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
     return L
+
+
+def bold_mark(v, p, above):   # Table II and HPO-B: bold above the random representations, dagger below, p < 0.05
+    if pd.isna(p) or p >= 0.05:
+        return f"${v}$"
+    return f"{{\\boldmath${v}$}}" if above else f"${v}^{{\\dagger}}$"
 
 
 def mark(p, above):   # * above the random representations, dagger below them, p < 0.05
@@ -195,9 +205,9 @@ def reviewer_tables(src, out):
         cn, cs = [], []
         for t, _ in TASKS:
             r = R[t].loc[rep]
-            cn += [f"${pp(r['d_const'])}{mark(r['p_nested'], r['nested'] > T.loc[t, 'null_nested'])}$",
+            cn += [f"${pp(r['d_const'])}{mark(NAN if rep == 'Oracle' else r['p_nested'], r['nested'] > T.loc[t, 'null_nested'])}$",
                    f"$[{pp(r['d_const_lo'])}, {pp(r['d_const_hi'])}]$"]
-            cs += [f"${pp(r[f'dseed{k}'], 2)}{mark(r[f'p_seed{k}'], r[f'seed{k}'] > T.loc[t, f'null_seed{k}'])}$"
+            cs += [f"${pp(r[f'dseed{k}'], 2)}{mark(NAN if rep == 'Oracle' else r[f'p_seed{k}'], r[f'seed{k}'] > T.loc[t, f'null_seed{k}'])}$"
                    for k in (10, 30)]
         N.append(f"{lab} & " + " & ".join(cn) + " \\\\")
         Sd.append(f"{lab} & " + " & ".join(cs) + " \\\\")
@@ -237,7 +247,8 @@ def hpob_table(src, out):
 def ablation_table(src, out):
     """Supplementary: target ablation (target_ablation.py). Gain over random neighbors, in points, of the k-NN with the
     real target vector and with three queries that ignore the target, mean over the compared representations, and the
-    share of the 1-NN picks of the uniform query that fall on the ten most picked sources (hubs)."""
+    share of the 1-NN picks of the uniform query that fall on the ten most picked sources (central sources, the hubs of
+    the literature on nearest neighbors)."""
     if not all((src / f"target_ablation_{t}.csv").exists() for t, _ in TASKS):
         return
     reps = [r for r, _ in ROWS]
@@ -247,7 +258,7 @@ def ablation_table(src, out):
     cm = "".join(f"\\cmidrule(lr){{{3 + len(modes) * j}-{2 + len(modes) * (j + 1)}}}" for j in range(len(K)))
     sub = " & ".join([" & ".join(lab for _, lab in modes)] * len(K))
     A = ["\\begin{tabular}{lr" + "rrrr" * len(K) + "}", "\\toprule", f" & & {head} \\\\", cm,
-         f"Meta-task & Hubs & {sub} \\\\", "\\midrule"]
+         f"Meta-task & Top 10 & {sub} \\\\", "\\midrule"]
     for t, lab in TASKS:
         d = pd.read_csv(src / f"target_ablation_{t}.csv")
         d = d[d.rep.isin(reps)]
@@ -279,8 +290,8 @@ def metaml_table(src, out):
         if rules(rep):
             M.append("\\midrule")
         r = S.loc[rep].to_dict() if rep in S.index else None
-        cells = [cell(r, f"d{k}", f"p{k}") for k in ("1", "10", "30")]
-        cells.append(num(r, "ali", None if rep == "Random" else "p_ali"))
+        cells = [cell(r, f"d{k}", f"p{k}", sig=rep != "Oracle") for k in ("1", "10", "30")]
+        cells.append(num(r, "ali", None if rep in NOTEST else "p_ali"))
         cells += ["--", "--"] if rep == "Oracle" else [num(r, "ali_in", "p_gap"), num(r, "ali_out")]
         M.append(f"{lab} & " + " & ".join(cells) + " \\\\")
     M += ["\\bottomrule", "\\end{tabular}"]
@@ -307,6 +318,16 @@ def robustness_tables(src, out, get):
             r = R[t].loc[rep]
             cells.append(f"${100 * r['d1']:+.1f}$ [{100 * r['d1_lo']:+.1f}, {100 * r['d1_hi']:+.1f}]")
         B.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+    # the controls of Table II (robust_ctrl_<TASK>.csv), below a rule as in that table
+    C = {t: pd.read_csv(src / f"robust_ctrl_{t}.csv").set_index("rep") for t, _ in TASKS
+         if (src / f"robust_ctrl_{t}.csv").exists()}
+    if len(C) == len(TASKS):
+        B.append("\\midrule")
+        for rep, lab in [("Random", "Random representation"), ("Constant", "Constant (best on average)"),
+                         ("Oracle", "Oracle (true performance)")]:
+            cells = [f"${100 * C[t].loc[rep, 'd1']:+.1f}$ [{100 * C[t].loc[rep, 'd1_lo']:+.1f}, "
+                     f"{100 * C[t].loc[rep, 'd1_hi']:+.1f}]" if rep in C[t].index else "--" for t, _ in TASKS]
+            B.append(f"{lab} & " + " & ".join(cells) + " \\\\")
     B += ["\\bottomrule", "\\end{tabular}"]
     (out / "bootstrap.tex").write_text("\n".join(B) + "\n", encoding="utf-8")
     # R2: representations above random and mean gain, plain against weighted k-NN

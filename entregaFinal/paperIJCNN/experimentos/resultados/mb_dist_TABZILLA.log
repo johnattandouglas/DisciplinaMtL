@@ -1,0 +1,9 @@
+TABZILLA Euclidean done
+TABZILLA Manhattan done
+TABZILLA Chebyshev done
+TABZILLA Minkowski-0.5 done
+TABZILLA Cosine done
+TABZILLA Mahalanobis done
+TABZILLA Hamming done
+TABZILLA Jaccard done
+TABZILLA: max |Euclidean 1-NN here - random_baselines| = 1.11e-16

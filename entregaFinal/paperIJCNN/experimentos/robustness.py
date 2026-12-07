@@ -11,14 +11,17 @@
       dimensions, NULL_REPS each): quantiles of the null and the set of representations above random (Holm p < 0.05)
       under each dimension;
   R3  (--group-test, after all tasks) exact permutation test of the difference in mean gain and in mean alignment between
-      the representations that learn from past results (TRIO, Zajko and Woznica) and those that see no
+      the representations that learn from past results (TRIO, MetaBu, Zajko and Woznica) and those that see no
       performance (PyMFE, Dataset2Vec, liltab), per meta-task (all splits of the labels) and pooled over the
       meta-tasks (stratified Monte Carlo permutations).
+  R1 also covers the controls of Table II of the paper (random representation, constant recommendation and oracle),
+  written apart so that they stay out of the counts of R2 and R4 (asked by the authors, 07/12/2026).
 The per-target values reproduce random_baselines.py exactly: same loading, folds, normalization and seed, and the same
 order of random draws for the random neighbors.
 Usage: python robustness.py --icml-root "<path to ICML 2027>" --task HPO --out resultados
        python robustness.py --group-test --out resultados
-Outputs: resultados/robust_<TASK>.csv (R1, R2), resultados/robust_null_<TASK>.csv (R4), resultados/robust_groups.csv (R3).
+Outputs: resultados/robust_<TASK>.csv (R1, R2), resultados/robust_ctrl_<TASK>.csv (R1 for the controls),
+resultados/robust_null_<TASK>.csv (R4), resultados/robust_groups.csv (R3).
 """
 from __future__ import annotations
 
@@ -39,12 +42,12 @@ K_TEST = [1, 10, 30]
 NULL_REPS = 500
 BOOT = 2000
 DIMS = [8, 32, 128, 1024]
-PAST = ["TRIO", "Zajko"]                           # learn from past results
+PAST = ["TRIO", "MetaBu", "Zajko"]                 # learn from past results
 NOPERF = ["PyMFE", "D2V", "liltab"]                 # see no performance
 
 
 def load(EM, root, name):
-    folder, opt, _ = RB.TASKS[name]
+    folder, opt, b = RB.TASKS[name]
     task = root / folder
     f = np.load(task / "data" / "meta_task.npz", allow_pickle=False)
     names = [str(x) for x in f["names"]]
@@ -56,13 +59,17 @@ def load(EM, root, name):
     keep = np.array([x not in EM.MISSING for x in names])
     if not keep.all():
         names, fl, reps = EM.drop_datasets(keep, names, fl, reps)
+    ctrl = {"Random": reps["Random"]} if "Random" in reps else {}
     reps = {r: reps[r] for r in RB.REPS if r in reps and r != "Random"}
-    Y = RB.task_matrix(EM, f, pd.read_csv(task / "data" / "config_grid.csv"), opt)[0][keep]
+    Yall, grid = RB.task_matrix(EM, f, RB.load_grid(task, opt), opt)
+    Y = Yall[keep]
     if opt["normalized"]:
         Y = EM.norm_rows(Y)
     Yv = Y
     Yn = Y.copy() if opt["raw"] else EM.norm_rows(Y)
-    return names, fl, reps, Yv, Yn
+    # the oracle of random_baselines.py: share of each component value among the b best configurations of each dataset
+    ctrl["Oracle"] = [EM.scale_cols(RB.oracle_q(EM.norm_rows(Y), grid, b))] * EM.N_FOLDS
+    return names, fl, reps, Yv, Yn, ctrl
 
 
 def random_neighbors(EM, Yv, Yn, src):
@@ -107,7 +114,7 @@ def boot_ci(x, rng):
 
 
 def run_task(EM, root, name, out):
-    names, fl, reps, Yv, Yn = load(EM, root, name)
+    names, fl, reps, Yv, Yn, ctrl = load(EM, root, name)
     n = len(names)
     best_of = [np.flatnonzero(np.isclose(Yn[j], Yn[j].max())) for j in range(n)]
     src = np.array([[Yv[i, best_of[j]].mean() for j in range(n)] for i in range(n)])
@@ -131,6 +138,23 @@ def run_task(EM, root, name, out):
         m, lo, hi = boot_ci(ali, rng)
         row.update(ali=m, ali_lo=lo, ali_hi=hi)
         rows.append(row)
+    # R1 for the controls, with its own generator so that the draws above and below stay those of the representations
+    rng_c = np.random.default_rng(3)
+    allidx = np.arange(n)
+    const = np.array([EM.value(Yv[i], Yn[np.delete(allidx, i)].mean(axis=0)) for i in allidx])
+    cvals = {"Constant": {k: const for k in K_TEST}}
+    for rep, Zs in ctrl.items():
+        cvals[rep] = DS.per_target(Zs, fl, test_fold, "Euclidean", Yv, Yn, src, rng_c, K_TEST, with_ali=False)[0]
+    crow = []
+    for rep in ("Random", "Constant", "Oracle"):
+        if rep not in cvals:
+            continue
+        row = dict(rep=rep)
+        for k in K_TEST:
+            m, lo, hi = boot_ci(cvals[rep][k] - rnd[k], rng_c)
+            row.update({f"d{k}": m, f"d{k}_lo": lo, f"d{k}_hi": hi})
+        crow.append(row)
+    pd.DataFrame(crow).to_csv(out / f"robust_ctrl_{name}.csv", index=False)
     # null distributions: plain k-NN for each dimension (R4) and weighted k-NN with 32 dimensions (R2)
     nulls = {}
     for dim in DIMS:

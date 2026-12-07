@@ -1,0 +1,9 @@
+HPO Euclidean done
+HPO Manhattan done
+HPO Chebyshev done
+HPO Minkowski-0.5 done
+HPO Cosine done
+HPO Mahalanobis done
+HPO Hamming done
+HPO Jaccard done
+HPO: max |Euclidean 1-NN here - random_baselines| = 0.00e+00
