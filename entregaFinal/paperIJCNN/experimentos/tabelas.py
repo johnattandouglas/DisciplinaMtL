@@ -123,6 +123,7 @@ def main(src, out):
     hpob_table(Path(src), out)
     check_tables(Path(src), out)
     bo_table(Path(src), out)
+    curve_table(Path(src), out)
 
 
 def pp(x, nd=1, sign=True):
@@ -395,6 +396,36 @@ def bo_table(src, out):
         L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
     (out / "bo.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def curve_table(src, out):
+    """Supplementary: curve.tex, the training-size curve (curva_fontes.py). TRIO, MetaBu and the encoder of Zajko and
+    Woznica retrained on 25-100% of the training datasets: gain over random neighbors at k = 1 and 10, in pp, and
+    the alignment, per meta-task."""
+    f = src / "curva_fontes.csv"
+    if not f.exists():
+        return
+    D = pd.read_csv(f)
+    pcts = sorted(D.pct.unique())
+    lab = dict(ROWS)
+    tasks = [(t, l) for t, l in TASKS if t in set(D.task)]
+    n = len(pcts)
+    L = ["\\begin{tabular}{ll" + "r" * (3 * n) + "}", "\\toprule",
+         f" & & \\multicolumn{{{n}}}{{c}}{{Gain, $k=1$}} & \\multicolumn{{{n}}}{{c}}{{Gain, $k=10$}}"
+         f" & \\multicolumn{{{n}}}{{c}}{{Alignment}} \\\\",
+         f"\\cmidrule(lr){{3-{2 + n}}}\\cmidrule(lr){{{3 + n}-{2 + 2 * n}}}\\cmidrule(lr){{{3 + 2 * n}-{2 + 3 * n}}}",
+         "Meta-task & Representation & " + " & ".join([f"{p}\\%" for p in pcts] * 3) + " \\\\", "\\midrule"]
+    for i, (t, tl) in enumerate(tasks):
+        if i:
+            L.append("\\midrule")
+        reps = list(dict.fromkeys(D[D.task == t].rep))
+        for j, rep in enumerate(reps):
+            R = D[(D.task == t) & (D.rep == rep)].set_index("pct")
+            cells = [f"${pp(R.d1[p] / 100)}$" for p in pcts] + [f"${pp(R.d10[p] / 100)}$" for p in pcts] \
+                + [f"{R.ali[p] + 0.0 if round(R.ali[p], 2) else 0.0:.2f}" for p in pcts]
+            L.append(f"{tl if j == 0 else ''} & {lab.get(rep, rep)} & " + " & ".join(cells) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    (out / "curve.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def hpob_table(src, out):
