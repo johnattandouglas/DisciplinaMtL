@@ -31,7 +31,7 @@ NOTEST = ("Random", "Oracle")
 NAN = float("nan")
 # macro around new rows while the authors review them (e.g. "\\bl", blue, defined in main.tex and
 # supplementary.tex); empty after the review of 07/12/2026, so every row prints in black
-NEW = "\\bl"   # revision macro (blue, "\\bl", for changes the authors have not reviewed yet; "" after they do)
+NEW = ""   # revision macro (blue, "\\bl", for changes the authors have not reviewed yet; "" after they do)
 
 
 def cell(r, d, p, sig=True):
