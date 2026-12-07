@@ -122,6 +122,7 @@ def main(src, out):
     reviewer_tables(Path(src), out)
     hpob_table(Path(src), out)
     check_tables(Path(src), out)
+    bo_table(Path(src), out)
 
 
 def pp(x, nd=1, sign=True):
@@ -364,6 +365,36 @@ def check_tables(src, out):
             L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
         L += ["\\bottomrule", "\\end{tabular}"]
         (out / "equiv.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def bo_table(src, out):
+    """Supplementary: bo.tex, the warm-start of a real Bayesian optimizer on HPO (bo_warmstart.py). First row: value
+    of random sources after t evaluations; then the gain of each condition over random sources, in pp, bold when Holm
+    p < 0.05 against the 200 random representations and above them."""
+    f = src / "bo_HPO.csv"
+    if not f.exists():
+        return
+    D = pd.read_csv(f)
+    ts = sorted(D.t.unique())
+    get = lambda c, t: D[(D.condition == c) & (D.t == t)].iloc[0]
+    L = ["\\begin{tabular}{l" + "r" * len(ts) + "}", "\\toprule",
+         "Condition & " + " & ".join(f"$t{{=}}{t}$" for t in ts) + " \\\\", "\\midrule",
+         "\\textit{Random sources (value)} & " + " & ".join(f"{get('Random sources', t).value:.1f}" for t in ts) + " \\\\",
+         "\\midrule"]
+    rows = [("Oracle", "Oracle (true performance)"), ("Constant", "Constant (best on average)"),
+            ("Random representations (mean)", "Random representations (mean)"), ("Cold start", "Cold start")]
+    for c, lab in rows:
+        L.append(f"{lab} & " + " & ".join(f"${pp(get(c, t).gain / 100)}$" for t in ts) + " \\\\")
+    L.append("\\midrule")
+    for rep, lab in ROWS:
+        cells = []
+        for t in ts:
+            r = get(rep, t)
+            v = pp(r.gain / 100)
+            cells.append(f"{{\\boldmath${v}$}}" if bool(r.above) else f"${v}$")
+        L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    (out / "bo.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def hpob_table(src, out):
