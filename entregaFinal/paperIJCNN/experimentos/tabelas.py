@@ -147,12 +147,13 @@ def gain_table(S, tasks, const=None, n=None, extra=None):
     representation and the value of random neighbors. n: number of datasets per meta-task, shown in the header;
     extra: rows appended after a rule (Table II: checks of reviewer_checks.py and the power of the test)."""
     K = ("1", "10", "30")
-    nlab = lambda t: red(f"($n{{=}}{n[t]}$)") if n and t in n else ""
-    head = " & ".join(f"\\multicolumn{{3}}{{c}}{{{lab} {nlab(t)}}}".replace(" }", "}") for t, lab in tasks)
+    head = " & ".join(f"\\multicolumn{{3}}{{c}}{{{lab}}}" for t, lab in tasks)
     cm = "".join(f"\\cmidrule(lr){{{2 + 3 * j}-{4 + 3 * j}}}" for j in range(len(tasks)))
     sub = " & ".join(["$k{=}1$ & $k{=}10$ & $k{=}30$"] * len(tasks))
-    L = ["\\begin{tabular}{l" + "rrr" * len(tasks) + "}", "\\toprule", f" & {head} \\\\", cm,
-         f"Representation & {sub} \\\\", "\\midrule"]
+    L = ["\\begin{tabular}{l" + "rrr" * len(tasks) + "}", "\\toprule", f" & {head} \\\\"]
+    if n:   # n on its own line, so that the names of the meta-tasks do not widen the last column of each block
+        L.append(" & " + " & ".join(f"\\multicolumn{{3}}{{c}}{{{red(f'$n{{=}}{n[t]}$')}}}" for t, _ in tasks) + " \\\\")
+    L += [cm, f"Representation & {sub} \\\\", "\\midrule"]
     base = {t: {k: S[t].loc["Oracle", f"v{k}"] - S[t].loc["Oracle", f"d{k}"] for k in K} for t, _ in tasks}
 
     def row(rep, lab):
