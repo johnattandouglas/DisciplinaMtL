@@ -13,8 +13,11 @@ and 120 seconds, one job, seed 0:
 The comparison of askl2 with askl2_randport tests the portfolio, and with askl2_randpolicy the selector. Nothing in the
 installed package is modified: the random parts are swapped in at run time.
 Resumable: one line per (condition, dataset, budget) in resultados/askl2_<condition>.jsonl.
+--tarefa runs the same protocol on the datasets of another classification meta-task of the ICML-2027 benchmark
+(tabzilla = NN vs. GBDT, 118 datasets; pipes = PIPES, 105; scaling = Meta-Scaler, 382), with the same stratified
+75/25 holdout (seed 0, split saved in splits/<tarefa>/); results go to resultados/<tarefa>/askl2_<condition>.jsonl.
 Usage (WSL): ~/autosklearn-env/bin/python rodar_askl2.py --condicao askl2 --orcamentos 30,60,120 \
-             [--datasets a,b] [--memoria 3072]
+             [--tarefa hpo|tabzilla|pipes|scaling] [--datasets a,b] [--memoria 3072]
 """
 import argparse
 import hashlib
@@ -36,6 +39,33 @@ sys.path.insert(0, str(AQUI.parents[3] / "Entrega4" / "hpo"))
 import comum  # noqa: E402  (datasets and holdout split of Atividade 4)
 
 RES = AQUI / "resultados"
+META = AQUI.parents[4] / "ICML-2027" / "meta-tasks"
+TAREFAS = {"tabzilla": "tabzilla", "pipes": "pipes", "scaling": "scaling_techniques"}
+
+
+def nomes_tarefa(tarefa):
+    if tarefa == "hpo":
+        return comum.nomes()
+    with np.load(META / TAREFAS[tarefa] / "data" / "meta_task.npz", allow_pickle=True) as f:
+        return [str(n) for n in f["names"]]
+
+
+def carregar_tarefa(tarefa, nome):
+    """(Xtr, ytr, Xte, yte) with the holdout of comum._divisao, saved in splits/<tarefa>/<nome>.npz."""
+    if tarefa == "hpo":
+        return comum.carregar(nome)
+    with np.load(META / TAREFAS[tarefa] / "data" / "datasets" / f"{nome}.npz", allow_pickle=True) as f:
+        X, y = f["X"].astype(np.float32), f["y"]
+    y = np.unique(y, return_inverse=True)[1].astype(np.int64)
+    arq = AQUI / "splits" / tarefa / f"{nome}.npz"
+    if arq.exists():
+        with np.load(arq) as f:
+            tr, te = f["treino"], f["teste"]
+    else:
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        tr, te = comum._divisao(y)
+        np.savez_compressed(arq, treino=tr, teste=te)
+    return X[tr], y[tr], X[te], y[te]
 CTX = {"seed": 0, "policy_index": None}
 
 
@@ -105,24 +135,26 @@ def main():
                     help="one condition per process: the random swaps patch the module")
     ap.add_argument("--orcamentos", required=True)
     ap.add_argument("--datasets", default="")
+    ap.add_argument("--tarefa", default="hpo", choices=["hpo", *TAREFAS])
     ap.add_argument("--memoria", type=int, default=3072)
     a = ap.parse_args()
     condicao = a.condicao
     orcs = [int(x) for x in a.orcamentos.split(",")]
-    nomes = a.datasets.split(",") if a.datasets else comum.nomes()
-    RES.mkdir(parents=True, exist_ok=True)
+    nomes = a.datasets.split(",") if a.datasets else nomes_tarefa(a.tarefa)
+    res = RES if a.tarefa == "hpo" else RES / a.tarefa
+    res.mkdir(parents=True, exist_ok=True)
     import autosklearn
     hw = {"cpu": platform.processor() or platform.machine(), "so": platform.platform(), "nucleos": 1,
           "versao": autosklearn.__version__}
     preparar(condicao)
-    arq = RES / f"askl2_{condicao}.jsonl"
+    arq = res / f"askl2_{condicao}.jsonl"
     for orc in orcs:
         for nome in nomes:
             chave = f"{condicao}|{nome}|{orc}"
             if comum.ja_feito(arq, chave):
                 continue
-            Xtr, ytr, Xte, yte = comum.carregar(nome)
-            reg = {"chave": chave, "sistema": condicao, "dataset": nome, "orcamento": orc, **hw}
+            Xtr, ytr, Xte, yte = carregar_tarefa(a.tarefa, nome)
+            reg = {"chave": chave, "sistema": condicao, "tarefa": a.tarefa, "dataset": nome, "orcamento": orc, **hw}
             t0 = time.perf_counter()
             try:
                 m, desc = ajustar(condicao, nome, Xtr, ytr, orc, a.memoria)

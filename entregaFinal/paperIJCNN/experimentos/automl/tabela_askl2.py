@@ -42,11 +42,11 @@ L.append(r"\end{tabular}")
 open(sys.argv[2], "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
 print("\n".join(L))
 
-NEW = "\\x"   # red while the authors review the table of the main text; "" afterwards
+NEW = ""   # revision macro ("\\x" for red); empty since the authors reviewed the tables on 07/12/2026
 
 
 def red(x):
-    return f"{NEW}{{{x}}}" if NEW else x
+    return f"{NEW}{{{x}}}" if NEW else str(x)
 
 
 if len(sys.argv) > 3:

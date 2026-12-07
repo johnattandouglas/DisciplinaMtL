@@ -31,7 +31,7 @@ NOTEST = ("Random", "Oracle")
 NAN = float("nan")
 # macro around new rows while the authors review them (e.g. "\\bl", blue, defined in main.tex and
 # supplementary.tex); empty after the review of 07/12/2026, so every row prints in black
-NEW = "\\x"   # red: the rows and tables added on 07/12/2026 (check_rows, mechanism.tex, n in the headers)
+NEW = ""   # revision macro ("\\x" for red); empty since the authors reviewed the tables on 07/12/2026
 
 
 def cell(r, d, p, sig=True):
@@ -137,7 +137,7 @@ def consts(src, tag=""):
 
 def red(x):
     """x inside the revision macro NEW (red while the authors review it), or x itself when NEW is empty."""
-    return f"{NEW}{{{x}}}" if NEW else x
+    return f"{NEW}{{{x}}}" if NEW else str(x)
 
 
 def gain_table(S, tasks, const=None, n=None, extra=None):
