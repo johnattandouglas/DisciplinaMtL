@@ -141,7 +141,7 @@ def red(x):
     return f"{NEW}{{{x}}}" if NEW else str(x)
 
 
-def gain_table(S, tasks, const=None, n=None, extra=None):
+def gain_table(S, tasks, const=None, n=None, extra=None, mark=True):
     """Gain of the k-NN on each representation over random neighbors with the same k (k = 1, 10, 30), in points,
     one block of columns per meta-task. Rows (order asked by the authors, 07/12/2026): the oracle and the constant
     recommendation (best on average, no test), the representations, then the random baselines, namely the random
@@ -170,7 +170,8 @@ def gain_table(S, tasks, const=None, n=None, extra=None):
         return f"{lab} & " + " & ".join(cells) + " \\\\"
 
     # first row: the value of random neighbors, the reference of every gain below (author, 07/12/2026)
-    L += [red("\\textit{Random neighbors (value)}") + " & " +" & ".join(pp(base[t][k], sign=False) for t, _ in tasks for k in K)
+    lab = "\\textit{Random neighbors (value)}"   # mark=False: HPO-B, already reviewed by the authors
+    L += [(red(lab) if mark else lab) + " & " +" & ".join(pp(base[t][k], sign=False) for t, _ in tasks for k in K)
           + " \\\\", "\\midrule"]
     L.append(row("Oracle", dict(CTRL)["Oracle"]))
     if const and all(t in const for t, _ in tasks):
@@ -370,7 +371,7 @@ def hpob_table(src, out):
     if not all((src / f"summary_{t}.csv").exists() for t, _ in HPOB):
         return
     S = {t: pd.read_csv(src / f"summary_{t}.csv").set_index("rep") for t, _ in HPOB}
-    (out / "hpob.tex").write_text("\n".join(gain_table(S, HPOB, consts(src, "_HPOB"))) + "\n", encoding="utf-8")
+    (out / "hpob.tex").write_text("\n".join(gain_table(S, HPOB, consts(src, "_HPOB"), mark=False)) + "\n", encoding="utf-8")
 
 
 def ablation_table(src, out):
