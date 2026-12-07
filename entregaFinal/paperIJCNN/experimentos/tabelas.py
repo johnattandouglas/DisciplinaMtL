@@ -213,7 +213,6 @@ def check_rows(src, S):
         mde += [f"{100 * T.loc[t, f'mde05_k{k}']:.1f}" for k in (1, 10, 30)]
     rows = [red("Wins of 6, fixed $k$") + " & " + " & ".join(fixed) + " \\\\",
             red("Wins of 6, best of $k$ seeds") + " & " + " & ".join(seed) + " \\\\",
-            red("Wins of 6, $k$ by nested CV") + " & " + " & ".join(nest) + " \\\\",
             "Detectable gain & " + " & ".join(mde) + " \\\\"]
     return rows, {t: int(T.loc[t, "n"]) for t, _ in TASKS}
 
