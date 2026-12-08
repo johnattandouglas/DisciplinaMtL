@@ -1,0 +1,1812 @@
+{"chave": "askl2|DiabeticMellitus_41430|30", "acc_teste": 1.0, "seg_ajuste": 28.907623430000967, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:00:36,050:Client-EnsembleBuilder] No runs were available to build an ensemble from
+{"chave": "askl2|Engine1_4340|30", "acc_teste": 0.9473684210526315, "seg_ajuste": 27.677223246999347, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|German-Credit-Risk-with-Target_46116|30", "acc_teste": 0.696, "seg_ajuste": 25.642618861998926, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:01:42,016:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:01:47,074:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:01:52,803:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:01:55,889:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|KnuggetChase3_1448|30", "acc_teste": 0.8163265306122449, "seg_ajuste": 27.512314745999902, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:02:09,515:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:02:14,416:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:02:19,578:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:02:24,610:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|KungChi3_1441|30", "acc_teste": 0.8709677419354839, "seg_ajuste": 27.641757073000917, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|LED-display-domain-7digit_40496|30", "acc_teste": 0.7258064516129032, "seg_ajuste": 30.998787540000194, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Loan-Predication_43595|30", "acc_teste": 0.7792207792207793, "seg_ajuste": 30.515530759003013, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Mammographic-Mass-Data-Set_45557|30", "acc_teste": 0.8083333333333333, "seg_ajuste": 28.712604849002673, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:04:24,939:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:04:30,503:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:04:36,347:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:04:39,414:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|MeanWhile1_1449|30", "acc_teste": 0.8888888888888888, "seg_ajuste": 27.298404581997602, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:04:52,419:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:04:57,880:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:05:03,082:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:05:06,148:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|MegaWatt1_1442|30", "acc_teste": 0.8888888888888888, "seg_ajuste": 26.774905104000936, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:05:21,125:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|MindCave2_1450|30", "acc_teste": 0.6451612903225806, "seg_ajuste": 28.3483771909996, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:05:51,816:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:05:57,024:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:06:02,759:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:06:05,847:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PieChart1_1451|30", "acc_teste": 0.9147727272727273, "seg_ajuste": 27.31442097499894, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:06:20,259:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:06:26,082:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:06:31,669:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:06:34,779:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PieChart2_1452|30", "acc_teste": 0.978494623655914, "seg_ajuste": 27.891624704003334, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:06:46,528:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:06:50,772:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:06:54,426:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:06:57,964:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:07:02,045:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PieChart3_1453|30", "acc_teste": 0.8740740740740741, "seg_ajuste": 26.361691650003195, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:07:15,464:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:07:22,180:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:07:27,797:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:07:29,910:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PizzaCutter1_1443|30", "acc_teste": 0.9212121212121213, "seg_ajuste": 27.733003995002946, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:07:44,337:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:07:48,507:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:07:52,676:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:07:57,336:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PizzaCutter3_1444|30", "acc_teste": 0.8773946360153256, "seg_ajuste": 25.938810454001214, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:08:13,927:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:08:16,360:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:08:24,083:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:08:28,994:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PopularKids_1100|30", "acc_teste": 0.5210084033613446, "seg_ajuste": 30.685785089001, "politica": "RF_None_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|SPECT_336|30", "acc_teste": 0.7910447761194029, "seg_ajuste": 28.687787800001388, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Sick_numeric_41946|30", "acc_teste": 0.9840933191940615, "seg_ajuste": 28.76358773500033, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Smartphone-Based_Recognition_of_Human_Activities_4153|30", "acc_teste": 1.0, "seg_ajuste": 29.065520203999768, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:10:23,060:Client-EnsembleBuilder] No runs were available to build an ensemble from
+{"chave": "askl2|abalone_183|30", "acc_teste": 0.2214765100671141, "seg_ajuste": 29.789632346997678, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|algerian_forest_fires_46279|30", "acc_teste": 0.9666666666666667, "seg_ajuste": 29.576036845999624, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_authorship_458|30", "acc_teste": 0.9952380952380953, "seg_ajuste": 27.26558106000084, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_broadwaymult_452|30", "acc_teste": 0.4142857142857143, "seg_ajuste": 29.101113779001025, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_creditscore_461|30", "acc_teste": 1.0, "seg_ajuste": 28.72309153199967, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:13:04,263:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:06,757:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:08,695:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:11,615:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:15,213:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:19,216:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:21,299:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|analcatdata_dmft_1014|30", "acc_teste": 0.8040201005025126, "seg_ajuste": 27.54197308300354, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:13:34,637:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:37,324:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:39,465:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:41,858:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:43,973:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:46,208:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:48,603:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:13:51,740:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|analcatdata_draft_984|30", "acc_teste": 0.9130434782608695, "seg_ajuste": 29.73183101899849, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_germangss_1025|30", "acc_teste": 0.94, "seg_ajuste": 30.412385191000794, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_gsssexsurvey_852|30", "acc_teste": 0.725, "seg_ajuste": 30.975827391001076, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_halloffame_966|30", "acc_teste": 0.9432835820895522, "seg_ajuste": 28.173315129999537, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_lawsuit_450|30", "acc_teste": 0.9545454545454546, "seg_ajuste": 28.702363216998492, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:16:16,247:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:16:21,945:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:16:27,047:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|analcatdata_marketing_986|30", "acc_teste": 0.6813186813186813, "seg_ajuste": 27.026105865999853, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_reviewer_1008|30", "acc_teste": 0.6, "seg_ajuste": 27.00622887300051, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_supreme_728|30", "acc_teste": 0.9930898321816387, "seg_ajuste": 30.220991116999357, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_wildcat_748|30", "acc_teste": 0.7317073170731707, "seg_ajuste": 25.52665375000288, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:18:10,247:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|appendicitis_test_edsa_45613|30", "acc_teste": 0.6923076923076923, "seg_ajuste": 28.1801429570005, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-female-bladder_949|30", "acc_teste": 0.8714285714285714, "seg_ajuste": 27.375554071997612, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-female-lung_950|30", "acc_teste": 0.9928571428571429, "seg_ajuste": 26.593185178997373, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-male-bladder_947|30", "acc_teste": 0.9857142857142858, "seg_ajuste": 28.494735567001044, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-male-lung_951|30", "acc_teste": 1.0, "seg_ajuste": 28.29478184099935, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoPrice_756|30", "acc_teste": 0.95, "seg_ajuste": 27.161658135002654, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au1-1000_1547|30", "acc_teste": 0.728, "seg_ajuste": 27.826439075000962, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au6-1000_1555|30", "acc_teste": 0.256, "seg_ajuste": 28.296092536998913, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au6-400_1551|30", "acc_teste": 0.3333333333333333, "seg_ajuste": 28.645639005000703, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au6-750_1549|30", "acc_teste": 0.23118279569892472, "seg_ajuste": 28.920881640002335, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au7-1100_1552|30", "acc_teste": 0.45454545454545453, "seg_ajuste": 29.114963302999968, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au7-500_1554|30", "acc_teste": 0.464, "seg_ajuste": 27.070101679997606, "politica": "RF_None_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au7-700_1553|30", "acc_teste": 0.5257142857142857, "seg_ajuste": 28.157016449000366, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:25:40,152:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:25:47,881:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:25:49,973:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|backache_463|30", "acc_teste": 0.8666666666666667, "seg_ajuste": 27.00044610199984, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|badges2_1121|30", "acc_teste": 1.0, "seg_ajuste": 28.968668281002465, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|balance-scale_11|30", "acc_teste": 1.0, "seg_ajuste": 27.647985379000602, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|biomed_481|30", "acc_teste": 0.8490566037735849, "seg_ajuste": 27.985330216000875, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|blogger_1463|30", "acc_teste": 0.76, "seg_ajuste": 29.47080234999885, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:28:08,550:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:28:11,045:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:28:13,196:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:28:15,360:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:28:17,753:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|blood-transfusion-service-center_1464|30", "acc_teste": 0.8172043010752689, "seg_ajuste": 26.233684058999643, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|bodyfat_778|30", "acc_teste": 1.0, "seg_ajuste": 28.26273972799754, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|boston_853|30", "acc_teste": 0.8492063492063492, "seg_ajuste": 29.34684886300238, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|breast-w_15|30", "acc_teste": 0.9712643678160919, "seg_ajuste": 28.02397009899869, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:30:12,215:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:30:15,733:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|breastTumor_844|30", "acc_teste": 0.6666666666666666, "seg_ajuste": 28.016548265000893, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|bridges_327|30", "acc_teste": 0.7692307692307693, "seg_ajuste": 27.938997077999375, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:31:20,408:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:31:25,286:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:31:31,507:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:31:34,587:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|bwin_amlb_45717|30", "acc_teste": 0.6666666666666666, "seg_ajuste": 29.868146888999036, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census2_909|30", "acc_teste": 0.49, "seg_ajuste": 29.238464677000593, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census3_908|30", "acc_teste": 0.43, "seg_ajuste": 27.616575082000054, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:32:46,351:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:32:50,616:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|chscase_census4_907|30", "acc_teste": 0.52, "seg_ajuste": 27.50968776800073, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census5_906|30", "acc_teste": 0.49, "seg_ajuste": 27.433012367997435, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census6_900|30", "acc_teste": 0.45, "seg_ajuste": 27.131715588002407, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_whale_939|30", "acc_teste": 1.0, "seg_ajuste": 31.305876039001305, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c0_1000_50_904|30", "acc_teste": 0.908, "seg_ajuste": 30.24212317400088, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c0_500_50_888|30", "acc_teste": 0.856, "seg_ajuste": 27.881605083999602, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c1_1000_50_837|30", "acc_teste": 0.936, "seg_ajuste": 28.163670219997584, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c1_500_50_766|30", "acc_teste": 0.8650793650793651, "seg_ajuste": 28.1851717669997, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c2_1000_50_866|30", "acc_teste": 0.928, "seg_ajuste": 29.280249735002144, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c2_500_50_920|30", "acc_teste": 0.88, "seg_ajuste": 30.211747315002867, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c3_500_50_937|30", "acc_teste": 0.9112903225806451, "seg_ajuste": 29.12815705399771, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c4_1000_50_797|30", "acc_teste": 0.892, "seg_ajuste": 28.929777273999207, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c4_500_50_805|30", "acc_teste": 0.88, "seg_ajuste": 28.391547919000004, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fruitfly_714|30", "acc_teste": 0.5806451612903226, "seg_ajuste": 28.80027692600197, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|glass_1005|30", "acc_teste": 0.7735849056603774, "seg_ajuste": 27.78437508299976, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|mc2_1054|30", "acc_teste": 0.725, "seg_ajuste": 28.090993697001977, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|parkinsons_1488|30", "acc_teste": 0.9183673469387755, "seg_ajuste": 27.103199377001147, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|pm10_750|30", "acc_teste": 0.6190476190476191, "seg_ajuste": 30.32364138200137, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|qualitative-bankruptcy_1495|30", "acc_teste": 1.0, "seg_ajuste": 32.06958069200118, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|rmftsa_ladata_717|30", "acc_teste": 0.921875, "seg_ajuste": 28.053598692000378, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|robot-failures-lp4_1519|30", "acc_teste": 0.9310344827586207, "seg_ajuste": 30.765672850000556, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|robot-failures-lp5_1520|30", "acc_teste": 0.725, "seg_ajuste": 26.797880275000352, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|sa-heart_1498|30", "acc_teste": 0.6637931034482759, "seg_ajuste": 27.523847707998357, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|satimage_182|30", "acc_teste": 0.9049520766773163, "seg_ajuste": 27.09825882000223, "politica": "RF_None_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|schizo_466|30", "acc_teste": 0.8588235294117647, "seg_ajuste": 26.94924430500032, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|seeds_1499|30", "acc_teste": 0.8888888888888888, "seg_ajuste": 29.24309108899979, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|sensory_826|30", "acc_teste": 0.6458333333333334, "seg_ajuste": 29.724296569002036, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|servo_747|30", "acc_teste": 0.9047619047619048, "seg_ajuste": 30.180432166001992, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|socmob_934|30", "acc_teste": 0.9411764705882353, "seg_ajuste": 26.991600866000226, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|solar-flare_40687|30", "acc_teste": 0.6753731343283582, "seg_ajuste": 29.27736627899867, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|steel-plates-fault_40982|30", "acc_teste": 0.8045267489711934, "seg_ajuste": 30.55626890699932, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|stock_841|30", "acc_teste": 0.9495798319327731, "seg_ajuste": 29.541511793002428, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|strikes_770|30", "acc_teste": 0.9936305732484076, "seg_ajuste": 28.196375391999027, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|students_scores_43097|30", "acc_teste": 0.88, "seg_ajuste": 28.987425263003388, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|tae_48|30", "acc_teste": 0.6486486486486487, "seg_ajuste": 28.851389925999683, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|teachingAssistant_1115|30", "acc_teste": 0.8108108108108109, "seg_ajuste": 28.68917763599893, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|tokyo1_40705|30", "acc_teste": 0.9330543933054394, "seg_ajuste": 28.170284092000657, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|veteran_719|30", "acc_teste": 0.7142857142857143, "seg_ajuste": 27.206017322998377, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|visualizing_galaxy_925|30", "acc_teste": 0.9753086419753086, "seg_ajuste": 26.974047916002746, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|vote_56|30", "acc_teste": 0.9541284403669725, "seg_ajuste": 28.35258752899972, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|wilt_40983|30", "acc_teste": 0.9867659222497932, "seg_ajuste": 27.082298119999905, "politica": "RF_SH-eta4-i_holdout_iterative_es_if", "erro": null}
+{"chave": "askl2|wisconsin_753|30", "acc_teste": 0.6875, "seg_ajuste": 26.14030198600085, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|xd6_40693|30", "acc_teste": 1.0, "seg_ajuste": 27.4854953819995, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|DiabeticMellitus_41430|60", "acc_teste": 0.9859154929577465, "seg_ajuste": 58.410574520999944, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:56:26,643:Client-EnsembleBuilder] No runs were available to build an ensemble from
+{"chave": "askl2|Engine1_4340|60", "acc_teste": 0.9473684210526315, "seg_ajuste": 56.56524350300242, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|German-Credit-Risk-with-Target_46116|60", "acc_teste": 0.66, "seg_ajuste": 58.659131496002374, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:58:37,508:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:58:43,336:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:58:49,186:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:58:55,895:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:59:01,373:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:59:06,693:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:59:12,287:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:59:16,423:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:59:21,607:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|KnuggetChase3_1448|60", "acc_teste": 0.8163265306122449, "seg_ajuste": 57.93488017400159, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 02:59:35,626:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:59:41,380:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:59:49,472:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:59:54,905:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 02:59:59,568:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:00:05,365:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|KungChi3_1441|60", "acc_teste": 0.8709677419354839, "seg_ajuste": 57.17600367200066, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|LED-display-domain-7digit_40496|60", "acc_teste": 0.7016129032258065, "seg_ajuste": 58.65870781400008, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Loan-Predication_43595|60", "acc_teste": 0.7792207792207793, "seg_ajuste": 57.96976898000139, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Mammographic-Mass-Data-Set_45557|60", "acc_teste": 0.7958333333333333, "seg_ajuste": 57.14821517299788, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:04:11,659:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:04:18,239:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:04:23,775:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:04:30,451:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:04:35,479:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:04:40,389:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:04:45,665:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:04:50,183:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:04:55,318:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|MeanWhile1_1449|60", "acc_teste": 0.8888888888888888, "seg_ajuste": 57.39692222400481, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:05:11,753:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:05:17,438:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:05:22,489:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:05:27,893:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:05:33,756:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:05:38,231:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:05:42,906:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:05:47,617:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:05:54,840:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|MegaWatt1_1442|60", "acc_teste": 0.8888888888888888, "seg_ajuste": 57.71853215199371, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:06:10,298:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|MindCave2_1450|60", "acc_teste": 0.7096774193548387, "seg_ajuste": 57.08736964499985, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:07:11,344:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:07:18,213:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:07:24,310:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:07:30,322:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:07:36,308:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:07:41,985:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PieChart1_1451|60", "acc_teste": 0.9261363636363636, "seg_ajuste": 57.24609857100586, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:08:12,204:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:08:17,738:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:08:24,216:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:08:29,863:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:08:35,427:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:08:41,072:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:08:46,651:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:08:51,100:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:08:57,145:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PieChart2_1452|60", "acc_teste": 0.978494623655914, "seg_ajuste": 59.993571715000144, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:09:10,141:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:13,986:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:17,745:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:21,443:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:24,647:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:29,320:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:35,924:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:41,339:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:46,570:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:52,116:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:09:55,289:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PieChart3_1453|60", "acc_teste": 0.8740740740740741, "seg_ajuste": 57.121587939000165, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:10:10,638:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:10:16,711:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:10:22,990:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:10:29,123:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:10:36,183:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:10:42,168:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PizzaCutter1_1443|60", "acc_teste": 0.9393939393939394, "seg_ajuste": 57.323360697999306, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:11:08,286:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:11,673:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:15,541:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:19,571:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:23,046:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:26,411:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:32,496:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:36,024:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:40,853:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:44,382:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:47,036:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:11:51,619:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PizzaCutter3_1444|60", "acc_teste": 0.8773946360153256, "seg_ajuste": 55.039346337005554, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:12:05,316:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:12:07,626:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:12:16,270:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:12:21,346:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:12:26,378:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:12:31,721:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:12:38,311:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:12:41,139:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:12:51,229:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PopularKids_1100|60", "acc_teste": 0.5210084033613446, "seg_ajuste": 58.59947807400022, "politica": "RF_None_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|SPECT_336|60", "acc_teste": 0.8059701492537313, "seg_ajuste": 57.94861343500088, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Sick_numeric_41946|60", "acc_teste": 0.9840933191940615, "seg_ajuste": 57.835623287995986, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Smartphone-Based_Recognition_of_Human_Activities_4153|60", "acc_teste": 1.0, "seg_ajuste": 56.51054182899679, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:16:47,804:Client-EnsembleBuilder] No runs were available to build an ensemble from
+{"chave": "askl2|abalone_183|60", "acc_teste": 0.2483221476510067, "seg_ajuste": 57.709415112003626, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|algerian_forest_fires_46279|60", "acc_teste": 0.9333333333333333, "seg_ajuste": 59.109988260002865, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_authorship_458|60", "acc_teste": 0.9952380952380953, "seg_ajuste": 58.39492574699398, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_broadwaymult_452|60", "acc_teste": 0.45714285714285713, "seg_ajuste": 56.24441981400014, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_creditscore_461|60", "acc_teste": 1.0, "seg_ajuste": 58.198552971000026, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:22:26,255:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:29,409:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:32,039:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:34,367:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:36,737:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:39,992:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:45,041:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:48,476:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:51,275:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:53,898:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:56,404:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:22:59,055:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:01,571:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:04,524:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:07,248:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:09,769:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:12,880:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|analcatdata_dmft_1014|60", "acc_teste": 0.8040201005025126, "seg_ajuste": 57.40938558399648, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:23:25,814:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:28,548:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:31,130:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:33,888:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:36,654:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:39,003:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:41,397:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:44,054:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:47,110:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:49,665:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:53,086:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:55,600:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:23:57,955:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:24:00,609:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:24:03,248:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:24:05,975:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:24:10,070:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:24:12,175:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|analcatdata_draft_984|60", "acc_teste": 0.9130434782608695, "seg_ajuste": 57.197262417001184, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_germangss_1025|60", "acc_teste": 0.92, "seg_ajuste": 56.85972541999945, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_gsssexsurvey_852|60", "acc_teste": 0.75, "seg_ajuste": 58.45685836899793, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_halloffame_966|60", "acc_teste": 0.9522388059701492, "seg_ajuste": 57.12743007699464, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_lawsuit_450|60", "acc_teste": 0.9848484848484849, "seg_ajuste": 57.03689257399674, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:28:39,890:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:28:45,348:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:28:51,505:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:28:56,692:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:29:02,288:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:29:10,761:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:29:17,473:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:29:21,620:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:29:24,708:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|analcatdata_marketing_986|60", "acc_teste": 0.6813186813186813, "seg_ajuste": 57.87962561699533, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_reviewer_1008|60", "acc_teste": 0.5789473684210527, "seg_ajuste": 59.031042974005686, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_supreme_728|60", "acc_teste": 0.9930898321816387, "seg_ajuste": 58.12958025300031, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_wildcat_748|60", "acc_teste": 0.7073170731707317, "seg_ajuste": 57.34078841200244, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:32:54,288:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|appendicitis_test_edsa_45613|60", "acc_teste": 0.8076923076923077, "seg_ajuste": 58.072603394997714, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-female-bladder_949|60", "acc_teste": 0.8857142857142857, "seg_ajuste": 57.43733874100144, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-female-lung_950|60", "acc_teste": 0.9928571428571429, "seg_ajuste": 57.58288862900372, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-male-bladder_947|60", "acc_teste": 0.9857142857142858, "seg_ajuste": 58.321150133997435, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-male-lung_951|60", "acc_teste": 1.0, "seg_ajuste": 58.85358541099413, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoPrice_756|60", "acc_teste": 0.95, "seg_ajuste": 62.74880361100077, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au1-1000_1547|60", "acc_teste": 0.772, "seg_ajuste": 56.95600866500172, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au6-1000_1555|60", "acc_teste": 0.252, "seg_ajuste": 60.35757877699507, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au6-400_1551|60", "acc_teste": 0.3838383838383838, "seg_ajuste": 58.63040985599946, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au6-750_1549|60", "acc_teste": 0.23655913978494625, "seg_ajuste": 56.1066717950016, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au7-1100_1552|60", "acc_teste": 0.4581818181818182, "seg_ajuste": 57.25095979899925, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au7-500_1554|60", "acc_teste": 0.456, "seg_ajuste": 61.25915759799682, "politica": "RF_None_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au7-700_1553|60", "acc_teste": 0.5485714285714286, "seg_ajuste": 59.04643256399868, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:48:17,756:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:48:25,807:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:48:31,902:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:48:37,681:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:48:43,164:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:48:49,438:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:48:54,924:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:48:59,341:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|backache_463|60", "acc_teste": 0.8666666666666667, "seg_ajuste": 55.85369903100218, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|badges2_1121|60", "acc_teste": 1.0, "seg_ajuste": 59.3577759050022, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|balance-scale_11|60", "acc_teste": 0.9935897435897436, "seg_ajuste": 59.30205343700072, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|biomed_481|60", "acc_teste": 0.8490566037735849, "seg_ajuste": 58.71209002700198, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|blogger_1463|60", "acc_teste": 0.84, "seg_ajuste": 57.65459433200158, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:53:22,511:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:53:26,982:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:53:29,383:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:53:32,166:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:53:34,750:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|blood-transfusion-service-center_1464|60", "acc_teste": 0.8172043010752689, "seg_ajuste": 57.28040180700191, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|bodyfat_778|60", "acc_teste": 1.0, "seg_ajuste": 58.246422942997015, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|boston_853|60", "acc_teste": 0.8492063492063492, "seg_ajuste": 57.21866751500056, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|breast-w_15|60", "acc_teste": 0.9712643678160919, "seg_ajuste": 58.26442185199994, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 03:57:32,353:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 03:57:36,248:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|breastTumor_844|60", "acc_teste": 0.6666666666666666, "seg_ajuste": 58.36744515600003, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|bridges_327|60", "acc_teste": 0.8076923076923077, "seg_ajuste": 58.186119193000195, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 04:00:57,893:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:01:03,319:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:01:08,660:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:01:15,155:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:01:20,636:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:01:26,174:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:01:32,080:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:01:36,857:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:01:40,995:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|bwin_amlb_45717|60", "acc_teste": 0.6666666666666666, "seg_ajuste": 57.713226138999744, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census2_909|60", "acc_teste": 0.52, "seg_ajuste": 57.32560801199725, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census3_908|60", "acc_teste": 0.42, "seg_ajuste": 58.87675713800127, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 04:03:57,384:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:04:02,410:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|chscase_census4_907|60", "acc_teste": 0.56, "seg_ajuste": 56.4980906530036, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census5_906|60", "acc_teste": 0.47, "seg_ajuste": 57.45868357200379, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census6_900|60", "acc_teste": 0.59, "seg_ajuste": 59.18178118099604, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_whale_939|60", "acc_teste": 1.0, "seg_ajuste": 59.99256721499842, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c0_1000_50_904|60", "acc_teste": 0.896, "seg_ajuste": 56.75609883099969, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c0_500_50_888|60", "acc_teste": 0.864, "seg_ajuste": 57.8047647400017, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c1_1000_50_837|60", "acc_teste": 0.94, "seg_ajuste": 57.877416815004835, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c1_500_50_766|60", "acc_teste": 0.873015873015873, "seg_ajuste": 57.25097064100555, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c2_1000_50_866|60", "acc_teste": 0.932, "seg_ajuste": 57.920116116001736, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c2_500_50_920|60", "acc_teste": 0.88, "seg_ajuste": 59.868346647999715, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c3_500_50_937|60", "acc_teste": 0.9112903225806451, "seg_ajuste": 57.63142131600034, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c4_1000_50_797|60", "acc_teste": 0.884, "seg_ajuste": 58.07065515100112, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c4_500_50_805|60", "acc_teste": 0.88, "seg_ajuste": 59.98120672499499, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fruitfly_714|60", "acc_teste": 0.6129032258064516, "seg_ajuste": 56.657990477993735, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|glass_1005|60", "acc_teste": 0.8113207547169812, "seg_ajuste": 57.419237018002605, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|mc2_1054|60", "acc_teste": 0.7, "seg_ajuste": 58.90749604499433, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|parkinsons_1488|60", "acc_teste": 0.9183673469387755, "seg_ajuste": 58.16527989300084, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|pm10_750|60", "acc_teste": 0.5952380952380952, "seg_ajuste": 56.12631844000134, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|qualitative-bankruptcy_1495|60", "acc_teste": 1.0, "seg_ajuste": 58.40878370599967, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|rmftsa_ladata_717|60", "acc_teste": 0.921875, "seg_ajuste": 72.57320775699918, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|robot-failures-lp4_1519|60", "acc_teste": 0.9655172413793104, "seg_ajuste": 57.3489624319991, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|robot-failures-lp5_1520|60", "acc_teste": 0.75, "seg_ajuste": 56.42902217200026, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|sa-heart_1498|60", "acc_teste": 0.6551724137931034, "seg_ajuste": 62.822374470000796, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|satimage_182|60", "acc_teste": 0.9153354632587859, "seg_ajuste": 57.186375163000776, "politica": "RF_None_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|schizo_466|60", "acc_teste": 0.8588235294117647, "seg_ajuste": 57.310983521994785, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|seeds_1499|60", "acc_teste": 0.8888888888888888, "seg_ajuste": 59.22668384500139, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|sensory_826|60", "acc_teste": 0.6319444444444444, "seg_ajuste": 59.09386111800268, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|servo_747|60", "acc_teste": 0.9047619047619048, "seg_ajuste": 57.793115688997204, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|socmob_934|60", "acc_teste": 0.9411764705882353, "seg_ajuste": 58.37950803399872, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|solar-flare_40687|60", "acc_teste": 0.7201492537313433, "seg_ajuste": 59.0090118290027, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|steel-plates-fault_40982|60", "acc_teste": 0.8004115226337448, "seg_ajuste": 60.39001259899669, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|stock_841|60", "acc_teste": 0.9621848739495799, "seg_ajuste": 57.74533455899655, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|strikes_770|60", "acc_teste": 0.9936305732484076, "seg_ajuste": 57.23545146800461, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|students_scores_43097|60", "acc_teste": 0.888, "seg_ajuste": 56.967849524000485, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|tae_48|60", "acc_teste": 0.6216216216216216, "seg_ajuste": 57.428085781000846, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|teachingAssistant_1115|60", "acc_teste": 0.918918918918919, "seg_ajuste": 58.66675022600248, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|tokyo1_40705|60", "acc_teste": 0.9288702928870293, "seg_ajuste": 57.24970733999362, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|veteran_719|60", "acc_teste": 0.7428571428571429, "seg_ajuste": 57.96698138100328, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|visualizing_galaxy_925|60", "acc_teste": 0.9753086419753086, "seg_ajuste": 58.98784933600109, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|vote_56|60", "acc_teste": 0.944954128440367, "seg_ajuste": 59.67499116500403, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|wilt_40983|60", "acc_teste": 0.9900744416873449, "seg_ajuste": 59.43337170599989, "politica": "RF_SH-eta4-i_holdout_iterative_es_if", "erro": null}
+{"chave": "askl2|wisconsin_753|60", "acc_teste": 0.6875, "seg_ajuste": 59.31071478100057, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|xd6_40693|60", "acc_teste": 1.0, "seg_ajuste": 58.77244183699804, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|DiabeticMellitus_41430|120", "acc_teste": 1.0, "seg_ajuste": 117.41074336100428, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 04:53:36,242:Client-EnsembleBuilder] No runs were available to build an ensemble from
+{"chave": "askl2|Engine1_4340|120", "acc_teste": 0.968421052631579, "seg_ajuste": 120.25969099000213, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|German-Credit-Risk-with-Target_46116|120", "acc_teste": 0.66, "seg_ajuste": 116.9044552589985, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 04:58:09,872:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:58:15,588:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:58:22,603:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:58:31,903:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:58:39,483:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:58:48,327:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:58:56,576:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:59:04,694:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:59:16,428:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:59:24,889:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:59:33,704:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:59:42,008:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:59:51,322:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 04:59:53,628:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|KnuggetChase3_1448|120", "acc_teste": 0.8163265306122449, "seg_ajuste": 124.2411388410037, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:00:14,332:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:00:22,994:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:00:31,615:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:00:41,437:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:00:51,336:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:01:00,385:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|KungChi3_1441|120", "acc_teste": 0.8709677419354839, "seg_ajuste": 115.4137023239964, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|LED-display-domain-7digit_40496|120", "acc_teste": 0.7016129032258065, "seg_ajuste": 118.50092817199766, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Loan-Predication_43595|120", "acc_teste": 0.7987012987012987, "seg_ajuste": 117.72599665999587, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Mammographic-Mass-Data-Set_45557|120", "acc_teste": 0.7916666666666666, "seg_ajuste": 113.36028958699899, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:09:21,314:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:09:27,013:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:09:34,595:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:09:40,711:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:09:46,546:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:09:52,789:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:09:58,871:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:10:03,820:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:10:13,980:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:10:19,565:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:10:26,158:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:10:31,643:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:10:39,546:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:10:44,640:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|MeanWhile1_1449|120", "acc_teste": 0.8888888888888888, "seg_ajuste": 117.76779524699668, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:11:20,513:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:11:27,752:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:11:34,782:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:11:42,099:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:11:49,627:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:11:56,175:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:12:03,038:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:12:09,136:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:12:19,454:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:12:25,968:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:12:32,378:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:12:38,106:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:12:45,703:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:12:52,169:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|MegaWatt1_1442|120", "acc_teste": 0.8888888888888888, "seg_ajuste": 115.36981173599634, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:13:23,029:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|MindCave2_1450|120", "acc_teste": 0.7096774193548387, "seg_ajuste": 118.09033789000387, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:15:27,940:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:15:34,408:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:15:42,223:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:15:48,299:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:15:54,696:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:15:59,942:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PieChart1_1451|120", "acc_teste": 0.9261363636363636, "seg_ajuste": 117.73343477999879, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:17:33,723:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:17:41,320:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:17:47,148:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:17:54,356:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:01,423:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:07,332:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:13,056:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:18,726:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:25,677:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:31,017:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:37,050:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:42,009:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:47,796:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:18:52,809:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:02,595:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:08,284:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:13,432:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PieChart2_1452|120", "acc_teste": 0.978494623655914, "seg_ajuste": 116.20803286400042, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:19:26,880:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:31,560:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:35,365:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:39,265:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:42,958:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:46,208:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:51,862:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:19:55,354:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:20:00,471:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:20:05,424:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:20:08,419:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:20:12,267:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:20:16,053:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PieChart3_1453|120", "acc_teste": 0.8555555555555555, "seg_ajuste": 114.74879407099797, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:21:27,575:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:21:33,401:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:21:38,839:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:21:46,135:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:21:52,189:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:21:58,061:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PizzaCutter1_1443|120", "acc_teste": 0.9272727272727272, "seg_ajuste": 115.89923540699965, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:23:23,792:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:23:27,589:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:23:31,643:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:23:35,409:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:23:40,930:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:23:44,668:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:23:50,638:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:23:54,138:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:23:58,081:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:02,084:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:05,355:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:08,933:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:13,746:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:19,249:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:25,315:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:29,530:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:34,369:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:38,774:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:44,947:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:48,622:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:52,590:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:56,318:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:24:59,729:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:25:05,038:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:25:09,332:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PizzaCutter3_1444|120", "acc_teste": 0.8773946360153256, "seg_ajuste": 116.17757057300332, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:25:28,740:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:25:31,416:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:25:40,270:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:25:45,104:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:25:50,954:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:25:59,511:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:26:12,735:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:26:17,088:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:26:34,733:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:26:45,229:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:26:53,434:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:26:57,882:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:27:00,981:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:27:04,320:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:27:08,178:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:27:11,062:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|PopularKids_1100|120", "acc_teste": 0.5210084033613446, "seg_ajuste": 119.30552885199722, "politica": "RF_None_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|SPECT_336|120", "acc_teste": 0.8208955223880597, "seg_ajuste": 116.43842192100419, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Sick_numeric_41946|120", "acc_teste": 0.9819724284199364, "seg_ajuste": 118.04591191600048, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|Smartphone-Based_Recognition_of_Human_Activities_4153|120", "acc_teste": 0.9791666666666666, "seg_ajuste": 119.59011866399669, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:35:23,503:Client-EnsembleBuilder] No runs were available to build an ensemble from
+{"chave": "askl2|abalone_183|120", "acc_teste": 0.2713326941514861, "seg_ajuste": 116.97073178100254, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|algerian_forest_fires_46279|120", "acc_teste": 0.9333333333333333, "seg_ajuste": 120.64969736900093, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_authorship_458|120", "acc_teste": 0.9904761904761905, "seg_ajuste": 119.55858607800474, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_broadwaymult_452|120", "acc_teste": 0.44285714285714284, "seg_ajuste": 117.57405984799698, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_creditscore_461|120", "acc_teste": 1.0, "seg_ajuste": 118.81011880399456, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:47:17,210:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:19,792:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:23,621:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:26,268:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:28,859:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:31,848:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:34,505:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:36,817:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:39,588:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:43,239:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:46,291:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:49,035:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:51,665:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:54,605:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:47:57,801:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:00,392:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:06,264:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:20,974:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:23,855:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:26,305:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:29,709:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:32,495:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:35,692:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:38,548:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:41,700:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:44,137:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:46,609:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:49,009:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:52,500:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:55,756:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:48:58,328:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:00,994:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:04,028:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|analcatdata_dmft_1014|120", "acc_teste": 0.8040201005025126, "seg_ajuste": 115.95483393799805, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:49:18,566:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:21,128:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:24,177:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:26,757:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:29,116:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:31,665:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:34,331:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:37,504:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:40,056:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:42,448:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:44,657:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:48,580:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:51,921:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:55,269:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:49:58,264:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:00,953:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:05,360:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:12,728:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:15,435:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:17,994:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:20,413:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:22,841:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:25,776:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:29,352:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:33,110:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:36,781:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:40,497:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:45,102:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:49,220:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:53,254:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:50:57,853:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:51:01,507:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:51:05,690:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|analcatdata_draft_984|120", "acc_teste": 0.9130434782608695, "seg_ajuste": 118.7679329149978, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_germangss_1025|120", "acc_teste": 0.94, "seg_ajuste": 117.28275963499618, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_gsssexsurvey_852|120", "acc_teste": 0.75, "seg_ajuste": 115.1199218230031, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_halloffame_966|120", "acc_teste": 0.9522388059701492, "seg_ajuste": 118.6000971839967, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_lawsuit_450|120", "acc_teste": 0.9545454545454546, "seg_ajuste": 115.61978677300067, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 05:59:26,737:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:59:32,088:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:59:38,652:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:59:44,652:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:59:49,896:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 05:59:55,499:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:01,340:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:06,723:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:15,733:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:21,357:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:26,833:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:31,807:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:37,323:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:42,910:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:52,082:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:00:57,509:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:01:03,795:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:01:09,949:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|analcatdata_marketing_986|120", "acc_teste": 0.6813186813186813, "seg_ajuste": 115.86399765699753, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_reviewer_1008|120", "acc_teste": 0.5789473684210527, "seg_ajuste": 116.95556193100492, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_supreme_728|120", "acc_teste": 0.9940769990128332, "seg_ajuste": 116.85785791100352, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|analcatdata_wildcat_748|120", "acc_teste": 0.7073170731707317, "seg_ajuste": 116.18992680299561, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 06:07:56,074:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|appendicitis_test_edsa_45613|120", "acc_teste": 0.8461538461538461, "seg_ajuste": 116.56597861800401, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-female-bladder_949|120", "acc_teste": 0.8857142857142857, "seg_ajuste": 115.68566729300073, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-female-lung_950|120", "acc_teste": 0.9928571428571429, "seg_ajuste": 116.4896218740032, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-male-bladder_947|120", "acc_teste": 0.9857142857142858, "seg_ajuste": 117.44502261099842, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|arsenic-male-lung_951|120", "acc_teste": 1.0, "seg_ajuste": 118.63357518400153, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoPrice_756|120", "acc_teste": 0.975, "seg_ajuste": 118.79051181400428, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au1-1000_1547|120", "acc_teste": 0.796, "seg_ajuste": 120.01134813299723, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au6-1000_1555|120", "acc_teste": 0.284, "seg_ajuste": 115.33952015200339, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au6-400_1551|120", "acc_teste": 0.37373737373737376, "seg_ajuste": 116.30612177500007, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au6-750_1549|120", "acc_teste": 0.25806451612903225, "seg_ajuste": 119.15343897900311, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au7-1100_1552|120", "acc_teste": 0.4690909090909091, "seg_ajuste": 117.07749995199993, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au7-500_1554|120", "acc_teste": 0.408, "seg_ajuste": 116.94348412800173, "politica": "RF_None_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|autoUniv-au7-700_1553|120", "acc_teste": 0.5371428571428571, "seg_ajuste": 116.05306888799532, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 06:37:30,003:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:37:35,608:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:37:41,001:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:37:46,510:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:37:51,804:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:37:59,261:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:05,362:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:10,400:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:18,018:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:23,525:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:31,046:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:36,545:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:42,234:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:46,375:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:53,116:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:38:59,308:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:39:07,678:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:39:12,034:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|backache_463|120", "acc_teste": 0.8666666666666667, "seg_ajuste": 115.2922572009993, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|badges2_1121|120", "acc_teste": 1.0, "seg_ajuste": 118.44855745700625, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|balance-scale_11|120", "acc_teste": 0.9935897435897436, "seg_ajuste": 116.12537855299888, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|biomed_481|120", "acc_teste": 0.8679245283018868, "seg_ajuste": 116.56868583800679, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|blogger_1463|120", "acc_teste": 0.84, "seg_ajuste": 116.16857832999813, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 06:48:02,021:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:48:04,965:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:48:07,597:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:48:10,351:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:48:13,814:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|blood-transfusion-service-center_1464|120", "acc_teste": 0.8010752688172043, "seg_ajuste": 115.39581182899565, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|bodyfat_778|120", "acc_teste": 1.0, "seg_ajuste": 119.67876411200268, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|boston_853|120", "acc_teste": 0.8412698412698413, "seg_ajuste": 117.39759118399525, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|breast-w_15|120", "acc_teste": 0.9712643678160919, "seg_ajuste": 115.52136742500443, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 06:56:29,136:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 06:56:32,830:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|breastTumor_844|120", "acc_teste": 0.6527777777777778, "seg_ajuste": 116.37776896299329, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|bridges_327|120", "acc_teste": 0.6923076923076923, "seg_ajuste": 115.27568318600242, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 07:00:44,567:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:00:51,113:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:00:56,573:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:02,187:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:08,029:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:14,684:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:21,586:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:26,438:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:32,664:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:38,405:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:43,719:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:48,731:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:01:55,956:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:02:00,692:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:02:06,787:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:02:12,000:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:02:21,184:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:02:28,459:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|bwin_amlb_45717|120", "acc_teste": 0.6666666666666666, "seg_ajuste": 115.16300417599996, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census2_909|120", "acc_teste": 0.52, "seg_ajuste": 117.0012403550063, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census3_908|120", "acc_teste": 0.47, "seg_ajuste": 116.95088419400417, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 07:06:48,709:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 07:06:52,194:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|chscase_census4_907|120", "acc_teste": 0.5, "seg_ajuste": 116.34763435700006, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census5_906|120", "acc_teste": 0.47, "seg_ajuste": 116.77014820999466, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_census6_900|120", "acc_teste": 0.59, "seg_ajuste": 115.164671094004, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|chscase_whale_939|120", "acc_teste": 1.0, "seg_ajuste": 116.23833646399726, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c0_1000_50_904|120", "acc_teste": 0.892, "seg_ajuste": 118.35946193699783, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c0_500_50_888|120", "acc_teste": 0.872, "seg_ajuste": 117.04807073300617, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c1_1000_50_837|120", "acc_teste": 0.936, "seg_ajuste": 116.88545079900359, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c1_500_50_766|120", "acc_teste": 0.8571428571428571, "seg_ajuste": 117.18564799200249, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c2_1000_50_866|120", "acc_teste": 0.924, "seg_ajuste": 115.90969559099904, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c2_500_50_920|120", "acc_teste": 0.888, "seg_ajuste": 115.04289996000443, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c3_500_50_937|120", "acc_teste": 0.9032258064516129, "seg_ajuste": 116.17858484899625, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c4_1000_50_797|120", "acc_teste": 0.9, "seg_ajuste": 117.43624942599854, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fri_c4_500_50_805|120", "acc_teste": 0.856, "seg_ajuste": 117.73055961100181, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|fruitfly_714|120", "acc_teste": 0.6129032258064516, "seg_ajuste": 117.1749995670034, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|glass_1005|120", "acc_teste": 0.7924528301886793, "seg_ajuste": 114.92071702399699, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|mc2_1054|120", "acc_teste": 0.75, "seg_ajuste": 116.69853187999979, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|parkinsons_1488|120", "acc_teste": 0.9183673469387755, "seg_ajuste": 116.78456725100114, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|pm10_750|120", "acc_teste": 0.5952380952380952, "seg_ajuste": 120.35952334399917, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|qualitative-bankruptcy_1495|120", "acc_teste": 1.0, "seg_ajuste": 115.36650160499994, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|rmftsa_ladata_717|120", "acc_teste": 0.9296875, "seg_ajuste": 116.78339716199844, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|robot-failures-lp4_1519|120", "acc_teste": 0.9655172413793104, "seg_ajuste": 116.2573759010047, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|robot-failures-lp5_1520|120", "acc_teste": 0.7, "seg_ajuste": 116.83893265799998, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|sa-heart_1498|120", "acc_teste": 0.6637931034482759, "seg_ajuste": 115.18720482299977, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|satimage_182|120", "acc_teste": 0.9185303514376997, "seg_ajuste": 117.20931293100148, "politica": "RF_None_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|schizo_466|120", "acc_teste": 0.8588235294117647, "seg_ajuste": 116.88690953000332, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|seeds_1499|120", "acc_teste": 0.8888888888888888, "seg_ajuste": 115.15998831199977, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|sensory_826|120", "acc_teste": 0.6319444444444444, "seg_ajuste": 116.76242266599729, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|servo_747|120", "acc_teste": 0.9523809523809523, "seg_ajuste": 120.298508656997, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|socmob_934|120", "acc_teste": 0.9377162629757786, "seg_ajuste": 119.1605789469977, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|solar-flare_40687|120", "acc_teste": 0.7164179104477612, "seg_ajuste": 116.94987035800295, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|steel-plates-fault_40982|120", "acc_teste": 0.8004115226337448, "seg_ajuste": 115.90855741800624, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|stock_841|120", "acc_teste": 0.9621848739495799, "seg_ajuste": 117.53050139900006, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|strikes_770|120", "acc_teste": 0.9936305732484076, "seg_ajuste": 117.73105329200189, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|students_scores_43097|120", "acc_teste": 0.88, "seg_ajuste": 116.38650811299885, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|tae_48|120", "acc_teste": 0.6216216216216216, "seg_ajuste": 114.68799378599942, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|teachingAssistant_1115|120", "acc_teste": 0.9459459459459459, "seg_ajuste": 115.74586313700274, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|tokyo1_40705|120", "acc_teste": 0.9246861924686193, "seg_ajuste": 115.99841244399431, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|veteran_719|120", "acc_teste": 0.7714285714285715, "seg_ajuste": 115.60509684199496, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|visualizing_galaxy_925|120", "acc_teste": 0.9629629629629629, "seg_ajuste": 115.32358724799997, "politica": "RF_SH-eta4-i_3CV_iterative_es_if", "erro": null}
+{"chave": "askl2|vote_56|120", "acc_teste": 0.944954128440367, "seg_ajuste": 117.93033694699989, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|wilt_40983|120", "acc_teste": 0.9909015715467329, "seg_ajuste": 117.99738313900161, "politica": "RF_SH-eta4-i_holdout_iterative_es_if", "erro": null}
+{"chave": "askl2|wisconsin_753|120", "acc_teste": 0.6666666666666666, "seg_ajuste": 114.62709118699422, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|xd6_40693|120", "acc_teste": 1.0, "seg_ajuste": 117.79259777500556, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}

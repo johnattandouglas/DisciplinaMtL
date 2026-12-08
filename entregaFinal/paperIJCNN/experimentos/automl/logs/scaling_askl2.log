@@ -1,0 +1,190 @@
+[WARNING] [2026-12-08 08:42:38,000:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 08:42:42,960:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 08:42:47,716:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|D1|30", "acc_teste": 0.49333333333333335, "seg_ajuste": 28.013502813999366, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D2|30", "acc_teste": 0.6491228070175439, "seg_ajuste": 29.138731362996623, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 08:43:42,431:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 08:43:48,287:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 08:43:52,976:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 08:43:57,148:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|D3|30", "acc_teste": 0.4936708860759494, "seg_ajuste": 28.28546542699769, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D4|30", "acc_teste": 0.7763157894736842, "seg_ajuste": 29.28294948000257, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 08:44:43,809:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 08:44:49,492:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|D5|30", "acc_teste": 0.5466666666666666, "seg_ajuste": 27.69916288099921, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D6|30", "acc_teste": 0.9733333333333334, "seg_ajuste": 29.395576871997037, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D7|30", "acc_teste": 0.9102564102564102, "seg_ajuste": 29.13648233999993, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D8|30", "acc_teste": 0.8974358974358975, "seg_ajuste": 30.12533353499748, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D9|30", "acc_teste": 0.9078947368421053, "seg_ajuste": 26.778315363997535, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D10|30", "acc_teste": 0.9342105263157895, "seg_ajuste": 25.559681316000933, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D11|30", "acc_teste": 0.9342105263157895, "seg_ajuste": 27.521511336999538, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D12|30", "acc_teste": 0.9681528662420382, "seg_ajuste": 26.262180385994725, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D13|30", "acc_teste": 0.9647058823529412, "seg_ajuste": 28.606189725993318, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D14|30", "acc_teste": 0.9510869565217391, "seg_ajuste": 26.504980220001016, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D15|30", "acc_teste": 0.9574468085106383, "seg_ajuste": 27.60164020999946, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D16|30", "acc_teste": 0.9578947368421052, "seg_ajuste": 29.485372016002657, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D17|30", "acc_teste": 0.9263803680981595, "seg_ajuste": 27.990424226998584, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D18|30", "acc_teste": 0.9473684210526315, "seg_ajuste": 28.396754180001153, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D19|30", "acc_teste": 0.95, "seg_ajuste": 28.982037506997585, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D20|30", "acc_teste": 0.8289473684210527, "seg_ajuste": 28.402331176999724, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D21|30", "acc_teste": 0.8148148148148148, "seg_ajuste": 26.44862093899428, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D22|30", "acc_teste": 0.6388888888888888, "seg_ajuste": 26.70820447800361, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D23|30", "acc_teste": 0.7532467532467533, "seg_ajuste": 27.682099236000795, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D24|30", "acc_teste": 0.711864406779661, "seg_ajuste": 26.952797455996915, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D25|30", "acc_teste": 0.7068965517241379, "seg_ajuste": 26.814405935998366, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D26|30", "acc_teste": 0.8202247191011236, "seg_ajuste": 30.978035234002164, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 08:55:58,527:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 08:56:04,272:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 08:56:09,528:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 08:56:12,599:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|D27|30", "acc_teste": 0.5263157894736842, "seg_ajuste": 28.9891014179957, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D28|30", "acc_teste": 0.5, "seg_ajuste": 28.34967165099806, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D29|30", "acc_teste": 0.5344827586206896, "seg_ajuste": 28.853730452006857, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D30|30", "acc_teste": 0.6379310344827587, "seg_ajuste": 28.74302060899936, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D31|30", "acc_teste": 0.5947712418300654, "seg_ajuste": 29.788931064998906, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D32|30", "acc_teste": 0.9210526315789473, "seg_ajuste": 27.428270409000106, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D33|30", "acc_teste": 0.8734177215189873, "seg_ajuste": 26.991334676000406, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D34|30", "acc_teste": 0.8026315789473685, "seg_ajuste": 27.754899775995, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D35|30", "acc_teste": 0.8552631578947368, "seg_ajuste": 30.783477274999314, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D36|30", "acc_teste": 0.8051948051948052, "seg_ajuste": 30.104540098000143, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D37|30", "acc_teste": 0.8133333333333334, "seg_ajuste": 28.000283183006104, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D38|30", "acc_teste": 0.9365079365079365, "seg_ajuste": 26.95839977599826, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D39|30", "acc_teste": 0.8765432098765432, "seg_ajuste": 29.787716268998338, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D40|30", "acc_teste": 0.9473684210526315, "seg_ajuste": 29.110391089001496, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D41|30", "acc_teste": 0.956140350877193, "seg_ajuste": 26.61218957100209, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D42|30", "acc_teste": 0.8860759493670886, "seg_ajuste": 31.063218132003385, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D43|30", "acc_teste": 0.9711538461538461, "seg_ajuste": 30.470437093994406, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D44|30", "acc_teste": 0.8947368421052632, "seg_ajuste": 29.845355067001947, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 09:05:29,657:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|D45|30", "acc_teste": 0.9066666666666666, "seg_ajuste": 28.87925488799374, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D46|30", "acc_teste": 0.96, "seg_ajuste": 29.24234010300279, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D47|30", "acc_teste": 0.7068965517241379, "seg_ajuste": 30.289288927000598, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D48|30", "acc_teste": 0.8441558441558441, "seg_ajuste": 28.99264079000568, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 09:07:37,081:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 09:07:41,773:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 09:07:48,080:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 09:07:51,160:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|D49|30", "acc_teste": 0.6896551724137931, "seg_ajuste": 27.45879770600004, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D50|30", "acc_teste": 0.796875, "seg_ajuste": 28.31496454599983, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 09:08:38,077:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 09:08:44,059:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 09:08:49,391:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 09:08:52,559:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|D51|30", "acc_teste": 0.6842105263157895, "seg_ajuste": 27.78068791700207, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D52|30", "acc_teste": 0.8602941176470589, "seg_ajuste": 27.432285104005132, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D53|30", "acc_teste": 0.7377049180327869, "seg_ajuste": 28.662769148002553, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D54|30", "acc_teste": 0.6949152542372882, "seg_ajuste": 26.099013728999125, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D55|30", "acc_teste": 0.8021978021978022, "seg_ajuste": 25.55824801899871, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D56|30", "acc_teste": 0.8980582524271845, "seg_ajuste": 27.340646687000117, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D57|30", "acc_teste": 0.8933333333333333, "seg_ajuste": 30.196229210996535, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D58|30", "acc_teste": 0.9518072289156626, "seg_ajuste": 28.05795646500337, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D59|30", "acc_teste": 0.9210526315789473, "seg_ajuste": 28.14610995000112, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D60|30", "acc_teste": 0.8933333333333333, "seg_ajuste": 28.92908772300143, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D61|30", "acc_teste": 0.9397590361445783, "seg_ajuste": 28.730380960994808, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D62|30", "acc_teste": 0.9340659340659341, "seg_ajuste": 32.61957202400663, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D63|30", "acc_teste": 0.948051948051948, "seg_ajuste": 30.3272650229992, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D64|30", "acc_teste": 0.8736842105263158, "seg_ajuste": 30.145697751002444, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D65|30", "acc_teste": 0.9078947368421053, "seg_ajuste": 32.386578263001866, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D66|30", "acc_teste": 0.8607594936708861, "seg_ajuste": 28.16314795600192, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D67|30", "acc_teste": 0.9148936170212766, "seg_ajuste": 28.415668424000614, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D68|30", "acc_teste": 0.7875, "seg_ajuste": 28.803501670001424, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D69|30", "acc_teste": 0.8666666666666667, "seg_ajuste": 28.56154681299813, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D70|30", "acc_teste": 0.9113924050632911, "seg_ajuste": 30.73711036399618, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D71|30", "acc_teste": 0.8421052631578947, "seg_ajuste": 26.7549789360055, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D72|30", "acc_teste": 0.88, "seg_ajuste": 30.995465214000433, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D73|30", "acc_teste": 0.8305084745762712, "seg_ajuste": 29.559363236003264, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D74|30", "acc_teste": 0.8157894736842105, "seg_ajuste": 27.667216868998366, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D75|30", "acc_teste": 0.9291338582677166, "seg_ajuste": 28.59889607399964, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D76|30", "acc_teste": 0.6493506493506493, "seg_ajuste": 27.29317768100009, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+[WARNING] [2026-12-08 09:22:22,194:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 09:22:28,346:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+[WARNING] [2026-12-08 09:22:35,486:Client-EnsembleBuilder] No models better than random - using Dummy losses!
+	Models besides current dummy model: 0
+	Dummy models: 1
+{"chave": "askl2|D77|30", "acc_teste": 0.7581699346405228, "seg_ajuste": 26.46994675300084, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D78|30", "acc_teste": 0.782051282051282, "seg_ajuste": 28.328044681999017, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D79|30", "acc_teste": 0.84375, "seg_ajuste": 29.6007701540002, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D80|30", "acc_teste": 0.92, "seg_ajuste": 32.385838756999874, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D81|30", "acc_teste": 0.8793103448275862, "seg_ajuste": 28.95588535299612, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D82|30", "acc_teste": 0.7586206896551724, "seg_ajuste": 28.842390630998125, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D83|30", "acc_teste": 0.7823529411764706, "seg_ajuste": 27.276951193998684, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D84|30", "acc_teste": 0.7564102564102564, "seg_ajuste": 28.537824647006346, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D85|30", "acc_teste": 0.8469387755102041, "seg_ajuste": 29.046220573000028, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D86|30", "acc_teste": 0.7682926829268293, "seg_ajuste": 28.3169933340032, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D87|30", "acc_teste": 0.9282700421940928, "seg_ajuste": 30.56337581799744, "politica": "RF_None_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D88|30", "acc_teste": 0.7704918032786885, "seg_ajuste": 30.122140337996825, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D89|30", "acc_teste": 0.78125, "seg_ajuste": 29.642557334998855, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D90|30", "acc_teste": 0.7325581395348837, "seg_ajuste": 26.381007290001435, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D91|30", "acc_teste": 0.9393939393939394, "seg_ajuste": 30.2880766140006, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D92|30", "acc_teste": 0.9518072289156626, "seg_ajuste": 27.506594526996196, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D93|30", "acc_teste": 0.9733333333333334, "seg_ajuste": 29.565025838004658, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D94|30", "acc_teste": 0.9747899159663865, "seg_ajuste": 27.81269701099518, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D95|30", "acc_teste": 0.9868421052631579, "seg_ajuste": 28.075712042002124, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D96|30", "acc_teste": 0.9404761904761905, "seg_ajuste": 28.3828485779959, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D97|30", "acc_teste": 0.9342105263157895, "seg_ajuste": 28.603731058996345, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D98|30", "acc_teste": 0.9191919191919192, "seg_ajuste": 28.946444242996222, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D99|30", "acc_teste": 0.9583333333333334, "seg_ajuste": 29.127615065997816, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D100|30", "acc_teste": 0.9078947368421053, "seg_ajuste": 30.927970707001805, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D101|30", "acc_teste": 0.8695652173913043, "seg_ajuste": 28.971215648001817, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D102|30", "acc_teste": 0.8181818181818182, "seg_ajuste": 28.226874114996463, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D103|30", "acc_teste": 0.88, "seg_ajuste": 30.2669760830031, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D104|30", "acc_teste": 0.9323308270676691, "seg_ajuste": 28.97686773500027, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D105|30", "acc_teste": 0.9294871794871795, "seg_ajuste": 29.14564234000136, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D106|30", "acc_teste": 0.9044585987261147, "seg_ajuste": 29.970148722000886, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D107|30", "acc_teste": 0.8148148148148148, "seg_ajuste": 29.211328534998756, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D108|30", "acc_teste": 0.8933333333333333, "seg_ajuste": 29.110130869004934, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D109|30", "acc_teste": 0.9078947368421053, "seg_ajuste": 27.521299100997567, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D110|30", "acc_teste": 0.8305084745762712, "seg_ajuste": 29.587268259005214, "politica": "RF_SH-eta4-i_5CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D111|30", "acc_teste": 0.88, "seg_ajuste": 28.731566499998735, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D112|30", "acc_teste": 0.896551724137931, "seg_ajuste": 34.26116196500516, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D113|30", "acc_teste": 0.9777777777777777, "seg_ajuste": 29.037993773999915, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D114|30", "acc_teste": 0.7886178861788617, "seg_ajuste": 30.81168782399618, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
+{"chave": "askl2|D115|30", "acc_teste": 0.7866666666666666, "seg_ajuste": 29.7249320789997, "politica": "RF_SH-eta4-i_10CV_iterative_es_if", "erro": null}
