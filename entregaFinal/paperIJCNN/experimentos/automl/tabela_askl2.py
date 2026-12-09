@@ -5,8 +5,8 @@ a random policy), one row per meta-task and budget, and for each group (all data
 the mean difference in accuracy points, the wins/losses of Auto-sklearn 2.0 and the Holm p over the three budgets.
 Main table (second output): one row per comparison and budget, two columns per meta-task with the mean difference on
 all datasets and on those outside the meta-base, bold when its Holm p is below 0.05.
-Cells added on 09/12/2026 (the meta-tasks other than HPO, and the column of the meta-task) go inside the revision
-macro NEW (blue) while the authors review them; set NEW = "" once they have.
+NEW is the revision macro of the paper (r"\bl", blue) for cells the authors have not reviewed yet; the cells added on
+09/12/2026 (the meta-tasks other than HPO, and the column of the meta-task) were reviewed the same day, so NEW = "".
 Usage: python tabela_askl2.py resultados/askl2_resumo_tarefas.csv <overleaf>/tables/automl.tex \
        <overleaf>/tables/automl_main.tex
 """
@@ -20,7 +20,7 @@ PANELS = [("ASKL2 - random portfolio", "Portfolio against a random portfolio", "
           ("ASKL2 - random policy", "Selector against a random policy", "Selector")]
 TASKS = [("hpo", "HPO"), ("tabzilla", r"NN vs.\ GBDT"), ("pipes", "PIPES"), ("scaling", "Meta-Scaler")]
 BUDGETS = (30, 60, 120)
-NEW = r"\bl"   # revision macro (blue); "" once the authors have reviewed the new cells
+NEW = ""   # revision macro (r"\bl", blue) for new cells; "" once the authors have reviewed them
 
 
 def mark(x, new):
