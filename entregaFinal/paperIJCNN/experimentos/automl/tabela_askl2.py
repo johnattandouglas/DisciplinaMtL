@@ -1,11 +1,14 @@
-"""LaTeX table of the Auto-sklearn 2.0 test (supplementary material of the IJCNN paper) from resultados/askl2_resumo.csv,
-written by analisar_askl2.py. One panel per comparison (portfolio against a random portfolio, selector against a random
-policy), one row per budget, and for each group (all datasets, in the meta-base, outside it) the mean difference in
-accuracy points, the wins/losses of Auto-sklearn 2.0 and the Holm p over the three budgets.
-Usage: python tabela_askl2.py resultados/askl2_resumo.csv <overleaf>/tables/automl.tex [<overleaf>/tables/automl_main.tex]
-With the third argument it also writes the compact table of the main text (07/12/2026): one row per comparison and
-budget, the mean difference and the Holm p on all datasets and on those outside the meta-base, cells inside the revision
-macro NEW (red) while the authors review them.
+"""LaTeX tables of the Auto-sklearn 2.0 test of the IJCNN paper for the four classification meta-tasks (HPO, NN vs.
+GBDT, PIPES, Meta-Scaler), from resultados/askl2_resumo_tarefas.csv, written by analisar_askl2.py.
+Supplementary table (first output): one panel per comparison (portfolio against a random portfolio, selector against
+a random policy), one row per meta-task and budget, and for each group (all datasets, in the meta-base, outside it)
+the mean difference in accuracy points, the wins/losses of Auto-sklearn 2.0 and the Holm p over the three budgets.
+Main table (second output): one row per comparison and budget, two columns per meta-task with the mean difference on
+all datasets and on those outside the meta-base, bold when its Holm p is below 0.05.
+Cells added on 09/12/2026 (the meta-tasks other than HPO, and the column of the meta-task) go inside the revision
+macro NEW (blue) while the authors review them; set NEW = "" once they have.
+Usage: python tabela_askl2.py resultados/askl2_resumo_tarefas.csv <overleaf>/tables/automl.tex \
+       <overleaf>/tables/automl_main.tex
 """
 import sys
 
@@ -13,58 +16,66 @@ import pandas as pd
 
 R = pd.read_csv(sys.argv[1])
 GROUPS = ["all", "in meta-base", "outside"]
-PANELS = [("ASKL2 - random portfolio", "Portfolio against a random portfolio"),
-          ("ASKL2 - random policy", "Selector against a random policy")]
+PANELS = [("ASKL2 - random portfolio", "Portfolio against a random portfolio", "Portfolio"),
+          ("ASKL2 - random policy", "Selector against a random policy", "Selector")]
+TASKS = [("hpo", "HPO"), ("tabzilla", r"NN vs.\ GBDT"), ("pipes", "PIPES"), ("scaling", "Meta-Scaler")]
+BUDGETS = (30, 60, 120)
+NEW = r"\bl"   # revision macro (blue); "" once the authors have reviewed the new cells
+
+
+def mark(x, new):
+    return f"{NEW}{{{x}}}" if new and NEW else str(x)
 
 
 def p_fmt(p):
-    return f"{p:.3f}" if p < 0.01 else f"{p:.2f}"
+    return f"{p:.3f}" if 0.001 <= p < 0.01 else ("$<$0.001" if p < 0.001 else f"{p:.2f}")
 
 
-L = [r"\begin{tabular}{lrrrrrrrrr}", r"\toprule"]
-for comp, title in PANELS:
-    x = R[R.comparison == comp].set_index(["budget", "group"])
-    ns = [int(x.loc[(30, g), "n"]) for g in GROUPS]
-    L += [r"\multicolumn{10}{l}{\emph{" + title + r"}} \\",
-          r" & \multicolumn{3}{c}{All ($n=%d$)} & \multicolumn{3}{c}{In the meta-base ($n=%d$)} & "
-          r"\multicolumn{3}{c}{Outside it ($n=%d$)} \\" % tuple(ns),
-          r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}",
-          r"Budget" + r" & Diff. & W/L & Holm $p$" * 3 + r" \\", r"\midrule"]
-    for b in (30, 60, 120):
-        cells = []
-        for g in GROUPS:
-            r = x.loc[(b, g)]
-            d = r.mean_diff_pts if abs(r.mean_diff_pts) >= 0.05 else 0.0   # no "-0.0"
-            cells += [f"${d:+.1f}$" if d else "$0.0$",f"{int(r.wins)}/{int(r.losses)}", p_fmt(r.p_holm)]
-        L.append(f"{b} s & " + " & ".join(cells) + r" \\")
-    L.append(r"\midrule" if comp != PANELS[-1][0] else r"\bottomrule")
-L.append(r"\end{tabular}")
+def diff(r):
+    d = r.mean_diff_pts if abs(r.mean_diff_pts) >= 0.05 else 0.0   # no "-0.0"
+    return f"{d:+.1f}" if d else "0.0"
+
+
+def row(comp, task, b, g):
+    return R[(R.comparison == comp) & (R.tarefa == task) & (R.budget == b) & (R.group == g)].iloc[0]
+
+
+# supplementary table
+L = [r"\begin{tabular}{llrrrrrrrrr}", r"\toprule",
+     r" & & \multicolumn{3}{c}{All} & \multicolumn{3}{c}{In the meta-base} & \multicolumn{3}{c}{Outside it} \\",
+     r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}",
+     mark("Meta-task", True) + r" & Budget" + r" & Diff. & W/L & Holm $p$" * 3 + r" \\"]
+for comp, title, _ in PANELS:
+    L += [r"\midrule", r"\multicolumn{11}{l}{\emph{" + title + r"}} \\"]
+    for task, label in TASKS:
+        new = task != "hpo"
+        for j, b in enumerate(BUDGETS):
+            cells = []
+            for g in GROUPS:
+                r = row(comp, task, b, g)
+                cells += [f"${diff(r)}$", f"{int(r.wins)}/{int(r.losses)}", p_fmt(r.p_holm)]
+            lab = mark(label, True) if j == 0 else ""
+            L.append(f"{lab} & {b} s & " + " & ".join(mark(c, new) for c in cells) + r" \\")
+L += [r"\bottomrule", r"\end{tabular}"]
 open(sys.argv[2], "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
 print("\n".join(L))
 
-NEW = ""   # revision macro ("\\x" for red); empty since the authors reviewed the tables on 07/12/2026
-
-
-def red(x):
-    return f"{NEW}{{{x}}}" if NEW else str(x)
-
-
-if len(sys.argv) > 3:
-    M = [r"\begin{tabular}{llrrrr}", r"\toprule",
-         r" & & \multicolumn{2}{c}{" + red("All") + r"} & \multicolumn{2}{c}{" + red("Outside the meta-base") + r"} \\",
-         r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
-         r" & " + " & ".join(red(x) for x in ["Budget", "Diff.", "Holm $p$", "Diff.", "Holm $p$"]) + r" \\", r"\midrule"]
-    for comp, title in PANELS:
-        x = R[R.comparison == comp].set_index(["budget", "group"])
-        for j, b in enumerate((30, 60, 120)):
-            cells = []
+# main table
+M = [r"\begin{tabular}{@{}llrrrrrrrr@{}}", r"\toprule",
+     r" & & " + " & ".join(r"\multicolumn{2}{c}{" + mark(lab, t != "hpo") + "}" for t, lab in TASKS) + r" \\",
+     r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}",
+     r" & Budget & " + " & ".join(mark(x, True) for x in ["All", "Out."] * 4) + r" \\", r"\midrule"]
+for i, (comp, _, short) in enumerate(PANELS):
+    for j, b in enumerate(BUDGETS):
+        cells = []
+        for task, _ in TASKS:
             for g in ("all", "outside"):
-                r = x.loc[(b, g)]
-                d = r.mean_diff_pts if abs(r.mean_diff_pts) >= 0.05 else 0.0
-                cells += [f"${d:+.1f}$" if d else "$0.0$", p_fmt(r.p_holm)]
-            lab = red(title.split(" against")[0]) if j == 0 else ""
-            M.append(f"{lab} & " + " & ".join(red(c) for c in [f"{b} s"] + cells) + r" \\")
-        if comp != PANELS[-1][0]:
-            M.append(r"\midrule")
-    M += [r"\bottomrule", r"\end{tabular}"]
-    open(sys.argv[3], "w", encoding="utf-8", newline="\n").write("\n".join(M) + "\n")
+                r = row(comp, task, b, g)
+                c = f"${diff(r)}$" if r.p_holm >= 0.05 else rf"{{\boldmath${diff(r)}$}}"
+                cells.append(mark(c, task != "hpo"))
+        M.append(f"{short if j == 0 else ''} & {b} s & " + " & ".join(cells) + r" \\")
+    if i == 0:
+        M.append(r"\midrule")
+M += [r"\bottomrule", r"\end{tabular}"]
+open(sys.argv[3], "w", encoding="utf-8", newline="\n").write("\n".join(M) + "\n")
+print("\n".join(M))

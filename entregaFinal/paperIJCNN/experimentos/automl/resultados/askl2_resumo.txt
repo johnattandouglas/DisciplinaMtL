@@ -1,3 +1,5 @@
+Meta-task hpo: 120 datasets, 33 in the meta-base
+
 ASKL2 - random portfolio       30s all           n=120 diff=+1.89 pts wins= 63 losses= 40 p=0.000902 pHolm=0.0027
 ASKL2 - random portfolio       30s in meta-base  n= 33 diff=+2.15 pts wins= 19 losses= 10 p=0.00988 pHolm=0.01
 ASKL2 - random portfolio       30s outside       n= 87 diff=+1.79 pts wins= 44 losses= 30 p=0.0137 pHolm=0.0411
@@ -31,3 +33,7 @@ askl2_randport   30         0.803014    120
                  120        0.833952    120
 
 Failed runs: 4
+  askl2_randpolicy balloons 30s
+  askl2_randpolicy balloons 60s
+  askl2_randpolicy balloons 120s
+  askl2_randpolicy lymphography 120s
